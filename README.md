@@ -58,7 +58,7 @@ VITE_API_URL=http://localhost:3000/api
 ## Storefront Routes Overview
 
 ### Customer Storefront
-- `/` — Landing page with hero banner carousel, category highlights, trust badges, and featured products
+- `/` — Landing page with dynamic auto-playing hero product carousel (`HeroProductSlideshow`), category highlights, trust badges, and featured products
 - `/products` — Product catalog with category filter tabs and URL-synchronized search (`?q=...`)
 - `/overview/:productId` — Single product details view with:
   - Top breadcrumb & quick catalog counter (`Product X of Y`)
@@ -80,7 +80,7 @@ VITE_API_URL=http://localhost:3000/api
 ### Admin Suite (`/admin/*`)
 Protected by the `AdminRoute` component (client JWT check + server-side verification):
 - `/admin` or `/admin/dashboard` — Live business metrics, 7-day sales velocity chart, order status distribution, and recent orders
-- `/admin/products` — Complete inventory table with stock indicators and action buttons
+- `/admin/products` — Complete inventory table with `isFeatured` toggles (strict 5-product max limit validation), stock indicators, and action buttons
 - `/admin/add-products` — Product creation form with multi-image Supabase upload
 - `/admin/edit-products` — Product update form pre-populated with selected item data
 - `/admin/orders` — Store-wide order fulfillment management with order details modal, status updates, and administrative notes
