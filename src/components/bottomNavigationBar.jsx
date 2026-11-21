@@ -7,6 +7,11 @@ import { Link as RouterLink } from "react-router-dom";
 export default function BottomNavigationBar({ user }) {
     const location = useLocation();
 
+    // Hide bottom navigation bar on checkout page to avoid overlapping the Order Now / checkout controls
+    if (location.pathname === "/checkout") {
+        return null;
+    }
+
     const NAV = [
         { to: "/",        icon: GoHome,          label: "Home" },
         { to: "/products", icon: CiSearch,        label: "Products" },

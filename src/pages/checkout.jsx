@@ -1,17 +1,34 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { getCart, getCartTotal } from "../utils/cart.js";
 import getFormattedPrice from "../utils/priceFormat.js";
 import CreateOrderModel from "../components/createOrderModel.jsx";
 
 export default function CheckoutPage() {
     const location = useLocation();
-    const [cart, setCart] = useState(location.state);
+    const [cart, setCart] = useState(() => location.state || getCart() || []);
+
+    if (!cart || cart.length === 0) {
+        return (
+            <div className="w-full h-full min-h-[60vh] overflow-y-auto bg-white p-6 flex flex-col items-center justify-center text-center">
+                <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center text-3xl mb-4">
+                    🛒
+                </div>
+                <h1 className="text-2xl font-bold text-gray-800 mb-2">Your Cart is Empty</h1>
+                <p className="text-sm text-gray-500 mb-6 max-w-sm">
+                    There are no products to checkout. Add items to your cart to proceed with placing an order.
+                </p>
+                <Link to="/products" className="bg-[#4F8EF7] hover:bg-[#3B7EE8] text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-md shadow-blue-500/20">
+                    Browse Products
+                </Link>
+            </div>
+        );
+    }
 
     return (
-        <div className="w-full h-full overflow-y-auto bg-white p-4 sm:p-5 md:p-6 pb-40">
+        <div className="w-full h-full overflow-y-auto bg-white p-4 sm:p-5 md:p-6 pb-36 sm:pb-32">
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-5 sm:mb-6">
-                Your Cart
+                Order Checkout
             </h1>
 
             <div className="w-full max-w-5xl mx-auto flex flex-col gap-4">

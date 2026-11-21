@@ -4,7 +4,24 @@ import getFormattedPrice from "../utils/priceFormat.js";
 import { Link } from "react-router-dom";
 
 export default function CartPage() {
-    const [cart, setCart] = useState(getCart());
+    const [cart, setCart] = useState(() => getCart() || []);
+
+    if (!cart || cart.length === 0) {
+        return (
+            <div className="w-full h-full min-h-[60vh] overflow-y-auto bg-white p-6 flex flex-col items-center justify-center text-center">
+                <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center text-3xl mb-4">
+                    🛒
+                </div>
+                <h1 className="text-2xl font-bold text-gray-800 mb-2">Your Cart is Empty</h1>
+                <p className="text-sm text-gray-500 mb-6 max-w-sm">
+                    You haven't added any items to your shopping cart yet.
+                </p>
+                <Link to="/products" className="bg-[#4F8EF7] hover:bg-[#3B7EE8] text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-md shadow-blue-500/20">
+                    Browse Products
+                </Link>
+            </div>
+        );
+    }
 
     return (
         <div className="w-full h-full overflow-y-auto bg-white p-4 sm:p-5 md:p-6 pb-40">
