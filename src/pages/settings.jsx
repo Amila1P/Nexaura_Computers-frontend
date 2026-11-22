@@ -1,10 +1,10 @@
-import {useState, useEffect} from "react";
-import LoadingAnimation from "../components/LoadingAnimation.jsx";
+import { useState, useEffect } from "react";
+import LoadingAnimation from "../components/loadingAnimation.jsx";
 import api from "../utils/api.js";
 import toast from "react-hot-toast";
 import uploadMedia from "../utils/mediaUpload.js";
 
-export default function SettingsPage(){
+export default function SettingsPage() {
     const [user, setUser] = useState(null);
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -13,14 +13,14 @@ export default function SettingsPage(){
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
     const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
-    
+
     useEffect(
-        ()=>{
+        () => {
             const token = localStorage.getItem("token")
-            if(token){
+            if (token) {
                 api.get("/users/me", {
-                    headers : {
-                        "Authorization" : `Bearer ${token}`
+                    headers: {
+                        "Authorization": `Bearer ${token}`
                     }
                 }).then((response) => {
                     setUser(response.data)
@@ -33,12 +33,12 @@ export default function SettingsPage(){
         }, []
     )
 
-    async function updateProfile(){
+    async function updateProfile() {
         setIsUpdatingProfile(true);
         const token = localStorage.getItem("token");
-        let profilePicture = user.profilePicture; 
-         try{
-            if(imageFile){
+        let profilePicture = user.profilePicture;
+        try {
+            if (imageFile) {
                 profilePicture = await uploadMedia(imageFile);
             }
 
@@ -55,22 +55,22 @@ export default function SettingsPage(){
             localStorage.setItem("token", response.data.token)
             toast.success("Profile updated successfully");
             window.location.reload();
-         }catch(error){
+        } catch (error) {
             console.log(error);
             toast.error("Error uploading profile picture");
             setIsUpdatingProfile(false);
             return;
-         }
+        }
     }
 
-    async  function updatePassword(){
+    async function updatePassword() {
         setIsUpdatingPassword(true);
-        if(password !== confirmPassword){
+        if (password !== confirmPassword) {
             toast.error("Passwords do not match");
             return;
         }
         const token = localStorage.getItem("token");
-        try{
+        try {
             await api.put("/users/password", {
                 newPassword: password
             }, {
@@ -82,8 +82,8 @@ export default function SettingsPage(){
             setPassword("");
             setConfirmPassword("");
             window.location = "/login";
-        
-        }catch(error){
+
+        } catch (error) {
             console.log(error);
             toast.error("Error updating password");
         }
@@ -91,7 +91,7 @@ export default function SettingsPage(){
         setIsUpdatingPassword(false);
     }
 
-    return(
+    return (
         <div className="min-h-screen w-full bg-[#0F0F12] text-gray-100 flex items-center justify-center p-6">
             {user ? (
                 <div className="flex flex-col md:flex-row gap-8 max-w-5xl w-full justify-center items-stretch">
@@ -139,7 +139,7 @@ export default function SettingsPage(){
                             </div>
                         </div>
 
-                        <button 
+                        <button
                             className="mt-8 w-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
                             onClick={updateProfile}
                             disabled={isUpdatingProfile}
@@ -182,7 +182,7 @@ export default function SettingsPage(){
                             </div>
                         </div>
 
-                        <button 
+                        <button
                             className="mt-8 w-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
                             onClick={updatePassword}
                             disabled={isUpdatingPassword}
@@ -193,7 +193,7 @@ export default function SettingsPage(){
                 </div>
             ) : (
                 <div className="flex items-center justify-center min-h-[300px]">
-                    <LoadingAnimation/>
+                    <LoadingAnimation />
                 </div>
             )}
         </div>

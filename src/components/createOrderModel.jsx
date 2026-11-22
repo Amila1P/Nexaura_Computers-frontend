@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";  
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import getFormattedPrice from "../utils/priceFormat.js";
-import { getCartTotal } from "../utils/cart.js";
+import { getCartTotal, clearCart } from "../utils/cart.js";
 import { toast } from "react-hot-toast";
 import axios from "axios";
 import { HiX } from "react-icons/hi";
@@ -20,7 +20,7 @@ export default function CreateOrderModel(props) {
     const [postalCode, setPostalCode] = useState("");
     const [phone, setPhone] = useState("");
     const [country, setCountry] = useState("");
-        
+
     const cart = Array.isArray(props.cart) ? props.cart : [];
 
     // Lock body scroll when modal is open on mobile
@@ -79,8 +79,9 @@ export default function CreateOrderModel(props) {
 
             toast.success("Order placed successfully!");
             setIsModelOpen(false);
-            localStorage.removeItem("cart");
+            clearCart();
             navigate("/my-orders");
+
         } catch (error) {
             const errorMessage = error.response?.data?.message || "Failed to place order";
             toast.error(errorMessage);
@@ -92,7 +93,7 @@ export default function CreateOrderModel(props) {
     return (
         <>
             {/* Fixed Bottom Checkout Bar - Fully visible & accessible on all screens (mobile & desktop) */}
-            <div 
+            <div
                 className="w-full fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur-md shadow-[0_-8px_30px_rgba(0,0,0,0.1)] px-4 sm:px-6 py-3 sm:py-4"
                 style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
             >
@@ -104,7 +105,7 @@ export default function CreateOrderModel(props) {
                         </p>
                     </div>
 
-                    <button 
+                    <button
                         type="button"
                         id="order-now-btn"
                         className="bg-[#4F8EF7] hover:bg-[#3B7EE8] active:scale-95 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base transition-all shadow-md shadow-blue-500/25 cursor-pointer shrink-0"
@@ -117,13 +118,13 @@ export default function CreateOrderModel(props) {
 
             {/* Shipping Details Modal - Responsive, properly scrollable on all mobile viewports */}
             {isModelOpen && (
-                <div 
+                <div
                     className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-4 md:p-6 flex items-start sm:items-center justify-center"
                     onClick={(e) => {
                         if (e.target === e.currentTarget && !isSubmitting) setIsModelOpen(false);
                     }}
                 >
-                    <div 
+                    <div
                         className="relative z-[10000] w-full max-w-lg my-auto bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto border border-gray-100 transition-all"
                         style={{ maxHeight: "calc(100dvh - 2rem)" }}
                     >
@@ -149,7 +150,7 @@ export default function CreateOrderModel(props) {
                         </div>
 
                         {/* Modal Form Body (Scrollable on small viewports) */}
-                        <form 
+                        <form
                             onSubmit={(e) => {
                                 e.preventDefault();
                                 createOrder();
@@ -161,22 +162,22 @@ export default function CreateOrderModel(props) {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div className="flex flex-col gap-1">
                                     <label className="text-xs font-semibold text-gray-700">First Name <span className="text-red-500">*</span></label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="e.g. John" 
-                                        value={firstName} 
-                                        onChange={(e) => setFirstName(e.target.value)} 
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                    <input
+                                        type="text"
+                                        placeholder="e.g. John"
+                                        value={firstName}
+                                        onChange={(e) => setFirstName(e.target.value)}
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <label className="text-xs font-semibold text-gray-700">Last Name <span className="text-red-500">*</span></label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="e.g. Doe" 
-                                        value={lastName} 
-                                        onChange={(e) => setLastName(e.target.value)} 
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                    <input
+                                        type="text"
+                                        placeholder="e.g. Doe"
+                                        value={lastName}
+                                        onChange={(e) => setLastName(e.target.value)}
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                     />
                                 </div>
                             </div>
@@ -184,24 +185,24 @@ export default function CreateOrderModel(props) {
                             {/* Address Line 1 */}
                             <div className="flex flex-col gap-1">
                                 <label className="text-xs font-semibold text-gray-700">Address Line 1 <span className="text-red-500">*</span></label>
-                                <input 
-                                    type="text" 
-                                    placeholder="Street address or P.O. Box" 
-                                    value={addressLineOne} 
-                                    onChange={(e) => setAddressLineOne(e.target.value)} 
-                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                <input
+                                    type="text"
+                                    placeholder="Street address or P.O. Box"
+                                    value={addressLineOne}
+                                    onChange={(e) => setAddressLineOne(e.target.value)}
+                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                 />
                             </div>
 
                             {/* Address Line 2 */}
                             <div className="flex flex-col gap-1">
                                 <label className="text-xs font-semibold text-gray-700">Address Line 2 <span className="text-gray-400 font-normal">(Optional)</span></label>
-                                <input 
-                                    type="text" 
-                                    placeholder="Apartment, suite, unit, building, floor, etc." 
-                                    value={addressLineTwo} 
-                                    onChange={(e) => setAddressLineTwo(e.target.value)} 
-                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                <input
+                                    type="text"
+                                    placeholder="Apartment, suite, unit, building, floor, etc."
+                                    value={addressLineTwo}
+                                    onChange={(e) => setAddressLineTwo(e.target.value)}
+                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                 />
                             </div>
 
@@ -209,22 +210,22 @@ export default function CreateOrderModel(props) {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div className="flex flex-col gap-1">
                                     <label className="text-xs font-semibold text-gray-700">City <span className="text-red-500">*</span></label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="City" 
-                                        value={city} 
-                                        onChange={(e) => setCity(e.target.value)} 
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                    <input
+                                        type="text"
+                                        placeholder="City"
+                                        value={city}
+                                        onChange={(e) => setCity(e.target.value)}
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <label className="text-xs font-semibold text-gray-700">State / Province <span className="text-red-500">*</span></label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="State / Province" 
-                                        value={state} 
-                                        onChange={(e) => setState(e.target.value)} 
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                    <input
+                                        type="text"
+                                        placeholder="State / Province"
+                                        value={state}
+                                        onChange={(e) => setState(e.target.value)}
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                     />
                                 </div>
                             </div>
@@ -233,22 +234,22 @@ export default function CreateOrderModel(props) {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div className="flex flex-col gap-1">
                                     <label className="text-xs font-semibold text-gray-700">Postal Code <span className="text-red-500">*</span></label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="Postal Code" 
-                                        value={postalCode} 
-                                        onChange={(e) => setPostalCode(e.target.value)} 
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                    <input
+                                        type="text"
+                                        placeholder="Postal Code"
+                                        value={postalCode}
+                                        onChange={(e) => setPostalCode(e.target.value)}
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <label className="text-xs font-semibold text-gray-700">Country <span className="text-red-500">*</span></label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="Country" 
-                                        value={country} 
-                                        onChange={(e) => setCountry(e.target.value)} 
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                    <input
+                                        type="text"
+                                        placeholder="Country"
+                                        value={country}
+                                        onChange={(e) => setCountry(e.target.value)}
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                     />
                                 </div>
                             </div>
@@ -256,22 +257,22 @@ export default function CreateOrderModel(props) {
                             {/* Phone */}
                             <div className="flex flex-col gap-1">
                                 <label className="text-xs font-semibold text-gray-700">Phone Number <span className="text-red-500">*</span></label>
-                                <input 
-                                    type="tel" 
-                                    placeholder="+94 7X XXX XXXX" 
-                                    value={phone} 
-                                    onChange={(e) => setPhone(e.target.value)} 
-                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]" 
+                                <input
+                                    type="tel"
+                                    placeholder="+94 7X XXX XXXX"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                 />
                             </div>
                         </form>
 
                         {/* Modal Footer (Pinned at bottom of modal) */}
-                        <div 
+                        <div
                             className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50 flex items-center justify-between gap-3 shrink-0"
                             style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
                         >
-                            <button 
+                            <button
                                 type="button"
                                 className="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-colors cursor-pointer"
                                 onClick={() => setIsModelOpen(false)}
@@ -279,7 +280,7 @@ export default function CreateOrderModel(props) {
                             >
                                 Cancel
                             </button>
-                            <button 
+                            <button
                                 type="button"
                                 className="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md shadow-emerald-600/20 flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                                 onClick={createOrder}

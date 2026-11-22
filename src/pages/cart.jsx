@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getCart, getCartTotal } from "../utils/cart.js";
+import { getCart, getCartTotal, saveCart } from "../utils/cart.js";
 import getFormattedPrice from "../utils/priceFormat.js";
 import { Link } from "react-router-dom";
 
@@ -90,10 +90,7 @@ export default function CartPage() {
 
                                                         setCart(updatedCart);
 
-                                                        localStorage.setItem(
-                                                            "cart",
-                                                            JSON.stringify(updatedCart)
-                                                        );
+                                                        saveCart(updatedCart);
                                                     }}
                                                 >
                                                     -
@@ -125,10 +122,7 @@ export default function CartPage() {
 
                                                         setCart(updatedCart);
 
-                                                        localStorage.setItem(
-                                                            "cart",
-                                                            JSON.stringify(updatedCart)
-                                                        );
+                                                        saveCart(updatedCart);
                                                     }}
                                                 >
                                                     +
@@ -148,10 +142,7 @@ export default function CartPage() {
 
                                                 setCart(updatedCart);
 
-                                                localStorage.setItem(
-                                                    "cart",
-                                                    JSON.stringify(updatedCart)
-                                                );
+                                                saveCart(updatedCart);
                                             }}
                                         >
                                             Remove
@@ -188,10 +179,7 @@ export default function CartPage() {
 
                                                     setCart(updatedCart);
 
-                                                    localStorage.setItem(
-                                                        "cart",
-                                                        JSON.stringify(updatedCart)
-                                                    );
+                                                    saveCart(updatedCart);
                                                 }}
                                             >
                                                 -
@@ -223,10 +211,7 @@ export default function CartPage() {
 
                                                     setCart(updatedCart);
 
-                                                    localStorage.setItem(
-                                                        "cart",
-                                                        JSON.stringify(updatedCart)
-                                                    );
+                                                    saveCart(updatedCart);
                                                 }}
                                             >
                                                 +

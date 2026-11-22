@@ -1,6 +1,6 @@
 const exampleCart = [
     {
-        product:{
+        product: {
             productId: "123",
             productName: "Example Product",
             image: "https://placeholder.com",
@@ -10,7 +10,7 @@ const exampleCart = [
         quantity: 2
     },
     {
-        product:{
+        product: {
             productId: "456",
             productName: "Another Product",
             image: "https://placeholder.com",
@@ -21,18 +21,30 @@ const exampleCart = [
     }
 ];
 
-export function getCart(){
-    const cartString = localStorage.getItem("cart");
-    if(cartString == null){
-         localStorage.setItem("cart", "[]");
-         return [];
-    }else{
+export function getCart() {
+    localStorage.removeItem("cart");
+
+    const key = getCartKey();
+    if (!key) {
+        return [];
+    }
+
+    const cartString = localStorage.getItem(key);
+    if (cartString == null) {
+        localStorage.setItem(key, "[]");
+        return [];
+    } else {
         const cart = JSON.parse(cartString);
         return cart;
     }
 }
 
-export function addToCart(product, quantity){
+export function addToCart(product, quantity) {
+    const key = getCartKey();
+    if (!key) {
+        return;
+    }
+
     const cart = getCart().map((item) => {
         if (item.product) {
             return item;
@@ -51,7 +63,7 @@ export function addToCart(product, quantity){
     });
 
     const existingProductIndex = cart.findIndex(item => item.product.productId === product.productId);
-    
+
     if (existingProductIndex === -1) {
         if (quantity > 0) {
             cart.push({
@@ -75,16 +87,41 @@ export function addToCart(product, quantity){
     }
 
     const cartString = JSON.stringify(cart);
-    localStorage.setItem("cart", cartString);
+    localStorage.setItem(key, cartString);
 }
 
-export function getCartTotal(cart){
-    
+export function getCartTotal(cart) {
+
     let total = 0;
 
-    for(let i = 0; i < cart.length; i++){
+    for (let i = 0; i < cart.length; i++) {
         total = total + cart[i].product.price * cart[i].quantity;
     }
     return total;
 
+}
+
+export function getCartKey() {
+    const token = localStorage.getItem("token");
+    if (!token) return null;
+
+    try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        return payload.email ? `cart_${payload.email}` : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+export function saveCart(cart) {
+    const key = getCartKey();
+    if (key) {
+        localStorage.setItem(key, JSON.stringify(cart));
+    }
+}
+export function clearCart() {
+    const key = getCartKey();
+    if (key) {
+        localStorage.setItem(key, "[]");
+    }
 }
