@@ -5,6 +5,7 @@ import {
     HiChevronLeft, HiMenuAlt3, HiX,
 } from "react-icons/hi";
 import { useState } from "react";
+import { useSettings } from "../context/settingsContext.jsx";
 import AdminDashboardPage   from "./admin/adminDashboardPage.jsx";
 import AdminProductPage     from "./admin/adminProductPage.jsx";
 import AdminAddProductPage  from "./admin/adminAddProductPage.jsx";
@@ -81,8 +82,12 @@ function SidebarLink({ to, icon: Icon, label, isActive, onNavigate }) {
 }
 
 export default function AdminPage() {
+    const { settings } = useSettings();
     const location = useLocation();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    const storeBrand = (settings?.storeName || "NexAura Computers").split(" ")[0];
+    const logoSrc = settings?.logoUrl || "/NexAura Logo.png";
 
     /* Check which nav item is active */
     function isActive(item) {
@@ -113,10 +118,10 @@ export default function AdminPage() {
                     className="flex items-center gap-3 px-5 shrink-0"
                     style={{ height: "68px", borderBottom: "1px solid #1E2D45" }}
                 >
-                    <img src="/NexAura Logo.png" alt="NexAura" className="h-8 w-auto" />
+                    <img src={logoSrc} alt={storeBrand} className="h-8 w-auto object-contain" />
                     <div>
                         <p className="text-sm font-black leading-none" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
-                            NexAura
+                            {storeBrand}
                         </p>
                         <p className="text-[10px] mt-0.5 font-semibold uppercase tracking-widest" style={{ color: "#4F8EF7" }}>
                             Admin Suite
@@ -204,7 +209,7 @@ export default function AdminPage() {
                     >
                         <HiMenuAlt3 className="text-xl" />
                     </button>
-                    <img src="/NexAura Logo.png" alt="NexAura" className="h-7 w-auto" />
+                    <img src={logoSrc} alt={storeBrand} className="h-7 w-auto object-contain" />
                     <span className="text-sm font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>Admin Suite</span>
                 </div>
 

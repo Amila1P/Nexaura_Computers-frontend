@@ -3,6 +3,7 @@ import { BiCart, BiSearch } from "react-icons/bi";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { useState, useRef } from "react";
 import UserData from "./userData";
+import { useSettings } from "../context/settingsContext.jsx";
 
 const NAV_LINKS = [
     { label: "Home", to: "/" },
@@ -11,12 +12,19 @@ const NAV_LINKS = [
 ];
 
 export default function Header({ user, setUser }) {
+    const { settings } = useSettings();
     const location = useLocation();
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [searchFocused, setSearchFocused] = useState(false);
     const searchInputRef = useRef(null);
+
+    const storeName = settings?.storeName || "NexAura Computers";
+    const nameParts = storeName.split(" ");
+    const firstNamePart = nameParts[0] || "NexAura";
+    const restNamePart = nameParts.slice(1).join(" ") || "Computers";
+    const logoSrc = settings?.logoUrl || "/NexAura Logo.png";
 
     /** Navigate to /products with the search query as a URL param */
     function handleSearch(e) {
@@ -53,7 +61,7 @@ export default function Header({ user, setUser }) {
                         e.currentTarget.style.boxShadow = "0 2px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05)";
                         e.currentTarget.style.transform = "translateY(0)";
                     }}
-                    aria-label="NexAura Computers Home"
+                    aria-label={`${storeName} Home`}
                 >
                     <div
                         className="relative flex items-center justify-center p-1 rounded-lg shrink-0"
@@ -63,8 +71,8 @@ export default function Header({ user, setUser }) {
                         }}
                     >
                         <img
-                            src="/NexAura Logo.png"
-                            alt="NexAura Computers Logo"
+                            src={logoSrc}
+                            alt={`${storeName} Logo`}
                             className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                             style={{
                                 filter: "drop-shadow(0 0 10px rgba(79, 142, 247, 0.5)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7)) brightness(1.15) contrast(1.1)",
@@ -76,13 +84,13 @@ export default function Header({ user, setUser }) {
                             className="text-base sm:text-lg font-black tracking-tight"
                             style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}
                         >
-                            NexAura
+                            {firstNamePart}
                         </span>
                         <span
                             className="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] uppercase"
                             style={{ color: "#4F8EF7" }}
                         >
-                            Computers
+                            {restNamePart}
                         </span>
                     </div>
                 </Link>

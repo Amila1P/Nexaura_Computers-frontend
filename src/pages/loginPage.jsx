@@ -6,8 +6,12 @@ import toast from "react-hot-toast";
 import { useGoogleLogin } from '@react-oauth/google';
 import { FcGoogle } from "react-icons/fc";
 import { HiEye, HiEyeOff } from "react-icons/hi";
+import { useSettings } from "../context/settingsContext.jsx";
 
 export default function LoginPage({ setUser }) {
+    const { settings } = useSettings();
+    const storeName = settings?.storeName || "NexAura Computers";
+    const logoSrc = settings?.logoUrl || "/NexAura Logo.png";
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -84,12 +88,12 @@ export default function LoginPage({ setUser }) {
                 >
                     {/* Logo + Title */}
                     <div className="flex flex-col items-center mb-8">
-                        <img src="/NexAura Logo.png" alt="NexAura" className="h-12 mb-5" />
+                        <img src={logoSrc} alt={storeName} className="h-12 mb-5 object-contain" />
                         <h1 className="text-3xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
                             Welcome back
                         </h1>
                         <p className="text-sm mt-1" style={{ color: "#7A8BA3" }}>
-                            Sign in to your NexAura account
+                            Sign in to your {storeName} account
                         </p>
                     </div>
 

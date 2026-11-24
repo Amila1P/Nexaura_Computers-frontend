@@ -4,9 +4,11 @@ import getFormattedPrice from "../utils/priceFormat.js";
 import { getCartTotal, clearCart } from "../utils/cart.js";
 import { toast } from "react-hot-toast";
 import axios from "axios";
-import { HiX } from "react-icons/hi";
+import { HiX, HiTruck, HiCreditCard, HiCheckCircle } from "react-icons/hi";
+import { useSettings } from "../context/settingsContext.jsx";
 
 export default function CreateOrderModel(props) {
+    const { settings } = useSettings();
     const [isModelOpen, setIsModelOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const navigate = useNavigate();
@@ -21,7 +23,27 @@ export default function CreateOrderModel(props) {
     const [phone, setPhone] = useState("");
     const [country, setCountry] = useState("");
 
+    const [deliveryOption, setDeliveryOption] = useState("standard");
+    const [paymentMethod, setPaymentMethod] = useState("cod");
+
+    useEffect(() => {
+        if (settings) {
+            if (settings.codEnabled) setPaymentMethod("cod");
+            else if (settings.onlineCardEnabled) setPaymentMethod("card");
+            else if (settings.bankTransferEnabled) setPaymentMethod("bank");
+        }
+    }, [settings]);
+
     const cart = Array.isArray(props.cart) ? props.cart : [];
+
+    const subtotal = getCartTotal(cart);
+    const freeThreshold = settings?.freeShippingThreshold ?? 75000;
+    const isFreeStandard = subtotal >= freeThreshold;
+    const standardFee = isFreeStandard ? 0 : (settings?.standardShippingFee ?? 500);
+    const expressFee = settings?.expressShippingFee ?? 1500;
+    const shippingFee = deliveryOption === "express" ? expressFee : standardFee;
+    const codSurcharge = paymentMethod === "cod" && settings?.codFee ? Number(settings.codFee) : 0;
+    const grandTotal = subtotal + shippingFee + codSurcharge;
 
     // Lock body scroll when modal is open on mobile
     useEffect(() => {
@@ -60,6 +82,7 @@ export default function CreateOrderModel(props) {
                 postalCode: postalCode.trim(),
                 phone: phone.trim(),
                 country: country.trim(),
+                notes: `Delivery: ${deliveryOption === "express" ? "Express (" + (settings?.estimatedExpressDays || "24h") + ")" : "Standard (" + (settings?.estimatedStandardDays || "2-4 days") + ")"} | Payment: ${paymentMethod.toUpperCase()} | Subtotal: ${getFormattedPrice(subtotal)} | Shipping: ${shippingFee === 0 ? "FREE" : getFormattedPrice(shippingFee)} | Total: ${getFormattedPrice(grandTotal)}`,
                 items: []
             };
 
@@ -99,9 +122,16 @@ export default function CreateOrderModel(props) {
             >
                 <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
                     <div className="flex flex-col">
-                        <span className="text-xs text-gray-500 font-medium">Total Amount</span>
+                        <div className="flex items-center gap-2">
+                            <span className="text-xs text-gray-500 font-medium">Total Amount</span>
+                            {isFreeStandard && (
+                                <span className="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                    FREE Delivery
+                                </span>
+                            )}
+                        </div>
                         <p className="text-base sm:text-xl font-bold text-gray-900 leading-tight">
-                            {getFormattedPrice(getCartTotal(cart))}
+                            {getFormattedPrice(grandTotal)}
                         </p>
                     </div>
 
@@ -264,6 +294,139 @@ export default function CreateOrderModel(props) {
                                     onChange={(e) => setPhone(e.target.value)}
                                     className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
                                 />
+                            </div>
+
+                            {/* Delivery Method Selection */}
+                            <div className="flex flex-col gap-1.5 pt-2 border-t border-gray-100">
+                                <label className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
+                                    <HiTruck className="text-sm text-[#4F8EF7]" /> Delivery Method
+                                </label>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div
+                                        onClick={() => setDeliveryOption("standard")}
+                                        className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all ${
+                                            deliveryOption === "standard"
+                                                ? "border-[#4F8EF7] bg-blue-50/50 ring-1 ring-[#4F8EF7]"
+                                                : "border-gray-200 hover:border-gray-300"
+                                        }`}
+                                    >
+                                        <div className="flex items-center justify-between">
+                                            <span className="text-xs font-bold text-gray-800">Standard Courier</span>
+                                            <span className={`text-xs font-bold ${isFreeStandard ? "text-emerald-600" : "text-gray-700"}`}>
+                                                {isFreeStandard ? "FREE" : getFormattedPrice(settings?.standardShippingFee ?? 500)}
+                                            </span>
+                                        </div>
+                                        <span className="text-[11px] text-gray-500 mt-1">
+                                            {settings?.estimatedStandardDays || "2 - 4 business days"}
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        onClick={() => setDeliveryOption("express")}
+                                        className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all ${
+                                            deliveryOption === "express"
+                                                ? "border-[#4F8EF7] bg-blue-50/50 ring-1 ring-[#4F8EF7]"
+                                                : "border-gray-200 hover:border-gray-300"
+                                        }`}
+                                    >
+                                        <div className="flex items-center justify-between">
+                                            <span className="text-xs font-bold text-gray-800">Express Courier</span>
+                                            <span className="text-xs font-bold text-gray-700">
+                                                {getFormattedPrice(settings?.expressShippingFee ?? 1500)}
+                                            </span>
+                                        </div>
+                                        <span className="text-[11px] text-gray-500 mt-1">
+                                            {settings?.estimatedExpressDays || "24 hours (Same-Day Colombo)"}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Payment Method Selection */}
+                            <div className="flex flex-col gap-1.5 pt-2 border-t border-gray-100">
+                                <label className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
+                                    <HiCreditCard className="text-sm text-[#4F8EF7]" /> Payment Method
+                                </label>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    {settings?.codEnabled && (
+                                        <div
+                                            onClick={() => setPaymentMethod("cod")}
+                                            className={`p-2.5 rounded-xl border flex flex-col items-center text-center cursor-pointer transition-all ${
+                                                paymentMethod === "cod"
+                                                    ? "border-[#4F8EF7] bg-blue-50/50 ring-1 ring-[#4F8EF7]"
+                                                    : "border-gray-200 hover:border-gray-300"
+                                            }`}
+                                        >
+                                            <span className="text-xs font-bold text-gray-800">Cash on Delivery</span>
+                                            <span className="text-[10px] text-gray-500 mt-0.5">
+                                                {settings.codFee > 0 ? `+${getFormattedPrice(settings.codFee)} fee` : "Pay upon receipt"}
+                                            </span>
+                                        </div>
+                                    )}
+
+                                    {settings?.bankTransferEnabled && (
+                                        <div
+                                            onClick={() => setPaymentMethod("bank")}
+                                            className={`p-2.5 rounded-xl border flex flex-col items-center text-center cursor-pointer transition-all ${
+                                                paymentMethod === "bank"
+                                                    ? "border-purple-600 bg-purple-50/50 ring-1 ring-purple-600"
+                                                    : "border-gray-200 hover:border-gray-300"
+                                            }`}
+                                        >
+                                            <span className="text-xs font-bold text-gray-800">Bank Transfer</span>
+                                            <span className="text-[10px] text-gray-500 mt-0.5">Wire deposit</span>
+                                        </div>
+                                    )}
+
+                                    {settings?.onlineCardEnabled && (
+                                        <div
+                                            onClick={() => setPaymentMethod("card")}
+                                            className={`p-2.5 rounded-xl border flex flex-col items-center text-center cursor-pointer transition-all ${
+                                                paymentMethod === "card"
+                                                    ? "border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-600"
+                                                    : "border-gray-200 hover:border-gray-300"
+                                            }`}
+                                        >
+                                            <span className="text-xs font-bold text-gray-800">Card Payment</span>
+                                            <span className="text-[10px] text-gray-500 mt-0.5">Visa / Mastercard</span>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Bank Wire Details Box */}
+                                {paymentMethod === "bank" && settings?.bankTransferEnabled && (
+                                    <div className="mt-1.5 p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-xs space-y-1">
+                                        <p className="font-bold text-purple-900">Direct Bank Deposit Details:</p>
+                                        <p className="text-gray-700">Bank: <strong className="text-gray-900">{settings.bankName}</strong></p>
+                                        <p className="text-gray-700">Account No: <strong className="text-gray-900">{settings.accountNumber}</strong></p>
+                                        <p className="text-gray-700">Account Name: <strong className="text-gray-900">{settings.accountName}</strong></p>
+                                        <p className="text-gray-700">Branch: <strong className="text-gray-900">{settings.branchName}</strong></p>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Order Total Breakdown */}
+                            <div className="mt-2 p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs space-y-1.5">
+                                <div className="flex justify-between text-gray-600">
+                                    <span>Items Subtotal</span>
+                                    <span>{getFormattedPrice(subtotal)}</span>
+                                </div>
+                                <div className="flex justify-between text-gray-600">
+                                    <span>Delivery Fee ({deliveryOption === "express" ? "Express" : "Standard"})</span>
+                                    <span className={shippingFee === 0 ? "text-emerald-600 font-bold" : ""}>
+                                        {shippingFee === 0 ? "FREE" : getFormattedPrice(shippingFee)}
+                                    </span>
+                                </div>
+                                {codSurcharge > 0 && (
+                                    <div className="flex justify-between text-gray-600">
+                                        <span>COD Surcharge</span>
+                                        <span>{getFormattedPrice(codSurcharge)}</span>
+                                    </div>
+                                )}
+                                <div className="flex justify-between font-bold text-sm text-gray-900 pt-1.5 border-t border-gray-200">
+                                    <span>Total Payable</span>
+                                    <span className="text-[#4F8EF7]">{getFormattedPrice(grandTotal)}</span>
+                                </div>
                             </div>
                         </form>
 

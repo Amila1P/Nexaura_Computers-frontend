@@ -6,6 +6,7 @@ import api from "../utils/api";
 import { getFormattedPrice } from "../utils/priceFormat";
 import Footer from "../components/footer.jsx";
 import HeroProductSlideshow from "../components/heroProductSlideshow.jsx";
+import { useSettings } from "../context/settingsContext.jsx";
 
 /* ── Category data ── */
 const CATEGORIES = [
@@ -46,8 +47,35 @@ const HERO_SLIDES = [
 ];
 
 export default function LandingPage() {
+    const { settings } = useSettings();
     const [slide, setSlide] = useState(0);
     const [products, setProducts] = useState([]);
+
+    const currency = settings?.currency || "LKR";
+    const freeShippingThreshold = settings?.freeShippingThreshold ?? 75000;
+
+    const trustBadges = [
+        {
+            icon: HiTruck,
+            title: "Free Delivery",
+            desc: `On orders over ${currency} ${Number(freeShippingThreshold).toLocaleString()}`
+        },
+        {
+            icon: HiShieldCheck,
+            title: "Genuine Products",
+            desc: "100% authentic, warranty included"
+        },
+        {
+            icon: BiSupport,
+            title: "24/7 Support",
+            desc: settings?.contactPhone ? `Call ${settings.contactPhone}` : "Expert help, anytime"
+        },
+        {
+            icon: HiStar,
+            title: "Top Rated",
+            desc: "Trusted by 50,000+ customers"
+        },
+    ];
 
     /* Auto-rotate hero */
     useEffect(() => {
@@ -154,7 +182,7 @@ export default function LandingPage() {
             ───────────────────────────────────────── */}
             <section style={{ background: "#0F1623", borderTop: "1px solid #1E2D45", borderBottom: "1px solid #1E2D45" }}>
                 <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
-                    {TRUST.map(({ icon: Icon, title, desc }) => (
+                    {trustBadges.map(({ icon: Icon, title, desc }) => (
                         <div key={title} className="flex items-center gap-4">
                             <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(79,142,247,0.1)" }}>
                                 <Icon className="text-xl" style={{ color: "#4F8EF7" }} />

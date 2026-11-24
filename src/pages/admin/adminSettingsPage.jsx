@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import api from "../../utils/api";
+import { useSettings } from "../../context/settingsContext.jsx";
+import LoadingAnimation from "../../components/loadingAnimation.jsx";
 import {
     HiCog, HiTruck, HiCreditCard, HiCheck, HiRefresh,
     HiShieldCheck, HiCurrencyRupee, HiOfficeBuilding, HiMail,
@@ -40,36 +43,89 @@ const DEFAULT_SETTINGS = {
 };
 
 export default function AdminSettingsPage() {
-    const [settings, setSettings] = useState(() => {
-        const saved = localStorage.getItem("nexa_store_settings");
-        return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
-    });
-
+    const { refreshSettings } = useSettings();
+    const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+    const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
     const [activeSection, setActiveSection] = useState("general"); // 'general' | 'shipping' | 'payments'
 
+    // Fetch store settings from MongoDB
+    useEffect(() => {
+        setIsLoading(true);
+        api.get("/settings")
+            .then((res) => {
+                if (res.data) {
+                    setSettings((prev) => ({ ...prev, ...res.data }));
+                }
+            })
+            .catch((err) => {
+                console.error("Failed to fetch settings from backend:", err);
+                toast.error("Failed to load store settings from server");
+            })
+            .finally(() => {
+                setIsLoading(false);
+            });
+    }, []);
+
     function handleFieldChange(field, value) {
-        setSettings(prev => ({
+        setSettings((prev) => ({
             ...prev,
             [field]: value,
         }));
     }
 
-    function handleSave(e) {
+    async function handleSave(e) {
         if (e) e.preventDefault();
+        const token = localStorage.getItem("token");
+        if (!token) {
+            toast.error("Authentication required. Please log in again.");
+            return;
+        }
+
         setIsSaving(true);
-        setTimeout(() => {
-            localStorage.setItem("nexa_store_settings", JSON.stringify(settings));
+        try {
+            const res = await api.put("/settings", settings, {
+                headers: { Authorization: "Bearer " + token },
+            });
+            if (res.data?.settings) {
+                setSettings((prev) => ({ ...prev, ...res.data.settings }));
+            }
+            await refreshSettings();
+            toast.success(res.data?.message || "Store settings saved successfully!");
+        } catch (error) {
+            console.error("Error saving store settings:", error);
+            toast.error(error.response?.data?.message || "Failed to save store settings");
+        } finally {
             setIsSaving(false);
-            toast.success("Store settings saved successfully!");
-        }, 400);
+        }
     }
 
-    function handleResetDefaults() {
-        if (window.confirm("Are you sure you want to reset all store settings back to default values?")) {
-            setSettings(DEFAULT_SETTINGS);
-            localStorage.setItem("nexa_store_settings", JSON.stringify(DEFAULT_SETTINGS));
-            toast.success("Settings restored to factory defaults");
+    async function handleResetDefaults() {
+        if (!window.confirm("Are you sure you want to reset all store settings back to default values?")) {
+            return;
+        }
+
+        const token = localStorage.getItem("token");
+        if (!token) {
+            toast.error("Authentication required. Please log in again.");
+            return;
+        }
+
+        setIsSaving(true);
+        try {
+            const res = await api.post("/settings/reset", {}, {
+                headers: { Authorization: "Bearer " + token },
+            });
+            if (res.data?.settings) {
+                setSettings((prev) => ({ ...prev, ...res.data.settings }));
+            }
+            await refreshSettings();
+            toast.success(res.data?.message || "Settings restored to factory defaults");
+        } catch (error) {
+            console.error("Error resetting settings:", error);
+            toast.error(error.response?.data?.message || "Failed to reset store settings");
+        } finally {
+            setIsSaving(false);
         }
     }
 
@@ -84,9 +140,22 @@ export default function AdminSettingsPage() {
                         <HiCog className="text-xl" style={{ color: "#4F8EF7" }} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
-                            Store Settings
-                        </h1>
+                        <div className="flex items-center gap-2">
+                            <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                                Store Settings
+                            </h1>
+                            <span
+                                className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold"
+                                style={{
+                                    background: "rgba(16,185,129,0.1)",
+                                    color: "#10B981",
+                                    border: "1px solid rgba(16,185,129,0.25)",
+                                }}
+                            >
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                                MongoDB Synced
+                            </span>
+                        </div>
                         <p className="text-xs" style={{ color: "#7A8BA3" }}>
                             Configure store identity, regional shipping rates, and payment gateway rules
                         </p>
@@ -145,7 +214,12 @@ export default function AdminSettingsPage() {
                 ))}
             </div>
 
-            <form onSubmit={handleSave} className="space-y-6">
+            {isLoading ? (
+                <div className="py-24 flex justify-center items-center">
+                    <LoadingAnimation />
+                </div>
+            ) : (
+                <form onSubmit={handleSave} className="space-y-6">
 
                 {/* ══════════════════════════════════════
                     SECTION 1: Store Identity
@@ -612,6 +686,7 @@ export default function AdminSettingsPage() {
                     </div>
                 )}
             </form>
+            )}
         </div>
     );
 }

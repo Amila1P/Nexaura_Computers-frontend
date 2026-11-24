@@ -3,8 +3,12 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import api from "../utils/api";
 import { HiEye, HiEyeOff } from "react-icons/hi";
+import { useSettings } from "../context/settingsContext.jsx";
 
 export default function RegisterPage({ setUser }) {
+    const { settings } = useSettings();
+    const storeName = settings?.storeName || "NexAura Computers";
+    const logoSrc = settings?.logoUrl || "/NexAura Logo.png";
 
     const [email, setEmail] = useState("");
     const [firstName, setFirstName] = useState("");
@@ -56,12 +60,12 @@ export default function RegisterPage({ setUser }) {
                 >
                     {/* Header */}
                     <div className="flex flex-col items-center mb-8">
-                        <img src="/NexAura Logo.png" alt="NexAura" className="h-12 mb-5" />
+                        <img src={logoSrc} alt={storeName} className="h-12 mb-5 object-contain" />
                         <h1 className="text-3xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
                             Create an Account
                         </h1>
                         <p className="text-sm mt-1" style={{ color: "#7A8BA3" }}>
-                            Join NexAura Computers today
+                            Join {storeName} today
                         </p>
                     </div>
 

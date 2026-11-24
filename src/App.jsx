@@ -9,6 +9,7 @@ import TestPage from "./pages/testPage.jsx"
 import { Toaster } from "react-hot-toast"
 import { useState, useEffect } from "react"
 import { GoogleOAuthProvider } from '@react-oauth/google'
+import { SettingsProvider } from "./context/settingsContext.jsx"
 
 // Automated scroll-to-top behavior across all route transitions
 function ScrollToTop() {
@@ -29,35 +30,37 @@ function App() {
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
-        <ScrollToTop />
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            style: {
-              background: "#1C2740",
-              color: "#E8EDF5",
-              border: "1px solid #1E2D45",
-              fontFamily: "'Inter', sans-serif",
-              fontSize: "0.9rem",
-            },
-            success: { iconTheme: { primary: "#10B981", secondary: "#fff" } },
-            error:   { iconTheme: { primary: "#F04E37", secondary: "#fff" } },
-          }}
-        />
-        <Header user={user} setUser={setUser} />
+      <SettingsProvider>
+        <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
+          <ScrollToTop />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              style: {
+                background: "#1C2740",
+                color: "#E8EDF5",
+                border: "1px solid #1E2D45",
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.9rem",
+              },
+              success: { iconTheme: { primary: "#10B981", secondary: "#fff" } },
+              error:   { iconTheme: { primary: "#F04E37", secondary: "#fff" } },
+            }}
+          />
+          <Header user={user} setUser={setUser} />
 
-        <Routes>
-          <Route path="/*"       element={<HomePage user={user} setUser={setUser} />} />
-          <Route path="/admin/*" element={
-            <AdminRoute user={user} setUser={setUser}>
-              <AdminPage />
-            </AdminRoute>
-          } />
-          <Route path="/test"    element={<TestPage />} />
-          <Route path="/login"   element={<LoginPage user={user} setUser={setUser} />} />
-        </Routes>
-      </div>
+          <Routes>
+            <Route path="/*"       element={<HomePage user={user} setUser={setUser} />} />
+            <Route path="/admin/*" element={
+              <AdminRoute user={user} setUser={setUser}>
+                <AdminPage />
+              </AdminRoute>
+            } />
+            <Route path="/test"    element={<TestPage />} />
+            <Route path="/login"   element={<LoginPage user={user} setUser={setUser} />} />
+          </Routes>
+        </div>
+      </SettingsProvider>
     </GoogleOAuthProvider>
   )
 }

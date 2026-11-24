@@ -3,40 +3,42 @@ import { HiMail, HiPhone, HiLocationMarker, HiCheckCircle } from "react-icons/hi
 import { BiSend } from "react-icons/bi";
 import toast from "react-hot-toast";
 import Footer from "../components/footer.jsx";
-
-const CONTACT_INFO = [
-    {
-        icon: HiMail,
-        label: "Email Us",
-        value: "support@nexaura.lk",
-        href: "mailto:support@nexaura.lk",
-    },
-    {
-        icon: HiPhone,
-        label: "Call Us",
-        value: "+94 11 234 5678",
-        href: "tel:+94112345678",
-    },
-    {
-        icon: HiLocationMarker,
-        label: "Visit Us",
-        value: "123 Tech Park, Colombo 03, Sri Lanka",
-        href: "https://maps.google.com",
-    },
-];
-
-const FAQ = [
-    { q: "What is your return policy?", a: "We offer a 7-day hassle-free return policy on all products. Items must be in original packaging and unopened." },
-    { q: "Do you offer warranty?", a: "Yes — all products carry the manufacturer's official warranty. We also offer extended warranty plans on select items." },
-    { q: "How long does delivery take?", a: "Standard delivery within Colombo takes 1–2 business days. Island-wide delivery takes 3–5 business days." },
-    { q: "Can I build a custom PC?", a: "Absolutely! Contact us via the form or phone and our expert team will help you build your perfect rig within budget." },
-];
+import { useSettings } from "../context/settingsContext.jsx";
 
 export default function ContactUsPage() {
+    const { settings } = useSettings();
     const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
     const [submitting, setSubmitting] = useState(false);
     const [sent, setSent] = useState(false);
     const [openFaq, setOpenFaq] = useState(null);
+
+    const contactInfo = [
+        {
+            icon: HiMail,
+            label: "Email Us",
+            value: settings?.supportEmail || "support@nexauracomputers.com",
+            href: `mailto:${settings?.supportEmail || "support@nexauracomputers.com"}`,
+        },
+        {
+            icon: HiPhone,
+            label: "Call Us",
+            value: settings?.contactPhone || "+94 11 234 5678",
+            href: `tel:${settings?.contactPhone || "+94112345678"}`,
+        },
+        {
+            icon: HiLocationMarker,
+            label: "Visit Us",
+            value: settings?.storeAddress || "No. 42, Galle Road, Colombo 03, Sri Lanka",
+            href: `https://maps.google.com/?q=${encodeURIComponent(settings?.storeAddress || "Colombo 03, Sri Lanka")}`,
+        },
+    ];
+
+    const FAQ = [
+        { q: "What is your return policy?", a: "We offer a 7-day hassle-free return policy on all products. Items must be in original packaging and unopened." },
+        { q: "Do you offer warranty?", a: "Yes — all products carry the manufacturer's official warranty. We also offer extended warranty plans on select items." },
+        { q: "How long does delivery take?", a: `Standard courier delivery takes ${settings?.estimatedStandardDays || "2–4 business days"}. Express courier delivery (${settings?.estimatedExpressDays || "24 hours"}) is also available.` },
+        { q: "Can I build a custom PC?", a: "Absolutely! Contact us via the form or phone and our expert team will help you build your perfect rig within budget." },
+    ];
 
     function handleChange(e) {
         setForm(f => ({ ...f, [e.target.name]: e.target.value }));
@@ -83,7 +85,7 @@ export default function ContactUsPage() {
 
                 {/* ── Contact Cards Row ── */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
-                    {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
+                    {contactInfo.map(({ icon: Icon, label, value, href }) => (
                         <a
                             key={label}
                             href={href}

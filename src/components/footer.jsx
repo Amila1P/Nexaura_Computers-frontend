@@ -1,7 +1,17 @@
 import { Link } from "react-router-dom";
 import { HiShieldCheck, HiMail, HiPhone, HiLocationMarker } from "react-icons/hi";
+import { useSettings } from "../context/settingsContext.jsx";
 
 export default function Footer() {
+    const { settings } = useSettings();
+    const storeName = settings?.storeName || "NexAura Computers";
+    const nameParts = storeName.split(" ");
+    const firstNamePart = nameParts[0] || "NexAura";
+    const restNamePart = nameParts.slice(1).join(" ") || "Computers";
+    const logoSrc = settings?.logoUrl || "/NexAura Logo.png";
+    const tagline = settings?.tagline || "Sri Lanka's premier destination for high-performance gaming rigs, creator workstations, genuine PC components, and cutting-edge tech peripherals.";
+    const address = settings?.storeAddress || "No. 42, Galle Road, Colombo 03, Sri Lanka";
+    const phone = settings?.contactPhone || "+94 11 234 5678";
     return (
         <footer 
             className="w-full mt-auto border-t" 
@@ -13,16 +23,16 @@ export default function Footer() {
                     {/* Brand Column */}
                     <div className="lg:col-span-2 space-y-4">
                         <Link to="/" className="flex items-center gap-2 w-fit">
-                            <img src="/NexAura Logo.png" alt="NexAura Computers" className="h-9 w-auto" />
+                            <img src={logoSrc} alt={storeName} className="h-9 w-auto object-contain" />
                             <span 
                                 className="text-lg font-black tracking-tight" 
                                 style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}
                             >
-                                NexAura <span style={{ color: "#4F8EF7" }}>Computers</span>
+                                {firstNamePart} <span style={{ color: "#4F8EF7" }}>{restNamePart}</span>
                             </span>
                         </Link>
                         <p className="text-sm leading-relaxed max-w-sm" style={{ color: "#7A8BA3" }}>
-                            Sri Lanka's premier destination for high-performance gaming rigs, creator workstations, genuine PC components, and cutting-edge tech peripherals.
+                            {tagline}
                         </p>
                         <div className="flex items-center gap-2 pt-2 text-xs" style={{ color: "#10B981" }}>
                             <HiShieldCheck className="text-base" />
@@ -108,11 +118,11 @@ export default function Footer() {
                         <div className="pt-2 text-xs space-y-1" style={{ color: "#7A8BA3" }}>
                             <div className="flex items-center gap-1.5">
                                 <HiLocationMarker className="shrink-0 text-sm text-[#4F8EF7]" />
-                                <span>Colombo 03, Sri Lanka</span>
+                                <span className="line-clamp-1" title={address}>{address}</span>
                             </div>
                             <div className="flex items-center gap-1.5">
                                 <HiPhone className="shrink-0 text-sm text-[#4F8EF7]" />
-                                <span>+94 11 234 5678</span>
+                                <a href={`tel:${phone}`} className="hover:text-[#4F8EF7] transition-colors">{phone}</a>
                             </div>
                         </div>
                     </div>
@@ -124,7 +134,7 @@ export default function Footer() {
                     className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
                     style={{ borderColor: "#1E2D45", color: "#7A8BA3" }}
                 >
-                    <p>© 2026 NexAura Computers. All rights reserved.</p>
+                    <p>© 2026 {storeName}. All rights reserved.</p>
                     <div className="flex items-center gap-6">
                         <Link to="/privacy-policy" className="hover:text-[#4F8EF7] transition-colors">
                             Privacy Policy

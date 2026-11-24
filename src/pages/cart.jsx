@@ -2,8 +2,10 @@ import { useState } from "react";
 import { getCart, getCartTotal, saveCart } from "../utils/cart.js";
 import getFormattedPrice from "../utils/priceFormat.js";
 import { Link } from "react-router-dom";
+import { useSettings } from "../context/settingsContext.jsx";
 
 export default function CartPage() {
+    const { settings } = useSettings();
     const [cart, setCart] = useState(() => getCart() || []);
 
     if (!cart || cart.length === 0) {
@@ -30,6 +32,29 @@ export default function CartPage() {
             </h1>
 
             <div className="w-full max-w-5xl mx-auto flex flex-col gap-4">
+
+                {cart.length > 0 && settings?.freeShippingThreshold > 0 && (
+                    <div
+                        className="w-full p-3 sm:p-4 rounded-xl border flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm font-semibold"
+                        style={{
+                            background: getCartTotal(cart) >= settings.freeShippingThreshold ? "rgba(16,185,129,0.08)" : "rgba(79,142,247,0.08)",
+                            borderColor: getCartTotal(cart) >= settings.freeShippingThreshold ? "rgba(16,185,129,0.25)" : "rgba(79,142,247,0.25)",
+                            color: getCartTotal(cart) >= settings.freeShippingThreshold ? "#10B981" : "#4F8EF7"
+                        }}
+                    >
+                        <div className="flex items-center gap-2">
+                            <span className="text-base">🚚</span>
+                            <span>
+                                {getCartTotal(cart) >= settings.freeShippingThreshold
+                                    ? "Congratulations! Your order qualifies for FREE Standard Delivery."
+                                    : `Add ${getFormattedPrice(settings.freeShippingThreshold - getCartTotal(cart))} more to get FREE Standard Delivery!`}
+                            </span>
+                        </div>
+                        <span className="text-[11px] font-normal text-gray-500">
+                            Threshold: {getFormattedPrice(settings.freeShippingThreshold)}
+                        </span>
+                    </div>
+                )}
 
                 {
                     cart.map(
