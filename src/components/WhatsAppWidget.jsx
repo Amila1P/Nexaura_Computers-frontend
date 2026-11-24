@@ -5,8 +5,28 @@ export default function WhatsAppWidget() {
     const { settings } = useSettings();
     const location = useLocation();
 
-    // Not Visible the WhatsApp icon on Admin Panel
-    if (location.pathname.startsWith("/admin")) {
+    // Restricted WhatsApp widget visibility
+    const hiddenRoutes = [
+        "/admin",
+        "/login",
+        "/register",
+        "/cart",
+        "/checkout",
+        "/settings",
+        "/my-orders",
+        "/privacy-policy",
+        "/terms-of-service",
+        "/sitemap"
+    ];
+    const shouldHide = hiddenRoutes.some((route) =>
+        location.pathname.startsWith(route)
+    );
+    if (shouldHide) {
+        return null;
+    }
+
+    const token = localStorage.getItem("token");
+    if (!token) {
         return null;
     }
 
