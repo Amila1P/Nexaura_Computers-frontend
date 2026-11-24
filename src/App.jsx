@@ -10,6 +10,7 @@ import { Toaster } from "react-hot-toast"
 import { useState, useEffect } from "react"
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import { SettingsProvider } from "./context/settingsContext.jsx"
+import WhatsAppWidget from "./components/WhatsAppWidget.jsx"
 
 // Automated scroll-to-top behavior across all route transitions
 function ScrollToTop() {
@@ -44,21 +45,22 @@ function App() {
                 fontSize: "0.9rem",
               },
               success: { iconTheme: { primary: "#10B981", secondary: "#fff" } },
-              error:   { iconTheme: { primary: "#F04E37", secondary: "#fff" } },
+              error: { iconTheme: { primary: "#F04E37", secondary: "#fff" } },
             }}
           />
           <Header user={user} setUser={setUser} />
 
           <Routes>
-            <Route path="/*"       element={<HomePage user={user} setUser={setUser} />} />
+            <Route path="/*" element={<HomePage user={user} setUser={setUser} />} />
             <Route path="/admin/*" element={
               <AdminRoute user={user} setUser={setUser}>
                 <AdminPage />
               </AdminRoute>
             } />
-            <Route path="/test"    element={<TestPage />} />
-            <Route path="/login"   element={<LoginPage user={user} setUser={setUser} />} />
+            <Route path="/test" element={<TestPage />} />
+            <Route path="/login" element={<LoginPage user={user} setUser={setUser} />} />
           </Routes>
+          <WhatsAppWidget />
         </div>
       </SettingsProvider>
     </GoogleOAuthProvider>
