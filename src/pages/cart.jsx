@@ -18,7 +18,7 @@ export default function CartPage() {
                 <p className="text-sm text-gray-500 mb-6 max-w-sm">
                     You haven't added any items to your shopping cart yet.
                 </p>
-                <Link to="/products" className="bg-[#4F8EF7] hover:bg-[#3B7EE8] text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-md shadow-blue-500/20">
+                <Link to="/products" className="bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-md shadow-blue-500/20">
                     Browse Products
                 </Link>
             </div>
@@ -37,9 +37,9 @@ export default function CartPage() {
                     <div
                         className="w-full p-3 sm:p-4 rounded-xl border flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm font-semibold"
                         style={{
-                            background: getCartTotal(cart) >= settings.freeShippingThreshold ? "rgba(16,185,129,0.08)" : "rgba(79,142,247,0.08)",
-                            borderColor: getCartTotal(cart) >= settings.freeShippingThreshold ? "rgba(16,185,129,0.25)" : "rgba(79,142,247,0.25)",
-                            color: getCartTotal(cart) >= settings.freeShippingThreshold ? "#10B981" : "#4F8EF7"
+                            background: getCartTotal(cart) >= settings.freeShippingThreshold ? "color-mix(in srgb, var(--color-success) 8%, transparent)" : "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)",
+                            borderColor: getCartTotal(cart) >= settings.freeShippingThreshold ? "color-mix(in srgb, var(--color-success) 25%, transparent)" : "color-mix(in srgb, var(--color-brand-primary) 25%, transparent)",
+                            color: getCartTotal(cart) >= settings.freeShippingThreshold ? "var(--color-success)" : "var(--color-brand-primary)"
                         }}
                     >
                         <div className="flex items-center gap-2">

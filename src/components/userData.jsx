@@ -66,8 +66,8 @@ export default function UserData({ user, setUser }) {
                     onClick={() => setOpen(o => !o)}
                     className="flex items-center gap-2 px-2 py-1.5 rounded-xl transition-all duration-200"
                     style={{
-                        background: open ? "rgba(79,142,247,0.1)" : "rgba(30,45,69,0.6)",
-                        border: `1px solid ${open ? "#4F8EF7" : "rgba(30,45,69,0.9)"}`,
+                        background: open ? "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)" : "color-mix(in srgb, var(--color-border) 60%, transparent)",
+                        border: `1px solid ${open ? "var(--color-brand-primary)" : "color-mix(in srgb, var(--color-border) 90%, transparent)"}`,
                     }}
                 >
                     <img
@@ -77,24 +77,24 @@ export default function UserData({ user, setUser }) {
                         className="w-7 h-7 rounded-lg object-cover"
                         onError={e => { e.currentTarget.src = "/images/default-profile.jpg"; }}
                     />
-                    <span className="hidden lg:block text-sm font-medium" style={{ color: "#E8EDF5" }}>
+                    <span className="hidden lg:block text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
                         {user.firstName}
                     </span>
-                    <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} style={{ color: "#7A8BA3" }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                    <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} style={{ color: "var(--color-text-muted)" }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </button>
 
                 {/* Dropdown */}
                 {open && (
                     <div
                         className="absolute right-0 mt-2 w-52 rounded-xl overflow-hidden animate-fade-in"
-                        style={{ background: "#1C2740", border: "1px solid #1E2D45", boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}
+                        style={{ background: "var(--color-bg-elevated)", border: "1px solid var(--color-border)", boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}
                     >
                         {/* User Info */}
-                        <div className="px-4 py-3" style={{ borderBottom: "1px solid #1E2D45" }}>
-                            <p className="text-sm font-semibold" style={{ color: "#E8EDF5" }}>
+                        <div className="px-4 py-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
+                            <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
                                 {user.firstName} {user.lastName}
                             </p>
-                            <p className="text-xs mt-0.5 truncate" style={{ color: "#7A8BA3" }}>
+                            <p className="text-xs mt-0.5 truncate" style={{ color: "var(--color-text-muted)" }}>
                                 {user.email}
                             </p>
                         </div>
@@ -108,20 +108,20 @@ export default function UserData({ user, setUser }) {
                                     onClick={() => setOpen(false)}
                                     className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold transition-colors duration-150"
                                     style={{
-                                        color: "#4F8EF7",
-                                        background: "rgba(79,142,247,0.08)",
-                                        borderBottom: "1px solid #1E2D45",
+                                        color: "var(--color-brand-primary)",
+                                        background: "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)",
+                                        borderBottom: "1px solid var(--color-border)",
                                     }}
                                     onMouseEnter={e => {
-                                        e.currentTarget.style.color = "#E8EDF5";
-                                        e.currentTarget.style.background = "rgba(79,142,247,0.18)";
+                                        e.currentTarget.style.color = "var(--color-text-primary)";
+                                        e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 18%, transparent)";
                                     }}
                                     onMouseLeave={e => {
-                                        e.currentTarget.style.color = "#4F8EF7";
-                                        e.currentTarget.style.background = "rgba(79,142,247,0.08)";
+                                        e.currentTarget.style.color = "var(--color-brand-primary)";
+                                        e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)";
                                     }}
                                 >
-                                    <HiOutlineViewGrid className="text-base" style={{ color: "#4F8EF7" }} />
+                                    <HiOutlineViewGrid className="text-base" style={{ color: "var(--color-brand-primary)" }} />
                                     <span>Admin Dashboard</span>
                                 </Link>
                             )}
@@ -135,11 +135,11 @@ export default function UserData({ user, setUser }) {
                                     to={to}
                                     onClick={() => setOpen(false)}
                                     className="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150"
-                                    style={{ color: "#7A8BA3" }}
-                                    onMouseEnter={e => { e.currentTarget.style.color = "#E8EDF5"; e.currentTarget.style.background = "rgba(79,142,247,0.07)"; }}
-                                    onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; e.currentTarget.style.background = "transparent"; }}
+                                    style={{ color: "var(--color-text-muted)" }}
+                                    onMouseEnter={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 7%, transparent)"; }}
+                                    onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; e.currentTarget.style.background = "transparent"; }}
                                 >
-                                    <Icon className="text-base" style={{ color: "#4F8EF7" }} />
+                                    <Icon className="text-base" style={{ color: "var(--color-brand-primary)" }} />
                                     {label}
                                 </Link>
                             ))}
@@ -147,8 +147,8 @@ export default function UserData({ user, setUser }) {
                             <button
                                 onClick={handleLogout}
                                 className="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150"
-                                style={{ color: "#F04E37" }}
-                                onMouseEnter={e => { e.currentTarget.style.background = "rgba(240,78,55,0.07)"; }}
+                                style={{ color: "var(--color-danger)" }}
+                                onMouseEnter={e => { e.currentTarget.style.background = "color-mix(in srgb, var(--color-danger) 7%, transparent)"; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
                             >
                                 <HiOutlineLogout className="text-base" />
@@ -167,18 +167,18 @@ export default function UserData({ user, setUser }) {
             <Link
                 to="/login"
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200"
-                style={{ color: "#7A8BA3", background: "rgba(30,45,69,0.6)", border: "1px solid rgba(30,45,69,0.9)" }}
-                onMouseEnter={e => { e.currentTarget.style.color = "#E8EDF5"; e.currentTarget.style.borderColor = "#4F8EF7"; }}
-                onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; e.currentTarget.style.borderColor = "rgba(30,45,69,0.9)"; }}
+                style={{ color: "var(--color-text-muted)", background: "color-mix(in srgb, var(--color-border) 60%, transparent)", border: "1px solid color-mix(in srgb, var(--color-border) 90%, transparent)" }}
+                onMouseEnter={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.borderColor = "var(--color-brand-primary)"; }}
+                onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; e.currentTarget.style.borderColor = "color-mix(in srgb, var(--color-border) 90%, transparent)"; }}
             >
                 <CiUser className="text-base" /> Sign In
             </Link>
             <Link
                 to="/register"
                 className="hidden lg:flex items-center px-3 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-200"
-                style={{ background: "linear-gradient(135deg,#4F8EF7,#3B7EE8)", boxShadow: "0 4px 12px rgba(79,142,247,0.25)" }}
-                onMouseEnter={e => e.currentTarget.style.boxShadow = "0 6px 20px rgba(79,142,247,0.4)"}
-                onMouseLeave={e => e.currentTarget.style.boxShadow = "0 4px 12px rgba(79,142,247,0.25)"}
+                style={{ background: "linear-gradient(135deg,var(--color-brand-primary),var(--color-brand-primary-hover))", boxShadow: "0 4px 12px color-mix(in srgb, var(--color-brand-primary) 25%, transparent)" }}
+                onMouseEnter={e => e.currentTarget.style.boxShadow = "0 6px 20px color-mix(in srgb, var(--color-brand-primary) 40%, transparent)"}
+                onMouseLeave={e => e.currentTarget.style.boxShadow = "0 4px 12px color-mix(in srgb, var(--color-brand-primary) 25%, transparent)"}
             >
                 Register
             </Link>

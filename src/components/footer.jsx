@@ -15,7 +15,7 @@ export default function Footer() {
     return (
         <footer 
             className="w-full mt-auto border-t" 
-            style={{ background: "#0B101B", borderColor: "#1E2D45" }}
+            style={{ background: "var(--color-bg-footer)", borderColor: "var(--color-border)" }}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
@@ -26,15 +26,15 @@ export default function Footer() {
                             <img src={logoSrc} alt={storeName} className="h-9 w-auto object-contain" />
                             <span 
                                 className="text-lg font-black tracking-tight" 
-                                style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}
+                                style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}
                             >
-                                {firstNamePart} <span style={{ color: "#4F8EF7" }}>{restNamePart}</span>
+                                {firstNamePart} <span style={{ color: "var(--color-brand-primary)" }}>{restNamePart}</span>
                             </span>
                         </Link>
-                        <p className="text-sm leading-relaxed max-w-sm" style={{ color: "#7A8BA3" }}>
+                        <p className="text-sm leading-relaxed max-w-sm" style={{ color: "var(--color-text-muted)" }}>
                             {tagline}
                         </p>
-                        <div className="flex items-center gap-2 pt-2 text-xs" style={{ color: "#10B981" }}>
+                        <div className="flex items-center gap-2 pt-2 text-xs" style={{ color: "var(--color-success)" }}>
                             <HiShieldCheck className="text-base" />
                             <span>100% Genuine Products with Official Warranty</span>
                         </div>
@@ -42,7 +42,7 @@ export default function Footer() {
 
                     {/* Quick Links */}
                     <div className="space-y-3">
-                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "#E8EDF5" }}>
+                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--color-text-primary)" }}>
                             Shop & Explore
                         </p>
                         <ul className="space-y-2 text-sm">
@@ -56,8 +56,8 @@ export default function Footer() {
                                 <li key={item.label}>
                                     <Link
                                         to={item.to}
-                                        className="transition-colors hover:text-[#4F8EF7]"
-                                        style={{ color: "#7A8BA3", textDecoration: "none" }}
+                                        className="transition-colors hover:text-[var(--color-brand-primary)]"
+                                        style={{ color: "var(--color-text-muted)", textDecoration: "none" }}
                                     >
                                         {item.label}
                                     </Link>
@@ -68,7 +68,7 @@ export default function Footer() {
 
                     {/* Account & Help */}
                     <div className="space-y-3">
-                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "#E8EDF5" }}>
+                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--color-text-primary)" }}>
                             Customer Portal
                         </p>
                         <ul className="space-y-2 text-sm">
@@ -82,8 +82,8 @@ export default function Footer() {
                                 <li key={item.label}>
                                     <Link
                                         to={item.to}
-                                        className="transition-colors hover:text-[#4F8EF7]"
-                                        style={{ color: "#7A8BA3", textDecoration: "none" }}
+                                        className="transition-colors hover:text-[var(--color-brand-primary)]"
+                                        style={{ color: "var(--color-text-muted)", textDecoration: "none" }}
                                     >
                                         {item.label}
                                     </Link>
@@ -94,7 +94,7 @@ export default function Footer() {
 
                     {/* Contact & Legal */}
                     <div className="space-y-3">
-                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "#E8EDF5" }}>
+                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--color-text-primary)" }}>
                             Information & Legal
                         </p>
                         <ul className="space-y-2 text-sm">
@@ -107,22 +107,22 @@ export default function Footer() {
                                 <li key={item.label}>
                                     <Link
                                         to={item.to}
-                                        className="transition-colors hover:text-[#4F8EF7]"
-                                        style={{ color: "#7A8BA3", textDecoration: "none" }}
+                                        className="transition-colors hover:text-[var(--color-brand-primary)]"
+                                        style={{ color: "var(--color-text-muted)", textDecoration: "none" }}
                                     >
                                         {item.label}
                                     </Link>
                                 </li>
                             ))}
                         </ul>
-                        <div className="pt-2 text-xs space-y-1" style={{ color: "#7A8BA3" }}>
+                        <div className="pt-2 text-xs space-y-1" style={{ color: "var(--color-text-muted)" }}>
                             <div className="flex items-center gap-1.5">
-                                <HiLocationMarker className="shrink-0 text-sm text-[#4F8EF7]" />
+                                <HiLocationMarker className="shrink-0 text-sm text-[var(--color-brand-primary)]" />
                                 <span className="line-clamp-1" title={address}>{address}</span>
                             </div>
                             <div className="flex items-center gap-1.5">
-                                <HiPhone className="shrink-0 text-sm text-[#4F8EF7]" />
-                                <a href={`tel:${phone}`} className="hover:text-[#4F8EF7] transition-colors">{phone}</a>
+                                <HiPhone className="shrink-0 text-sm text-[var(--color-brand-primary)]" />
+                                <a href={`tel:${phone}`} className="hover:text-[var(--color-brand-primary)] transition-colors">{phone}</a>
                             </div>
                         </div>
                     </div>
@@ -132,17 +132,17 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div 
                     className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
-                    style={{ borderColor: "#1E2D45", color: "#7A8BA3" }}
+                    style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}
                 >
                     <p>© 2026 {storeName}. All rights reserved.</p>
                     <div className="flex items-center gap-6">
-                        <Link to="/privacy-policy" className="hover:text-[#4F8EF7] transition-colors">
+                        <Link to="/privacy-policy" className="hover:text-[var(--color-brand-primary)] transition-colors">
                             Privacy Policy
                         </Link>
-                        <Link to="/terms-of-service" className="hover:text-[#4F8EF7] transition-colors">
+                        <Link to="/terms-of-service" className="hover:text-[var(--color-brand-primary)] transition-colors">
                             Terms of Service
                         </Link>
-                        <Link to="/sitemap" className="hover:text-[#4F8EF7] transition-colors">
+                        <Link to="/sitemap" className="hover:text-[var(--color-brand-primary)] transition-colors">
                             Sitemap
                         </Link>
                     </div>

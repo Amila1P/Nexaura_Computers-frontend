@@ -75,24 +75,24 @@ export default function LoginPage({ setUser }) {
     return (
         <div
             className="w-full min-h-screen flex items-center justify-center px-4"
-            style={{ background: "linear-gradient(135deg,#080C14 0%,#0F1623 60%,#080C14 100%)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-bg-main) 0%,var(--color-bg-surface) 60%,var(--color-bg-main) 100%)" }}
         >
             {/* Glow orbs */}
-            <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none" style={{ background: "radial-gradient(ellipse,rgba(79,142,247,0.08),transparent 70%)" }} />
+            <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none" style={{ background: "radial-gradient(ellipse,color-mix(in srgb, var(--color-brand-primary) 8%, transparent),transparent 70%)" }} />
 
             <div className="w-full max-w-md">
                 {/* Card */}
                 <div
                     className="rounded-2xl p-8 sm:p-10"
-                    style={{ background: "#151D2E", border: "1px solid #1E2D45", boxShadow: "0 30px 80px rgba(0,0,0,0.5)" }}
+                    style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", boxShadow: "0 30px 80px rgba(0,0,0,0.5)" }}
                 >
                     {/* Logo + Title */}
                     <div className="flex flex-col items-center mb-8">
                         <img src={logoSrc} alt={storeName} className="h-12 mb-5 object-contain" />
-                        <h1 className="text-3xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h1 className="text-3xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Welcome back
                         </h1>
-                        <p className="text-sm mt-1" style={{ color: "#7A8BA3" }}>
+                        <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>
                             Sign in to your {storeName} account
                         </p>
                     </div>
@@ -101,9 +101,9 @@ export default function LoginPage({ setUser }) {
                     <button
                         onClick={() => googleLogin()}
                         className="w-full flex items-center justify-center gap-3 py-3 rounded-xl font-semibold text-sm mb-6 transition-all duration-200"
-                        style={{ background: "#0F1623", border: "1.5px solid #1E2D45", color: "#E8EDF5" }}
-                        onMouseEnter={e => e.currentTarget.style.borderColor = "#4F8EF7"}
-                        onMouseLeave={e => e.currentTarget.style.borderColor = "#1E2D45"}
+                        style={{ background: "var(--color-bg-surface)", border: "1.5px solid var(--color-border)", color: "var(--color-text-primary)" }}
+                        onMouseEnter={e => e.currentTarget.style.borderColor = "var(--color-brand-primary)"}
+                        onMouseLeave={e => e.currentTarget.style.borderColor = "var(--color-border)"}
                     >
                         <FcGoogle className="text-xl" />
                         Continue with Google
@@ -111,15 +111,15 @@ export default function LoginPage({ setUser }) {
 
                     {/* Divider */}
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="flex-1 h-px" style={{ background: "#1E2D45" }} />
-                        <span className="text-xs font-medium" style={{ color: "#7A8BA3" }}>OR</span>
-                        <div className="flex-1 h-px" style={{ background: "#1E2D45" }} />
+                        <div className="flex-1 h-px" style={{ background: "var(--color-border)" }} />
+                        <span className="text-xs font-medium" style={{ color: "var(--color-text-muted)" }}>OR</span>
+                        <div className="flex-1 h-px" style={{ background: "var(--color-border)" }} />
                     </div>
 
                     {/* Form */}
                     <div className="flex flex-col gap-4">
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Email Address</label>
+                            <label className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Email Address</label>
                             <input
                                 type="email"
                                 placeholder="you@example.com"
@@ -133,8 +133,8 @@ export default function LoginPage({ setUser }) {
 
                         <div className="flex flex-col gap-1.5">
                             <div className="flex items-center justify-between">
-                                <label className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Password</label>
-                                <Link to="/forgot-password" className="text-xs" style={{ color: "#4F8EF7" }}>Forgot password?</Link>
+                                <label className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Password</label>
+                                <Link to="/forgot-password" className="text-xs" style={{ color: "var(--color-brand-primary)" }}>Forgot password?</Link>
                             </div>
                             <div className="relative">
                                 <input
@@ -150,7 +150,7 @@ export default function LoginPage({ setUser }) {
                                     type="button"
                                     onClick={() => setShowPwd(p => !p)}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-lg"
-                                    style={{ color: "#7A8BA3", background: "transparent", border: "none", cursor: "pointer" }}
+                                    style={{ color: "var(--color-text-muted)", background: "transparent", border: "none", cursor: "pointer" }}
                                 >
                                     {showPwd ? <HiEyeOff /> : <HiEye />}
                                 </button>
@@ -173,9 +173,9 @@ export default function LoginPage({ setUser }) {
                         </button>
                     </div>
 
-                    <p className="text-sm text-center mt-6" style={{ color: "#7A8BA3" }}>
+                    <p className="text-sm text-center mt-6" style={{ color: "var(--color-text-muted)" }}>
                         Don't have an account?{" "}
-                        <Link to="/register" className="font-semibold" style={{ color: "#4F8EF7" }}>Create one</Link>
+                        <Link to="/register" className="font-semibold" style={{ color: "var(--color-brand-primary)" }}>Create one</Link>
                     </p>
                 </div>
             </div>

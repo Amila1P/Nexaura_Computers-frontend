@@ -61,7 +61,7 @@ export default function HeroProductSlideshow() {
             <div
                 className="absolute inset-0 rounded-3xl pointer-events-none"
                 style={{
-                    background: "linear-gradient(135deg, rgba(79,142,247,0.25), rgba(157,111,255,0.15))",
+                    background: "linear-gradient(135deg, color-mix(in srgb, var(--color-brand-primary) 25%, transparent), color-mix(in srgb, var(--color-brand-secondary) 15%, transparent))",
                     filter: "blur(40px)",
                     transform: "scale(1.15)",
                 }}
@@ -74,18 +74,18 @@ export default function HeroProductSlideshow() {
                     width: "380px",
                     maxWidth: "90vw",
                     height: "400px",
-                    background: "rgba(21, 29, 46, 0.75)",
-                    border: "1px solid rgba(79, 142, 247, 0.25)",
+                    background: "color-mix(in srgb, var(--color-bg-card) 75%, transparent)",
+                    border: "1px solid color-mix(in srgb, var(--color-brand-primary) 25%, transparent)",
                     backdropFilter: "blur(16px)",
-                    boxShadow: "0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(79,142,247,0.1)",
+                    boxShadow: "0 20px 50px rgba(0,0,0,0.5), 0 0 30px color-mix(in srgb, var(--color-brand-primary) 10%, transparent)",
                 }}
             >
                 {isLoading ? (
                     /* Loading skeleton state */
                     <div className="flex flex-col items-center justify-center gap-3 w-full h-full p-8 animate-pulse">
-                        <div className="w-16 h-16 rounded-2xl bg-[#1E2D45]/60" />
-                        <div className="w-36 h-4 rounded-full bg-[#1E2D45]/60" />
-                        <div className="w-24 h-3 rounded-full bg-[#1E2D45]/40" />
+                        <div className="w-16 h-16 rounded-2xl bg-[var(--color-border)]/60" />
+                        <div className="w-36 h-4 rounded-full bg-[var(--color-border)]/60" />
+                        <div className="w-24 h-3 rounded-full bg-[var(--color-border)]/40" />
                     </div>
                 ) : featuredProducts.length > 0 ? (
                     <>
@@ -110,9 +110,9 @@ export default function HeroProductSlideshow() {
                                             <span
                                                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md"
                                                 style={{
-                                                    background: "rgba(79, 142, 247, 0.15)",
-                                                    border: "1px solid rgba(79, 142, 247, 0.35)",
-                                                    color: "#4F8EF7",
+                                                    background: "color-mix(in srgb, var(--color-brand-primary) 15%, transparent)",
+                                                    border: "1px solid color-mix(in srgb, var(--color-brand-primary) 35%, transparent)",
+                                                    color: "var(--color-brand-primary)",
                                                 }}
                                             >
                                                 <HiSparkles className="text-sm" /> Featured
@@ -138,26 +138,26 @@ export default function HeroProductSlideshow() {
                                         <div
                                             className="relative z-20 p-3.5 rounded-2xl flex items-center justify-between gap-3 transition-colors duration-300"
                                             style={{
-                                                background: "rgba(15, 22, 35, 0.85)",
-                                                border: "1px solid rgba(30, 45, 69, 0.8)",
+                                                background: "color-mix(in srgb, var(--color-bg-surface) 85%, transparent)",
+                                                border: "1px solid color-mix(in srgb, var(--color-border) 80%, transparent)",
                                             }}
                                         >
                                             <div className="flex-1 min-w-0">
                                                 <p
-                                                    className="text-sm font-semibold truncate group-hover:text-[#4F8EF7] transition-colors"
-                                                    style={{ color: "#E8EDF5" }}
+                                                    className="text-sm font-semibold truncate group-hover:text-[var(--color-brand-primary)] transition-colors"
+                                                    style={{ color: "var(--color-text-primary)" }}
                                                     title={product.name}
                                                 >
                                                     {product.name}
                                                 </p>
                                                 <div className="flex items-center gap-2 mt-0.5">
-                                                    <span className="text-sm font-bold" style={{ color: "#10B981" }}>
+                                                    <span className="text-sm font-bold" style={{ color: "var(--color-success)" }}>
                                                         {getFormattedPrice(product.price)}
                                                     </span>
                                                     {product.labelledPrice > product.price && (
                                                         <span
                                                             className="text-xs line-through"
-                                                            style={{ color: "#F04E37" }}
+                                                            style={{ color: "var(--color-danger)" }}
                                                         >
                                                             {getFormattedPrice(product.labelledPrice)}
                                                         </span>
@@ -169,9 +169,9 @@ export default function HeroProductSlideshow() {
                                             <div
                                                 className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-1"
                                                 style={{
-                                                    background: "rgba(79, 142, 247, 0.12)",
-                                                    color: "#4F8EF7",
-                                                    border: "1px solid rgba(79, 142, 247, 0.25)",
+                                                    background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)",
+                                                    color: "var(--color-brand-primary)",
+                                                    border: "1px solid color-mix(in srgb, var(--color-brand-primary) 25%, transparent)",
                                                 }}
                                             >
                                                 <HiArrowRight className="text-sm" />
@@ -184,7 +184,7 @@ export default function HeroProductSlideshow() {
 
                         {/* Navigation Dots (Only if more than 1 featured product) */}
                         {featuredProducts.length > 1 && (
-                            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-1 rounded-full bg-[#080C14]/75 backdrop-blur-md border border-[#1E2D45]">
+                            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-bg-main)]/75 backdrop-blur-md border border-[var(--color-border)]">
                                 {featuredProducts.map((_, dotIndex) => (
                                     <button
                                         key={dotIndex}
@@ -200,11 +200,11 @@ export default function HeroProductSlideshow() {
                                             height: "6px",
                                             background:
                                                 dotIndex === currentIndex
-                                                    ? "#4F8EF7"
-                                                    : "rgba(122, 139, 163, 0.4)",
+                                                    ? "var(--color-brand-primary)"
+                                                    : "color-mix(in srgb, var(--color-text-muted) 40%, transparent)",
                                             boxShadow:
                                                 dotIndex === currentIndex
-                                                    ? "0 0 8px rgba(79, 142, 247, 0.7)"
+                                                    ? "0 0 8px color-mix(in srgb, var(--color-brand-primary) 70%, transparent)"
                                                     : "none",
                                         }}
                                         aria-label={`Go to slide ${dotIndex + 1}`}
@@ -217,10 +217,10 @@ export default function HeroProductSlideshow() {
                     /* Fallback state when no products have been featured yet by admin */
                     <div className="text-center p-6 select-none flex flex-col items-center justify-center">
                         <div className="text-7xl mb-3">🖥️</div>
-                        <p className="text-sm font-semibold" style={{ color: "#4F8EF7" }}>
+                        <p className="text-sm font-semibold" style={{ color: "var(--color-brand-primary)" }}>
                             NexAura Featured
                         </p>
-                        <p className="text-xs mt-1 max-w-[240px]" style={{ color: "#7A8BA3" }}>
+                        <p className="text-xs mt-1 max-w-[240px]" style={{ color: "var(--color-text-muted)" }}>
                             Mark products as "Featured" in the Admin Panel to display them here in the hero slideshow.
                         </p>
                     </div>

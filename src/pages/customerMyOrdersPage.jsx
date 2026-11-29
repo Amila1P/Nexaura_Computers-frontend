@@ -49,11 +49,11 @@ export default function CustomerOrderPage() {
     )
 
     return (
-        <div className="w-full h-full min-h-screen bg-[#0F0F12] text-gray-200 overflow-y-auto p-6">
+        <div className="w-full h-full min-h-screen bg-[var(--color-bg-surface-alt)] text-gray-200 overflow-y-auto p-6">
             {/* Header Area */}
-            <div className="sticky top-0 z-10 w-full h-[80px] rounded-2xl bg-[#2A2D3E]/80 backdrop-blur-xl border border-[#2A2D3E] text-white flex items-center px-8 justify-between shadow-2xl mb-6"> 
+            <div className="sticky top-0 z-10 w-full h-[80px] rounded-2xl bg-[var(--color-border-strong)]/80 backdrop-blur-xl border border-[var(--color-border-strong)] text-white flex items-center px-8 justify-between shadow-2xl mb-6"> 
                 <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_#8B5CF6]"></div>
+                    <div className="w-3 h-3 rounded-full bg-[var(--color-brand-purple)] shadow-[0_0_12px_var(--color-brand-purple)]"></div>
                     <h1 className="text-2xl font-bold tracking-wide uppercase">My Orders</h1>
                 </div>
             </div>
@@ -61,16 +61,16 @@ export default function CustomerOrderPage() {
             {/* Total Orders Summary */}
             <div className="flex justify-between items-center mb-6 px-2">
                 <span className="text-sm font-medium text-gray-400">
-                    Total Orders: <span className="text-[#8B5CF6] font-bold text-base ml-1">{totalOrders}</span>
+                    Total Orders: <span className="text-[var(--color-brand-purple)] font-bold text-base ml-1">{totalOrders}</span>
                 </span>
             </div>
 
             {isOrdersAreLoaded ? (
                 <>
                     {/* Table Container */}
-                    <div className="w-full overflow-x-auto rounded-2xl border border-[#2A2D3E] bg-[#2A2D3E]/40 backdrop-blur-md shadow-2xl">
+                    <div className="w-full overflow-x-auto rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-border-strong)]/40 backdrop-blur-md shadow-2xl">
                         <table className="w-full text-left text-sm text-gray-300">
-                            <thead className="bg-[#2A2D3E] text-xs uppercase tracking-wider text-gray-300 border-b border-[#0F0F12]">
+                            <thead className="bg-[var(--color-border-strong)] text-xs uppercase tracking-wider text-gray-300 border-b border-[var(--color-bg-surface-alt)]">
                                 <tr>
                                     <th className="text-center p-4">Order Id</th>
                                     <th className="text-center p-4">Email</th>
@@ -84,11 +84,11 @@ export default function CustomerOrderPage() {
                                 </tr>
                             </thead>
 
-                            <tbody className="divide-y divide-[#2A2D3E]/60">
+                            <tbody className="divide-y divide-[var(--color-border-strong)]/60">
                                 {Array.isArray(orders) && orders.map((item) => {
                                     return (
-                                        <tr className="bg-[#0F0F12]/60 hover:bg-[#2A2D3E]/80 transition-colors duration-200" key={item.orderId}>
-                                            <td className="text-center font-mono text-xs text-[#8B5CF6] p-4">{item.orderId}</td>
+                                        <tr className="bg-[var(--color-bg-surface-alt)]/60 hover:bg-[var(--color-border-strong)]/80 transition-colors duration-200" key={item.orderId}>
+                                            <td className="text-center font-mono text-xs text-[var(--color-brand-purple)] p-4">{item.orderId}</td>
                                             <td className="text-center p-4 text-gray-300">{item.email}</td>
                                             <td className="text-center p-4">{item.firstName}</td>
                                             <td className="text-center p-4">{item.lastName}</td>
@@ -98,7 +98,7 @@ export default function CustomerOrderPage() {
                                                 <span className="font-bold text-white">{getFormattedPrice(item.total)}</span>
                                             </td>
                                             <td className="text-center p-4">
-                                                <span className="inline-block rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/50 text-[#8B5CF6] px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+                                                <span className="inline-block rounded-full bg-[var(--color-brand-purple)]/20 border border-[var(--color-brand-purple)]/50 text-[var(--color-brand-purple)] px-3 py-1 text-xs font-semibold uppercase tracking-wide">
                                                     {item.status}
                                                 </span>
                                             </td>
@@ -113,7 +113,7 @@ export default function CustomerOrderPage() {
                     </div>
 
                     {orders.length === 0 && (
-                        <div className="text-center py-16 bg-[#2A2D3E]/20 rounded-2xl border border-[#2A2D3E] mt-4">
+                        <div className="text-center py-16 bg-[var(--color-border-strong)]/20 rounded-2xl border border-[var(--color-border-strong)] mt-4">
                             <p className="text-gray-400 font-medium">No orders found.</p>
                         </div>
                     )}
@@ -129,7 +129,7 @@ export default function CustomerOrderPage() {
                                     }
                                 }}
                                 disabled={currentPage === 1}
-                                className="px-4 py-2 bg-[#2A2D3E] text-gray-200 rounded-xl hover:bg-[#8B5CF6] hover:text-white disabled:opacity-40 disabled:hover:bg-[#2A2D3E] disabled:hover:text-gray-200 transition-all duration-200 text-xs font-semibold"
+                                className="px-4 py-2 bg-[var(--color-border-strong)] text-gray-200 rounded-xl hover:bg-[var(--color-brand-purple)] hover:text-white disabled:opacity-40 disabled:hover:bg-[var(--color-border-strong)] disabled:hover:text-gray-200 transition-all duration-200 text-xs font-semibold"
                             >
                                 Previous
                             </button>
@@ -142,7 +142,7 @@ export default function CustomerOrderPage() {
                                     setIsOrdersAreLoaded(false);
                                 }}
                                 disabled={currentPage >= totalPages}
-                                className="px-4 py-2 bg-[#2A2D3E] text-gray-200 rounded-xl hover:bg-[#8B5CF6] hover:text-white disabled:opacity-40 disabled:hover:bg-[#2A2D3E] disabled:hover:text-gray-200 transition-all duration-200 text-xs font-semibold"
+                                className="px-4 py-2 bg-[var(--color-border-strong)] text-gray-200 rounded-xl hover:bg-[var(--color-brand-purple)] hover:text-white disabled:opacity-40 disabled:hover:bg-[var(--color-border-strong)] disabled:hover:text-gray-200 transition-all duration-200 text-xs font-semibold"
                             >
                                 Next
                             </button>
@@ -154,7 +154,7 @@ export default function CustomerOrderPage() {
                                 setPageSize(parseInt(e.target.value));
                                 setIsOrdersAreLoaded(false);
                             }}
-                            className="bg-[#2A2D3E] border border-[#2A2D3E] text-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="bg-[var(--color-border-strong)] border border-[var(--color-border-strong)] text-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[var(--color-brand-purple)] cursor-pointer"
                         >
                             <option value={2}>2 per page</option>
                             <option value={5}>5 per page</option>

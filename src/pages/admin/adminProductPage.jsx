@@ -74,21 +74,21 @@ export default function AdminProductPage() {
     /* ══ end LOGIC ══ */
 
     return (
-        <div className="w-full min-h-full p-6" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-full p-6" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Page header ── */}
             <div className="flex items-center justify-between mb-6">
                 <div>
                     <div className="flex items-center gap-3 mb-1">
                         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                            style={{ background: "rgba(79,142,247,0.12)", border: "1px solid rgba(79,142,247,0.2)" }}>
-                            <HiCube className="text-lg" style={{ color: "#4F8EF7" }} />
+                            style={{ background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent)" }}>
+                            <HiCube className="text-lg" style={{ color: "var(--color-brand-primary)" }} />
                         </div>
-                        <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h1 className="text-2xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Products
                         </h1>
                     </div>
-                    <p className="text-sm pl-12" style={{ color: "#7A8BA3" }}>
+                    <p className="text-sm pl-12" style={{ color: "var(--color-text-muted)" }}>
                         {products.length} product{products.length !== 1 ? "s" : ""} in the catalogue
                     </p>
                 </div>
@@ -104,15 +104,15 @@ export default function AdminProductPage() {
                 <>
                     {/* Table card */}
                     <div className="rounded-2xl overflow-hidden"
-                        style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                        style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                         <div className="overflow-x-auto">
                             <table className="w-full">
                                 <thead>
-                                    <tr style={{ background: "#151D2E", borderBottom: "1px solid #1E2D45" }}>
+                                    <tr style={{ background: "var(--color-bg-card)", borderBottom: "1px solid var(--color-border)" }}>
                                         {["", "ID", "Name", "Category", "Brand", "Price", "Stock", "Status", "Featured", "Actions"].map(h => (
                                             <th key={h}
                                                 className="text-left px-4 py-3.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap"
-                                                style={{ color: "#7A8BA3" }}>
+                                                style={{ color: "var(--color-text-muted)" }}>
                                                 {h === "Featured" ? `Featured (${products.filter(p => p.isFeatured).length}/5)` : h}
                                             </th>
                                         ))}
@@ -124,16 +124,16 @@ export default function AdminProductPage() {
                                             key={item.productId}
                                             className="transition-colors duration-150"
                                             style={{
-                                                borderBottom: "1px solid #1E2D45",
-                                                background: idx % 2 === 0 ? "transparent" : "rgba(21,29,46,0.4)",
+                                                borderBottom: "1px solid var(--color-border)",
+                                                background: idx % 2 === 0 ? "transparent" : "color-mix(in srgb, var(--color-bg-card) 40%, transparent)",
                                             }}
-                                            onMouseEnter={e => e.currentTarget.style.background = "rgba(79,142,247,0.04)"}
-                                            onMouseLeave={e => e.currentTarget.style.background = idx % 2 === 0 ? "transparent" : "rgba(21,29,46,0.4)"}
+                                            onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 4%, transparent)"}
+                                            onMouseLeave={e => e.currentTarget.style.background = idx % 2 === 0 ? "transparent" : "color-mix(in srgb, var(--color-bg-card) 40%, transparent)"}
                                         >
                                             {/* Thumbnail */}
                                             <td className="px-4 py-3">
                                                 <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0"
-                                                    style={{ background: "#151D2E", border: "1px solid #1E2D45" }}>
+                                                    style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)" }}>
                                                     <img
                                                         src={item.images?.[0] || "/placeholder.png"}
                                                         alt={item.name}
@@ -145,41 +145,41 @@ export default function AdminProductPage() {
                                             {/* Product ID */}
                                             <td className="px-4 py-3">
                                                 <span className="text-xs font-mono font-semibold px-2 py-1 rounded-md"
-                                                    style={{ background: "rgba(30,45,69,0.6)", color: "#4F8EF7" }}>
+                                                    style={{ background: "color-mix(in srgb, var(--color-border) 60%, transparent)", color: "var(--color-brand-primary)" }}>
                                                     {item.productId}
                                                 </span>
                                             </td>
 
                                             {/* Name */}
                                             <td className="px-4 py-3" style={{ maxWidth: "200px" }}>
-                                                <p className="text-sm font-semibold line-clamp-2" style={{ color: "#E8EDF5" }}>
+                                                <p className="text-sm font-semibold line-clamp-2" style={{ color: "var(--color-text-primary)" }}>
                                                     {item.name}
                                                 </p>
                                                 {item.model && (
-                                                    <p className="text-xs mt-0.5" style={{ color: "#7A8BA3" }}>{item.model}</p>
+                                                    <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>{item.model}</p>
                                                 )}
                                             </td>
 
                                             {/* Category */}
                                             <td className="px-4 py-3">
                                                 <span className="text-xs font-semibold px-2.5 py-1 rounded-lg"
-                                                    style={{ background: "rgba(157,111,255,0.1)", color: "#9D6FFF", border: "1px solid rgba(157,111,255,0.2)" }}>
+                                                    style={{ background: "color-mix(in srgb, var(--color-brand-secondary) 10%, transparent)", color: "var(--color-brand-secondary)", border: "1px solid color-mix(in srgb, var(--color-brand-secondary) 20%, transparent)" }}>
                                                     {item.category}
                                                 </span>
                                             </td>
 
                                             {/* Brand */}
-                                            <td className="px-4 py-3 text-sm" style={{ color: "#7A8BA3" }}>
+                                            <td className="px-4 py-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
                                                 {item.brand || "—"}
                                             </td>
 
                                             {/* Price */}
                                             <td className="px-4 py-3">
-                                                <p className="text-sm font-bold" style={{ color: "#10B981" }}>
+                                                <p className="text-sm font-bold" style={{ color: "var(--color-success)" }}>
                                                     LKR {Number(item.price).toLocaleString()}
                                                 </p>
                                                 {item.labelledPrice > item.price && (
-                                                    <p className="text-xs line-through" style={{ color: "#F04E37" }}>
+                                                    <p className="text-xs line-through" style={{ color: "var(--color-danger)" }}>
                                                         LKR {Number(item.labelledPrice).toLocaleString()}
                                                     </p>
                                                 )}
@@ -188,7 +188,7 @@ export default function AdminProductPage() {
                                             {/* Stock */}
                                             <td className="px-4 py-3">
                                                 <span className="text-sm font-semibold"
-                                                    style={{ color: item.stock > 10 ? "#10B981" : item.stock > 0 ? "#F59E0B" : "#F04E37" }}>
+                                                    style={{ color: item.stock > 10 ? "var(--color-success)" : item.stock > 0 ? "var(--color-warning)" : "var(--color-danger)" }}>
                                                     {item.stock}
                                                 </span>
                                             </td>
@@ -197,12 +197,12 @@ export default function AdminProductPage() {
                                             <td className="px-4 py-3">
                                                 {item.availability || item.isAvailable ? (
                                                     <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
-                                                        style={{ background: "rgba(16,185,129,0.1)", color: "#10B981", border: "1px solid rgba(16,185,129,0.2)" }}>
+                                                        style={{ background: "color-mix(in srgb, var(--color-success) 10%, transparent)", color: "var(--color-success)", border: "1px solid color-mix(in srgb, var(--color-success) 20%, transparent)" }}>
                                                         In Stock
                                                     </span>
                                                 ) : (
                                                     <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
-                                                        style={{ background: "rgba(240,78,55,0.1)", color: "#F04E37", border: "1px solid rgba(240,78,55,0.2)" }}>
+                                                        style={{ background: "color-mix(in srgb, var(--color-danger) 10%, transparent)", color: "var(--color-danger)", border: "1px solid color-mix(in srgb, var(--color-danger) 20%, transparent)" }}>
                                                         Out of Stock
                                                     </span>
                                                 )}
@@ -216,8 +216,8 @@ export default function AdminProductPage() {
                                                         onClick={() => handleToggleFeatured(item)}
                                                         className="relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-200 focus:outline-none cursor-pointer"
                                                         style={{
-                                                            background: item.isFeatured ? "#4F8EF7" : "#1E2D45",
-                                                            border: item.isFeatured ? "1px solid #4F8EF7" : "1px solid #2A3B55"
+                                                            background: item.isFeatured ? "var(--color-brand-primary)" : "var(--color-border)",
+                                                            border: item.isFeatured ? "1px solid var(--color-brand-primary)" : "1px solid var(--color-border-muted)"
                                                         }}
                                                         title={item.isFeatured ? "Featured in Slideshow (Click to remove)" : "Click to feature in Slideshow (Max 5)"}
                                                     >
@@ -227,7 +227,7 @@ export default function AdminProductPage() {
                                                             }`}
                                                         />
                                                     </button>
-                                                    <span className="text-xs font-medium" style={{ color: item.isFeatured ? "#4F8EF7" : "#7A8BA3" }}>
+                                                    <span className="text-xs font-medium" style={{ color: item.isFeatured ? "var(--color-brand-primary)" : "var(--color-text-muted)" }}>
                                                         {item.isFeatured ? "Featured" : "No"}
                                                     </span>
                                                 </div>
@@ -244,9 +244,9 @@ export default function AdminProductPage() {
                                                         to="/admin/edit-products"
                                                         state={item}
                                                         className="flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200"
-                                                        style={{ background: "rgba(79,142,247,0.1)", color: "#4F8EF7", border: "1px solid rgba(79,142,247,0.2)" }}
-                                                        onMouseEnter={e => { e.currentTarget.style.background = "rgba(79,142,247,0.2)"; }}
-                                                        onMouseLeave={e => { e.currentTarget.style.background = "rgba(79,142,247,0.1)"; }}
+                                                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)", color: "var(--color-brand-primary)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent)" }}
+                                                        onMouseEnter={e => { e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 20%, transparent)"; }}
+                                                        onMouseLeave={e => { e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)"; }}
                                                         title="Edit product"
                                                     >
                                                         <BiEdit className="text-base" />
@@ -263,8 +263,8 @@ export default function AdminProductPage() {
                         {products.length === 0 && (
                             <div className="flex flex-col items-center justify-center py-20 gap-3">
                                 <span className="text-5xl">📦</span>
-                                <p className="font-semibold" style={{ color: "#E8EDF5" }}>No products yet</p>
-                                <p className="text-sm" style={{ color: "#7A8BA3" }}>Add your first product to get started.</p>
+                                <p className="font-semibold" style={{ color: "var(--color-text-primary)" }}>No products yet</p>
+                                <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>Add your first product to get started.</p>
                                 <Link to="/admin/add-products" className="btn-primary mt-2 text-sm">
                                     <FaPlus /> Add Product
                                 </Link>

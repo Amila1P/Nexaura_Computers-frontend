@@ -51,7 +51,7 @@ export default function SitemapPage() {
         {
             title: "Main Storefront",
             icon: HiShoppingBag,
-            color: "#4F8EF7",
+            color: "var(--color-brand-primary)",
             description: "Core browsing, deals, and communication hubs",
             links: [
                 { label: "Home Page", path: "/", desc: "Hero promotions, featured rigs, and trust benefits" },
@@ -64,7 +64,7 @@ export default function SitemapPage() {
         {
             title: "Hardware Categories",
             icon: HiCube,
-            color: "#9D6FFF",
+            color: "var(--color-brand-secondary)",
             description: "Filtered catalog links by hardware classification",
             links: allCategories.map((cat) => ({
                 label: cat,
@@ -75,7 +75,7 @@ export default function SitemapPage() {
         {
             title: "Customer Account Portal",
             icon: HiUserCircle,
-            color: "#10B981",
+            color: "var(--color-success)",
             description: "User authentication, personal orders, and profile management",
             links: [
                 { label: "Sign In", path: "/login", desc: "Email/password login and Google OAuth authorization" },
@@ -87,7 +87,7 @@ export default function SitemapPage() {
         {
             title: "Admin Suite (Authorized)",
             icon: HiCog,
-            color: "#F59E0B",
+            color: "var(--color-warning)",
             description: "Protected administrative management and analytics portal",
             links: [
                 { label: "Admin Dashboard", path: "/admin", desc: "KPI metrics, sales velocity charts, and order breakdown" },
@@ -103,7 +103,7 @@ export default function SitemapPage() {
         {
             title: "Legal & Information",
             icon: HiShieldCheck,
-            color: "#06B6D4",
+            color: "var(--color-brand-cyan)",
             description: "Legal agreements, terms, and website governance",
             links: [
                 { label: "Privacy Policy", path: "/privacy-policy", desc: "Data protection, cookies, and privacy rights" },
@@ -125,7 +125,7 @@ export default function SitemapPage() {
     }).filter((section) => section.links.length > 0);
 
     return (
-        <div className="w-full min-h-screen flex flex-col justify-between" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-screen flex flex-col justify-between" style={{ background: "var(--color-bg-main)" }}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex-1 w-full">
 
                 {/* ── HEADER ── */}
@@ -133,26 +133,26 @@ export default function SitemapPage() {
                     <div
                         className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mb-4"
                         style={{
-                            background: "rgba(79,142,247,0.12)",
-                            color: "#4F8EF7",
-                            border: "1px solid rgba(79,142,247,0.25)",
+                            background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)",
+                            color: "var(--color-brand-primary)",
+                            border: "1px solid color-mix(in srgb, var(--color-brand-primary) 25%, transparent)",
                         }}
                     >
                         <HiMap className="text-base" /> Complete Architecture Directory
                     </div>
                     <h1
                         className="text-3xl sm:text-4xl lg:text-5xl font-black mb-3"
-                        style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}
+                        style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}
                     >
                         Website Sitemap
                     </h1>
-                    <p className="text-sm sm:text-base max-w-2xl mx-auto mb-6" style={{ color: "#7A8BA3" }}>
+                    <p className="text-sm sm:text-base max-w-2xl mx-auto mb-6" style={{ color: "var(--color-text-muted)" }}>
                         Explore the complete structure of NexAura Computers. Easily navigate between our customer storefront, hardware catalog categories, customer accounts, and legal terms.
                     </p>
 
                     {/* Interactive Filter Bar */}
                     <div className="max-w-md mx-auto relative">
-                        <HiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-lg" style={{ color: "#7A8BA3" }} />
+                        <HiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-lg" style={{ color: "var(--color-text-muted)" }} />
                         <input
                             type="text"
                             placeholder="Filter sitemap pages, categories, or links..."
@@ -160,19 +160,19 @@ export default function SitemapPage() {
                             onChange={(e) => setSearch(e.target.value)}
                             className="w-full pl-11 pr-4 py-3 rounded-2xl text-sm transition-all outline-none"
                             style={{
-                                background: "#0F1623",
-                                border: "1px solid #1E2D45",
-                                color: "#E8EDF5",
+                                background: "var(--color-bg-surface)",
+                                border: "1px solid var(--color-border)",
+                                color: "var(--color-text-primary)",
                             }}
-                            onFocus={(e) => (e.target.style.borderColor = "#4F8EF7")}
-                            onBlur={(e) => (e.target.style.borderColor = "#1E2D45")}
+                            onFocus={(e) => (e.target.style.borderColor = "var(--color-brand-primary)")}
+                            onBlur={(e) => (e.target.style.borderColor = "var(--color-border)")}
                         />
                         {search && (
                             <button
                                 type="button"
                                 onClick={() => setSearch("")}
                                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold px-2 py-0.5 rounded-md hover:text-white"
-                                style={{ background: "#1E2D45", color: "#7A8BA3" }}
+                                style={{ background: "var(--color-border)", color: "var(--color-text-muted)" }}
                             >
                                 Clear
                             </button>
@@ -188,20 +188,20 @@ export default function SitemapPage() {
                             <section
                                 key={section.title}
                                 className="p-6 sm:p-8 rounded-3xl"
-                                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
+                                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
                             >
                                 <div className="flex items-center gap-3 mb-2">
                                     <div
                                         className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                                        style={{ background: `${section.color}1A`, border: `1px solid ${section.color}33` }}
+                                        style={{ background: `color-mix(in srgb, ${section.color} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${section.color} 20%, transparent)` }}
                                     >
                                         <Icon className="text-xl" style={{ color: section.color }} />
                                     </div>
                                     <div>
-                                        <h2 className="text-xl font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                                        <h2 className="text-xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                             {section.title}
                                         </h2>
-                                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                             {section.description} ({section.links.length} destination{section.links.length !== 1 ? "s" : ""})
                                         </p>
                                     </div>
@@ -214,8 +214,8 @@ export default function SitemapPage() {
                                             to={link.path}
                                             className="p-4 rounded-2xl flex flex-col justify-between transition-all duration-200 group"
                                             style={{
-                                                background: "#151D2E",
-                                                border: "1px solid #1E2D45",
+                                                background: "var(--color-bg-card)",
+                                                border: "1px solid var(--color-border)",
                                                 textDecoration: "none",
                                             }}
                                             onMouseEnter={(e) => {
@@ -223,24 +223,24 @@ export default function SitemapPage() {
                                                 e.currentTarget.style.transform = "translateY(-2px)";
                                             }}
                                             onMouseLeave={(e) => {
-                                                e.currentTarget.style.borderColor = "#1E2D45";
+                                                e.currentTarget.style.borderColor = "var(--color-border)";
                                                 e.currentTarget.style.transform = "translateY(0)";
                                             }}
                                         >
                                             <div className="flex items-start justify-between gap-2 mb-2">
-                                                <p className="text-sm font-bold group-hover:text-[#4F8EF7] transition-colors" style={{ color: "#E8EDF5" }}>
+                                                <p className="text-sm font-bold group-hover:text-[var(--color-brand-primary)] transition-colors" style={{ color: "var(--color-text-primary)" }}>
                                                     {link.label}
                                                 </p>
-                                                <HiChevronRight className="text-base shrink-0 group-hover:translate-x-1 transition-transform" style={{ color: "#7A8BA3" }} />
+                                                <HiChevronRight className="text-base shrink-0 group-hover:translate-x-1 transition-transform" style={{ color: "var(--color-text-muted)" }} />
                                             </div>
-                                            <p className="text-xs leading-relaxed line-clamp-2 mb-3" style={{ color: "#7A8BA3" }}>
+                                            <p className="text-xs leading-relaxed line-clamp-2 mb-3" style={{ color: "var(--color-text-muted)" }}>
                                                 {link.desc}
                                             </p>
-                                            <div className="mt-auto pt-2 border-t flex items-center justify-between" style={{ borderColor: "rgba(30,45,69,0.6)" }}>
-                                                <span className="text-[11px] font-mono" style={{ color: "#4F8EF7" }}>
+                                            <div className="mt-auto pt-2 border-t flex items-center justify-between" style={{ borderColor: "color-mix(in srgb, var(--color-border) 60%, transparent)" }}>
+                                                <span className="text-[11px] font-mono" style={{ color: "var(--color-brand-primary)" }}>
                                                     {link.path}
                                                 </span>
-                                                <HiExternalLink className="text-xs" style={{ color: "#7A8BA3" }} />
+                                                <HiExternalLink className="text-xs" style={{ color: "var(--color-text-muted)" }} />
                                             </div>
                                         </Link>
                                     ))}
@@ -252,12 +252,12 @@ export default function SitemapPage() {
                     {filteredSections.length === 0 && (
                         <div
                             className="p-12 rounded-3xl text-center"
-                            style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
+                            style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
                         >
-                            <p className="text-lg font-bold" style={{ color: "#E8EDF5" }}>
+                            <p className="text-lg font-bold" style={{ color: "var(--color-text-primary)" }}>
                                 No sitemap pages match "{search}"
                             </p>
-                            <p className="text-sm mt-1 mb-4" style={{ color: "#7A8BA3" }}>
+                            <p className="text-sm mt-1 mb-4" style={{ color: "var(--color-text-muted)" }}>
                                 Try searching for another keyword or browse the full structure.
                             </p>
                             <button

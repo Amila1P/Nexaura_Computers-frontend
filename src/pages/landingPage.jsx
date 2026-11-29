@@ -34,7 +34,7 @@ const HERO_SLIDES = [
         sub: "Premium gaming rigs, ultra-fast laptops & pro components — all at unbeatable prices.",
         cta: "Shop Now",
         ctaLink: "/products",
-        accent: "#4F8EF7",
+        accent: "var(--color-brand-primary)",
     },
     {
         tag: "⚡ Limited Offer",
@@ -42,7 +42,7 @@ const HERO_SLIDES = [
         sub: "Grab our best deals on monitors, peripherals, and gaming accessories before they're gone.",
         cta: "View Deals",
         ctaLink: "/products",
-        accent: "#F59E0B",
+        accent: "var(--color-warning)",
     },
 ];
 
@@ -93,18 +93,18 @@ export default function LandingPage() {
     const hero = HERO_SLIDES[slide];
 
     return (
-        <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-screen" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ─────────────────────────────────────────
                 HERO SECTION
             ───────────────────────────────────────── */}
             <section
                 className="relative w-full min-h-[calc(100vh-70px)] flex items-center overflow-hidden"
-                style={{ background: "linear-gradient(135deg,#080C14 0%,#0F1623 60%,#080C14 100%)" }}
+                style={{ background: "linear-gradient(135deg,var(--color-bg-main) 0%,var(--color-bg-surface) 60%,var(--color-bg-main) 100%)" }}
             >
                 {/* Decorative glow orbs */}
-                <div className="absolute top-[-120px] left-[10%] w-[500px] h-[500px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse,rgba(79,142,247,0.1) 0%,transparent 70%)" }} />
-                <div className="absolute bottom-[-80px] right-[5%] w-[400px] h-[400px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse,rgba(157,111,255,0.08) 0%,transparent 70%)" }} />
+                <div className="absolute top-[-120px] left-[10%] w-[500px] h-[500px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse,color-mix(in srgb, var(--color-brand-primary) 10%, transparent) 0%,transparent 70%)" }} />
+                <div className="absolute bottom-[-80px] right-[5%] w-[400px] h-[400px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse,color-mix(in srgb, var(--color-brand-secondary) 8%, transparent) 0%,transparent 70%)" }} />
 
                 <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full flex flex-col lg:flex-row items-center gap-16">
 
@@ -114,7 +114,7 @@ export default function LandingPage() {
                         <span
                             key={`tag-${slide}`}
                             className="inline-flex items-center gap-2 w-fit px-4 py-1.5 rounded-full text-sm font-semibold animate-fade-in"
-                            style={{ background: "rgba(79,142,247,0.1)", border: "1px solid rgba(79,142,247,0.3)", color: "#4F8EF7" }}
+                            style={{ background: "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)", color: "var(--color-brand-primary)" }}
                         >
                             {hero.tag}
                         </span>
@@ -123,7 +123,7 @@ export default function LandingPage() {
                         <h1
                             key={`h1-${slide}`}
                             className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight animate-fade-in-up"
-                            style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif", whiteSpace: "pre-line" }}
+                            style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif", whiteSpace: "pre-line" }}
                         >
                             {hero.title.split("\n")[0]}{"\n"}
                             <span className="gradient-text">{hero.title.split("\n")[1]}</span>
@@ -132,7 +132,7 @@ export default function LandingPage() {
                         <p
                             key={`sub-${slide}`}
                             className="text-lg max-w-xl animate-fade-in-up stagger-2"
-                            style={{ color: "#7A8BA3", lineHeight: 1.7 }}
+                            style={{ color: "var(--color-text-muted)", lineHeight: 1.7 }}
                         >
                             {hero.sub}
                         </p>
@@ -152,7 +152,7 @@ export default function LandingPage() {
                             {[["50K+", "Happy Customers"], ["5K+", "Products Listed"], ["99%", "Positive Reviews"]].map(([num, lbl]) => (
                                 <div key={lbl}>
                                     <p className="text-2xl font-black gradient-text">{num}</p>
-                                    <p className="text-xs mt-0.5" style={{ color: "#7A8BA3" }}>{lbl}</p>
+                                    <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>{lbl}</p>
                                 </div>
                             ))}
                         </div>
@@ -171,7 +171,7 @@ export default function LandingPage() {
                             key={i}
                             onClick={() => setSlide(i)}
                             className="rounded-full transition-all duration-300"
-                            style={{ width: i === slide ? "24px" : "8px", height: "8px", background: i === slide ? "#4F8EF7" : "rgba(122,139,163,0.4)" }}
+                            style={{ width: i === slide ? "24px" : "8px", height: "8px", background: i === slide ? "var(--color-brand-primary)" : "color-mix(in srgb, var(--color-text-muted) 40%, transparent)" }}
                         />
                     ))}
                 </div>
@@ -180,16 +180,16 @@ export default function LandingPage() {
             {/* ─────────────────────────────────────────
                 TRUST BADGES
             ───────────────────────────────────────── */}
-            <section style={{ background: "#0F1623", borderTop: "1px solid #1E2D45", borderBottom: "1px solid #1E2D45" }}>
+            <section style={{ background: "var(--color-bg-surface)", borderTop: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }}>
                 <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
                     {trustBadges.map(({ icon: Icon, title, desc }) => (
                         <div key={title} className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(79,142,247,0.1)" }}>
-                                <Icon className="text-xl" style={{ color: "#4F8EF7" }} />
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)" }}>
+                                <Icon className="text-xl" style={{ color: "var(--color-brand-primary)" }} />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold" style={{ color: "#E8EDF5" }}>{title}</p>
-                                <p className="text-xs" style={{ color: "#7A8BA3" }}>{desc}</p>
+                                <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{title}</p>
+                                <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{desc}</p>
                             </div>
                         </div>
                     ))}
@@ -206,7 +206,7 @@ export default function LandingPage() {
                         <h2 className="section-title">Shop by Category</h2>
                         <p className="section-subtitle" style={{ marginBottom: 0 }}>Browse our full range of tech categories</p>
                     </div>
-                    <Link to="/products" className="hidden sm:flex items-center gap-1.5 text-sm font-medium" style={{ color: "#4F8EF7" }}>
+                    <Link to="/products" className="hidden sm:flex items-center gap-1.5 text-sm font-medium" style={{ color: "var(--color-brand-primary)" }}>
                         View All <HiArrowRight />
                     </Link>
                 </div>
@@ -218,11 +218,11 @@ export default function LandingPage() {
                             to="/products"
                             className={`card flex flex-col items-center justify-center gap-3 py-6 px-2 cursor-pointer animate-fade-in-up stagger-${Math.min(idx + 1, 6)}`}
                             style={{ textDecoration: "none" }}
-                            onMouseEnter={e => e.currentTarget.style.borderColor = "#4F8EF7"}
-                            onMouseLeave={e => e.currentTarget.style.borderColor = "#1E2D45"}
+                            onMouseEnter={e => e.currentTarget.style.borderColor = "var(--color-brand-primary)"}
+                            onMouseLeave={e => e.currentTarget.style.borderColor = "var(--color-border)"}
                         >
                             <span className="text-4xl">{icon}</span>
-                            <p className="text-xs font-semibold text-center" style={{ color: "#7A8BA3" }}>{label}</p>
+                            <p className="text-xs font-semibold text-center" style={{ color: "var(--color-text-muted)" }}>{label}</p>
                         </Link>
                     ))}
                 </div>
@@ -232,7 +232,7 @@ export default function LandingPage() {
                 FEATURED PRODUCTS
             ───────────────────────────────────────── */}
             {products.length > 0 && (
-                <section style={{ background: "#0F1623" }}>
+                <section style={{ background: "var(--color-bg-surface)" }}>
                     <div className="max-w-7xl mx-auto px-6 py-16">
                         <div className="flex items-end justify-between mb-8">
                             <div>
@@ -240,7 +240,7 @@ export default function LandingPage() {
                                 <h2 className="section-title">Featured Products</h2>
                                 <p className="section-subtitle" style={{ marginBottom: 0 }}>Hand-picked top sellers just for you</p>
                             </div>
-                            <Link to="/products" className="hidden sm:flex items-center gap-1.5 text-sm font-medium" style={{ color: "#4F8EF7" }}>
+                            <Link to="/products" className="hidden sm:flex items-center gap-1.5 text-sm font-medium" style={{ color: "var(--color-brand-primary)" }}>
                                 See All <HiArrowRight />
                             </Link>
                         </div>
@@ -255,7 +255,7 @@ export default function LandingPage() {
                                     style={{ textDecoration: "none" }}
                                 >
                                     {/* Image */}
-                                    <div className="relative w-full aspect-square overflow-hidden" style={{ background: "#0F1623" }}>
+                                    <div className="relative w-full aspect-square overflow-hidden" style={{ background: "var(--color-bg-surface)" }}>
                                         {product.labelledPrice > product.price && (
                                             <span className="badge badge-sale absolute top-2 left-2 z-10">Sale</span>
                                         )}
@@ -268,14 +268,14 @@ export default function LandingPage() {
 
                                     {/* Info */}
                                     <div className="p-4 flex flex-col gap-2">
-                                        <p className="text-sm font-semibold line-clamp-2" style={{ color: "#E8EDF5" }}>{product.name}</p>
+                                        <p className="text-sm font-semibold line-clamp-2" style={{ color: "var(--color-text-primary)" }}>{product.name}</p>
                                         <div className="flex flex-col gap-0.5">
                                             {product.labelledPrice > product.price && (
-                                                <span className="text-xs line-through" style={{ color: "#F04E37" }}>
+                                                <span className="text-xs line-through" style={{ color: "var(--color-danger)" }}>
                                                     {getFormattedPrice(product.labelledPrice)}
                                                 </span>
                                             )}
-                                            <span className="text-base font-bold" style={{ color: "#10B981" }}>
+                                            <span className="text-base font-bold" style={{ color: "var(--color-success)" }}>
                                                 {getFormattedPrice(product.price)}
                                             </span>
                                         </div>
@@ -299,20 +299,20 @@ export default function LandingPage() {
             <section className="max-w-7xl mx-auto px-6 py-16">
                 <div
                     className="relative rounded-2xl overflow-hidden p-10 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8"
-                    style={{ background: "linear-gradient(135deg,#111B30 0%,#0F1623 100%)", border: "1px solid #1E2D45" }}
+                    style={{ background: "linear-gradient(135deg,var(--color-bg-navy) 0%,var(--color-bg-surface) 100%)", border: "1px solid var(--color-border)" }}
                 >
                     {/* Glow */}
-                    <div className="absolute right-0 top-0 w-64 h-64 pointer-events-none" style={{ background: "radial-gradient(ellipse at top right,rgba(79,142,247,0.15),transparent 70%)" }} />
+                    <div className="absolute right-0 top-0 w-64 h-64 pointer-events-none" style={{ background: "radial-gradient(ellipse at top right,color-mix(in srgb, var(--color-brand-primary) 15%, transparent),transparent 70%)" }} />
 
                     <div className="flex flex-col gap-3 relative z-10">
-                        <span className="flex items-center gap-2 text-sm font-semibold w-fit px-3 py-1 rounded-full" style={{ background: "rgba(245,158,11,0.1)", color: "#F59E0B", border: "1px solid rgba(245,158,11,0.3)" }}>
+                        <span className="flex items-center gap-2 text-sm font-semibold w-fit px-3 py-1 rounded-full" style={{ background: "color-mix(in srgb, var(--color-warning) 10%, transparent)", color: "var(--color-warning)", border: "1px solid color-mix(in srgb, var(--color-warning) 30%, transparent)" }}>
                             <HiLightningBolt /> Flash Sale — Limited Time
                         </span>
-                        <h2 className="text-3xl lg:text-4xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h2 className="text-3xl lg:text-4xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Ready to Build Your<br />
                             <span className="gradient-text">Dream Setup?</span>
                         </h2>
-                        <p style={{ color: "#7A8BA3", maxWidth: "480px" }}>
+                        <p style={{ color: "var(--color-text-muted)", maxWidth: "480px" }}>
                             Get personalized recommendations from our expert team. We'll help you pick the perfect hardware for your budget and goals.
                         </p>
                     </div>

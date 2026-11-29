@@ -130,33 +130,33 @@ export default function AdminSettingsPage() {
     }
 
     return (
-        <div className="w-full min-h-full p-6" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-full p-6" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Page Header ── */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(79,142,247,0.12)", border: "1px solid rgba(79,142,247,0.2)" }}>
-                        <HiCog className="text-xl" style={{ color: "#4F8EF7" }} />
+                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent)" }}>
+                        <HiCog className="text-xl" style={{ color: "var(--color-brand-primary)" }} />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                            <h1 className="text-2xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                 Store Settings
                             </h1>
                             <span
                                 className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold"
                                 style={{
-                                    background: "rgba(16,185,129,0.1)",
-                                    color: "#10B981",
-                                    border: "1px solid rgba(16,185,129,0.25)",
+                                    background: "color-mix(in srgb, var(--color-success) 10%, transparent)",
+                                    color: "var(--color-success)",
+                                    border: "1px solid color-mix(in srgb, var(--color-success) 25%, transparent)",
                                 }}
                             >
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] animate-pulse" />
                                 MongoDB Synced
                             </span>
                         </div>
-                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                             Configure store identity, regional shipping rates, and payment gateway rules
                         </p>
                     </div>
@@ -167,9 +167,9 @@ export default function AdminSettingsPage() {
                         type="button"
                         onClick={handleResetDefaults}
                         className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all"
-                        style={{ background: "#151D2E", color: "#7A8BA3", border: "1px solid #1E2D45" }}
-                        onMouseEnter={e => { e.currentTarget.style.color = "#E8EDF5"; }}
-                        onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                        style={{ background: "var(--color-bg-card)", color: "var(--color-text-muted)", border: "1px solid var(--color-border)" }}
+                        onMouseEnter={e => { e.currentTarget.style.color = "var(--color-text-primary)"; }}
+                        onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                     >
                         <HiRefresh className="text-sm" /> Reset Defaults
                     </button>
@@ -179,8 +179,8 @@ export default function AdminSettingsPage() {
                         disabled={isSaving}
                         className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg transition-all"
                         style={{
-                            background: "linear-gradient(135deg, #4F8EF7, #2563EB)",
-                            boxShadow: "0 4px 15px rgba(79,142,247,0.3)",
+                            background: "linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-deep))",
+                            boxShadow: "0 4px 15px color-mix(in srgb, var(--color-brand-primary) 30%, transparent)",
                             opacity: isSaving ? 0.7 : 1,
                         }}
                     >
@@ -192,7 +192,7 @@ export default function AdminSettingsPage() {
 
             {/* ── Section Navigation Tabs ── */}
             <div className="flex gap-2 p-1.5 rounded-2xl mb-8 max-w-xl"
-                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                 {[
                     { id: "general",  label: "Store Identity", icon: HiOfficeBuilding },
                     { id: "shipping", label: "Shipping & Delivery", icon: HiTruck },
@@ -203,9 +203,9 @@ export default function AdminSettingsPage() {
                         onClick={() => setActiveSection(id)}
                         className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all"
                         style={{
-                            background: activeSection === id ? "rgba(79,142,247,0.15)" : "transparent",
-                            color: activeSection === id ? "#4F8EF7" : "#7A8BA3",
-                            border: activeSection === id ? "1px solid rgba(79,142,247,0.3)" : "1px solid transparent",
+                            background: activeSection === id ? "color-mix(in srgb, var(--color-brand-primary) 15%, transparent)" : "transparent",
+                            color: activeSection === id ? "var(--color-brand-primary)" : "var(--color-text-muted)",
+                            border: activeSection === id ? "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)" : "1px solid transparent",
                         }}
                     >
                         <Icon className="text-sm" />
@@ -226,17 +226,17 @@ export default function AdminSettingsPage() {
                 ══════════════════════════════════════ */}
                 {activeSection === "general" && (
                     <div className="space-y-6">
-                        <div className="p-6 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                            <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: "#1E2D45" }}>
-                                <HiOfficeBuilding className="text-lg" style={{ color: "#4F8EF7" }} />
-                                <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "#E8EDF5" }}>
+                        <div className="p-6 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                            <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+                                <HiOfficeBuilding className="text-lg" style={{ color: "var(--color-brand-primary)" }} />
+                                <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "var(--color-text-primary)" }}>
                                     Brand & Store Profile
                                 </h2>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Store Brand Name
                                     </label>
                                     <input
@@ -244,12 +244,12 @@ export default function AdminSettingsPage() {
                                         value={settings.storeName}
                                         onChange={e => handleFieldChange("storeName", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Brand Tagline
                                     </label>
                                     <input
@@ -257,12 +257,12 @@ export default function AdminSettingsPage() {
                                         value={settings.tagline}
                                         onChange={e => handleFieldChange("tagline", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Store Logo Path / URL
                                     </label>
                                     <input
@@ -270,19 +270,19 @@ export default function AdminSettingsPage() {
                                         value={settings.logoUrl}
                                         onChange={e => handleFieldChange("logoUrl", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Default Base Currency
                                     </label>
                                     <select
                                         value={settings.currency}
                                         onChange={e => handleFieldChange("currency", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     >
                                         <option value="LKR">LKR (Sri Lankan Rupee)</option>
                                         <option value="USD">USD ($)</option>
@@ -292,17 +292,17 @@ export default function AdminSettingsPage() {
                             </div>
                         </div>
 
-                        <div className="p-6 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                            <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: "#1E2D45" }}>
-                                <HiMail className="text-lg" style={{ color: "#9D6FFF" }} />
-                                <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "#E8EDF5" }}>
+                        <div className="p-6 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                            <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+                                <HiMail className="text-lg" style={{ color: "var(--color-brand-secondary)" }} />
+                                <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "var(--color-text-primary)" }}>
                                     Contact & Support Details
                                 </h2>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Customer Support Email
                                     </label>
                                     <input
@@ -310,12 +310,12 @@ export default function AdminSettingsPage() {
                                         value={settings.supportEmail}
                                         onChange={e => handleFieldChange("supportEmail", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Customer Care Hotline
                                     </label>
                                     <input
@@ -323,12 +323,12 @@ export default function AdminSettingsPage() {
                                         value={settings.contactPhone}
                                         onChange={e => handleFieldChange("contactPhone", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Store Head Office / Pickup Address
                                     </label>
                                     <input
@@ -336,7 +336,7 @@ export default function AdminSettingsPage() {
                                         value={settings.storeAddress}
                                         onChange={e => handleFieldChange("storeAddress", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                             </div>
@@ -349,17 +349,17 @@ export default function AdminSettingsPage() {
                 ══════════════════════════════════════ */}
                 {activeSection === "shipping" && (
                     <div className="space-y-6">
-                        <div className="p-6 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                            <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: "#1E2D45" }}>
-                                <HiTruck className="text-lg" style={{ color: "#10B981" }} />
-                                <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "#E8EDF5" }}>
+                        <div className="p-6 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                            <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+                                <HiTruck className="text-lg" style={{ color: "var(--color-success)" }} />
+                                <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "var(--color-text-primary)" }}>
                                     Shipping Methods & Rates
                                 </h2>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Standard Courier Rate (LKR)
                                     </label>
                                     <input
@@ -368,15 +368,15 @@ export default function AdminSettingsPage() {
                                         value={settings.standardShippingFee}
                                         onChange={e => handleFieldChange("standardShippingFee", Number(e.target.value))}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
-                                    <p className="text-[11px] mt-1" style={{ color: "#7A8BA3" }}>
+                                    <p className="text-[11px] mt-1" style={{ color: "var(--color-text-muted)" }}>
                                         Applied by default to islandwide deliveries
                                     </p>
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Standard Delivery Window
                                     </label>
                                     <input
@@ -384,12 +384,12 @@ export default function AdminSettingsPage() {
                                         value={settings.estimatedStandardDays}
                                         onChange={e => handleFieldChange("estimatedStandardDays", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Express / Same-Day Courier Rate (LKR)
                                     </label>
                                     <input
@@ -398,12 +398,12 @@ export default function AdminSettingsPage() {
                                         value={settings.expressShippingFee}
                                         onChange={e => handleFieldChange("expressShippingFee", Number(e.target.value))}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Express Delivery Window
                                     </label>
                                     <input
@@ -411,13 +411,13 @@ export default function AdminSettingsPage() {
                                         value={settings.estimatedExpressDays}
                                         onChange={e => handleFieldChange("estimatedExpressDays", e.target.value)}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div className="md:col-span-2 pt-2">
-                                    <div className="p-4 rounded-xl" style={{ background: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.2)" }}>
-                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#10B981" }}>
+                                    <div className="p-4 rounded-xl" style={{ background: "color-mix(in srgb, var(--color-success) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--color-success) 20%, transparent)" }}>
+                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-success)" }}>
                                             Free Shipping Minimum Order Qualifying Threshold (LKR)
                                         </label>
                                         <div className="flex items-center gap-3">
@@ -427,9 +427,9 @@ export default function AdminSettingsPage() {
                                                 value={settings.freeShippingThreshold}
                                                 onChange={e => handleFieldChange("freeShippingThreshold", Number(e.target.value))}
                                                 className="w-full max-w-xs px-3 py-2.5 rounded-xl text-xs outline-none"
-                                                style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                                style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                             />
-                                            <span className="text-xs" style={{ color: "#7A8BA3" }}>
+                                            <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                                 Orders above LKR {settings.freeShippingThreshold.toLocaleString()} automatically receive free shipping.
                                             </span>
                                         </div>
@@ -449,20 +449,20 @@ export default function AdminSettingsPage() {
                         {/* Gateway 1: Cash on Delivery (COD) */}
                         <div className="p-6 rounded-2xl transition-all"
                             style={{
-                                background: "#0F1623",
-                                border: settings.codEnabled ? "1px solid rgba(79,142,247,0.3)" : "1px solid #1E2D45",
+                                background: "var(--color-bg-surface)",
+                                border: settings.codEnabled ? "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)" : "1px solid var(--color-border)",
                             }}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold"
-                                        style={{ background: "rgba(79,142,247,0.12)", color: "#4F8EF7" }}>
+                                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)", color: "var(--color-brand-primary)" }}>
                                         COD
                                     </div>
                                     <div>
-                                        <h3 className="text-sm font-bold" style={{ color: "#E8EDF5" }}>
+                                        <h3 className="text-sm font-bold" style={{ color: "var(--color-text-primary)" }}>
                                             Cash on Delivery (COD)
                                         </h3>
-                                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                             Collect cash payment when product is delivered to customer's door
                                         </p>
                                     </div>
@@ -484,9 +484,9 @@ export default function AdminSettingsPage() {
                             </div>
 
                             {settings.codEnabled && (
-                                <div className="pt-3 border-t grid grid-cols-1 md:grid-cols-2 gap-4" style={{ borderColor: "#1E2D45" }}>
+                                <div className="pt-3 border-t grid grid-cols-1 md:grid-cols-2 gap-4" style={{ borderColor: "var(--color-border)" }}>
                                     <div>
-                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                             COD Handling Surcharge (LKR)
                                         </label>
                                         <input
@@ -495,10 +495,10 @@ export default function AdminSettingsPage() {
                                             onChange={e => handleFieldChange("codFee", Number(e.target.value))}
                                             placeholder="0 for free"
                                             className="w-full px-3 py-2 rounded-xl text-xs outline-none"
-                                            style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                            style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                         />
                                     </div>
-                                    <div className="flex items-center text-xs" style={{ color: "#10B981" }}>
+                                    <div className="flex items-center text-xs" style={{ color: "var(--color-success)" }}>
                                         ✓ Currently active and available on checkout
                                     </div>
                                 </div>
@@ -508,20 +508,20 @@ export default function AdminSettingsPage() {
                         {/* Gateway 2: Direct Bank Transfer */}
                         <div className="p-6 rounded-2xl transition-all"
                             style={{
-                                background: "#0F1623",
-                                border: settings.bankTransferEnabled ? "1px solid rgba(157,111,255,0.3)" : "1px solid #1E2D45",
+                                background: "var(--color-bg-surface)",
+                                border: settings.bankTransferEnabled ? "1px solid color-mix(in srgb, var(--color-brand-secondary) 30%, transparent)" : "1px solid var(--color-border)",
                             }}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold"
-                                        style={{ background: "rgba(157,111,255,0.12)", color: "#9D6FFF" }}>
+                                        style={{ background: "color-mix(in srgb, var(--color-brand-secondary) 12%, transparent)", color: "var(--color-brand-secondary)" }}>
                                         BANK
                                     </div>
                                     <div>
-                                        <h3 className="text-sm font-bold" style={{ color: "#E8EDF5" }}>
+                                        <h3 className="text-sm font-bold" style={{ color: "var(--color-text-primary)" }}>
                                             Direct Bank Wire Transfer / Deposit
                                         </h3>
-                                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                             Customers transfer directly to your corporate bank account and upload receipt
                                         </p>
                                     </div>
@@ -543,9 +543,9 @@ export default function AdminSettingsPage() {
                             </div>
 
                             {settings.bankTransferEnabled && (
-                                <div className="pt-3 border-t grid grid-cols-1 md:grid-cols-2 gap-4" style={{ borderColor: "#1E2D45" }}>
+                                <div className="pt-3 border-t grid grid-cols-1 md:grid-cols-2 gap-4" style={{ borderColor: "var(--color-border)" }}>
                                     <div>
-                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                             Bank Name
                                         </label>
                                         <input
@@ -553,12 +553,12 @@ export default function AdminSettingsPage() {
                                             value={settings.bankName}
                                             onChange={e => handleFieldChange("bankName", e.target.value)}
                                             className="w-full px-3 py-2 rounded-xl text-xs outline-none"
-                                            style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                            style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                             Account Holder Name
                                         </label>
                                         <input
@@ -566,12 +566,12 @@ export default function AdminSettingsPage() {
                                             value={settings.accountName}
                                             onChange={e => handleFieldChange("accountName", e.target.value)}
                                             className="w-full px-3 py-2 rounded-xl text-xs outline-none"
-                                            style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                            style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                             Account Number
                                         </label>
                                         <input
@@ -579,12 +579,12 @@ export default function AdminSettingsPage() {
                                             value={settings.accountNumber}
                                             onChange={e => handleFieldChange("accountNumber", e.target.value)}
                                             className="w-full px-3 py-2 rounded-xl text-xs outline-none"
-                                            style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                            style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                             Branch
                                         </label>
                                         <input
@@ -592,7 +592,7 @@ export default function AdminSettingsPage() {
                                             value={settings.branchName}
                                             onChange={e => handleFieldChange("branchName", e.target.value)}
                                             className="w-full px-3 py-2 rounded-xl text-xs outline-none"
-                                            style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                            style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                         />
                                     </div>
                                 </div>
@@ -602,20 +602,20 @@ export default function AdminSettingsPage() {
                         {/* Gateway 3: Online Card Payment / Gateway */}
                         <div className="p-6 rounded-2xl transition-all"
                             style={{
-                                background: "#0F1623",
-                                border: settings.onlineCardEnabled ? "1px solid rgba(16,185,129,0.3)" : "1px solid #1E2D45",
+                                background: "var(--color-bg-surface)",
+                                border: settings.onlineCardEnabled ? "1px solid color-mix(in srgb, var(--color-success) 30%, transparent)" : "1px solid var(--color-border)",
                             }}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold"
-                                        style={{ background: "rgba(16,185,129,0.12)", color: "#10B981" }}>
+                                        style={{ background: "color-mix(in srgb, var(--color-success) 12%, transparent)", color: "var(--color-success)" }}>
                                         CARD
                                     </div>
                                     <div>
-                                        <h3 className="text-sm font-bold" style={{ color: "#E8EDF5" }}>
+                                        <h3 className="text-sm font-bold" style={{ color: "var(--color-text-primary)" }}>
                                             Online Card Gateway (Visa / Mastercard / Amex)
                                         </h3>
-                                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                             Instant card processing via PayHere / Stripe gateway
                                         </p>
                                     </div>
@@ -637,17 +637,17 @@ export default function AdminSettingsPage() {
                             </div>
 
                             {settings.onlineCardEnabled && (
-                                <div className="pt-3 border-t space-y-4" style={{ borderColor: "#1E2D45" }}>
+                                <div className="pt-3 border-t space-y-4" style={{ borderColor: "var(--color-border)" }}>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                            <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                                 Environment Mode
                                             </label>
                                             <select
                                                 value={settings.paymentMode}
                                                 onChange={e => handleFieldChange("paymentMode", e.target.value)}
                                                 className="w-full px-3 py-2 rounded-xl text-xs outline-none"
-                                                style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                                style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                             >
                                                 <option value="sandbox">Sandbox / Test Mode</option>
                                                 <option value="live">Live Production Mode</option>
@@ -655,7 +655,7 @@ export default function AdminSettingsPage() {
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                            <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                                 Merchant ID / Client App Key
                                             </label>
                                             <input
@@ -663,12 +663,12 @@ export default function AdminSettingsPage() {
                                                 value={settings.merchantId}
                                                 onChange={e => handleFieldChange("merchantId", e.target.value)}
                                                 className="w-full px-3 py-2 rounded-xl text-xs outline-none font-mono"
-                                                style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                                style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                             />
                                         </div>
 
                                         <div className="md:col-span-2">
-                                            <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                            <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                                 Public Publishable API Token
                                             </label>
                                             <input
@@ -676,7 +676,7 @@ export default function AdminSettingsPage() {
                                                 value={settings.publishableKey}
                                                 onChange={e => handleFieldChange("publishableKey", e.target.value)}
                                                 className="w-full px-3 py-2 rounded-xl text-xs outline-none font-mono"
-                                                style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                                style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                             />
                                         </div>
                                     </div>

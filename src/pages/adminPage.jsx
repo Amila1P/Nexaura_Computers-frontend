@@ -54,20 +54,20 @@ function SidebarLink({ to, icon: Icon, label, isActive, onNavigate }) {
             onClick={onNavigate}
             className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 group"
             style={{
-                background : isActive ? "rgba(79,142,247,0.14)" : "transparent",
-                color      : isActive ? "#4F8EF7" : "#7A8BA3",
-                border     : isActive ? "1px solid rgba(79,142,247,0.25)" : "1px solid transparent",
+                background : isActive ? "color-mix(in srgb, var(--color-brand-primary) 14%, transparent)" : "transparent",
+                color      : isActive ? "var(--color-brand-primary)" : "var(--color-text-muted)",
+                border     : isActive ? "1px solid color-mix(in srgb, var(--color-brand-primary) 25%, transparent)" : "1px solid transparent",
                 textDecoration: "none",
             }}
             onMouseEnter={e => {
                 if (!isActive) {
-                    e.currentTarget.style.color      = "#E8EDF5";
-                    e.currentTarget.style.background = "rgba(30,45,69,0.5)";
+                    e.currentTarget.style.color      = "var(--color-text-primary)";
+                    e.currentTarget.style.background = "color-mix(in srgb, var(--color-border) 50%, transparent)";
                 }
             }}
             onMouseLeave={e => {
                 if (!isActive) {
-                    e.currentTarget.style.color      = "#7A8BA3";
+                    e.currentTarget.style.color      = "var(--color-text-muted)";
                     e.currentTarget.style.background = "transparent";
                 }
             }}
@@ -75,7 +75,7 @@ function SidebarLink({ to, icon: Icon, label, isActive, onNavigate }) {
             <Icon className="text-base shrink-0" />
             <span className="flex-1 truncate">{label}</span>
             {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full shrink-0 shadow-sm" style={{ background: "#4F8EF7" }} />
+                <span className="w-1.5 h-1.5 rounded-full shrink-0 shadow-sm" style={{ background: "var(--color-brand-primary)" }} />
             )}
         </Link>
     );
@@ -98,7 +98,7 @@ export default function AdminPage() {
     }
 
     return (
-        <div className="flex min-h-screen pt-[70px]" style={{ background: "#080C14" }}>
+        <div className="flex min-h-screen pt-[70px]" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ══════════════════════════════════════
                 SIDEBAR  
@@ -109,21 +109,21 @@ export default function AdminPage() {
                 style={{
                     width         : "260px",
                     height        : "calc(100vh - 70px)",
-                    background    : "#0F1623",
-                    borderRight   : "1px solid #1E2D45",
+                    background    : "var(--color-bg-surface)",
+                    borderRight   : "1px solid var(--color-border)",
                 }}
             >
                 {/* ── Brand / Logo ── */}
                 <div
                     className="flex items-center gap-3 px-5 shrink-0"
-                    style={{ height: "68px", borderBottom: "1px solid #1E2D45" }}
+                    style={{ height: "68px", borderBottom: "1px solid var(--color-border)" }}
                 >
                     <img src={logoSrc} alt={storeBrand} className="h-8 w-auto object-contain" />
                     <div>
-                        <p className="text-sm font-black leading-none" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <p className="text-sm font-black leading-none" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             {storeBrand}
                         </p>
-                        <p className="text-[10px] mt-0.5 font-semibold uppercase tracking-widest" style={{ color: "#4F8EF7" }}>
+                        <p className="text-[10px] mt-0.5 font-semibold uppercase tracking-widest" style={{ color: "var(--color-brand-primary)" }}>
                             Admin Suite
                         </p>
                     </div>
@@ -131,7 +131,7 @@ export default function AdminPage() {
                     {/* Mobile close */}
                     <button
                         className="lg:hidden ml-auto p-1.5 rounded-lg transition-colors"
-                        style={{ color: "#7A8BA3" }}
+                        style={{ color: "var(--color-text-muted)" }}
                         onClick={() => setSidebarOpen(false)}
                         aria-label="Close sidebar"
                     >
@@ -143,7 +143,7 @@ export default function AdminPage() {
                 <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
                     {NAV_SECTIONS.map(section => (
                         <div key={section.title} className="space-y-1">
-                            <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: "#4B5563" }}>
+                            <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: "var(--color-text-dim)" }}>
                                 {section.title}
                             </p>
                             {section.items.map(item => (
@@ -161,13 +161,13 @@ export default function AdminPage() {
                 </div>
 
                 {/* ── Sidebar Footer: Back to store + Online status ── */}
-                <div className="p-3 shrink-0 border-t space-y-2" style={{ borderColor: "#1E2D45" }}>
+                <div className="p-3 shrink-0 border-t space-y-2" style={{ borderColor: "var(--color-border)" }}>
                     <Link
                         to="/"
                         className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200"
-                        style={{ color: "#7A8BA3", textDecoration: "none" }}
-                        onMouseEnter={e => { e.currentTarget.style.color = "#E8EDF5"; e.currentTarget.style.background = "rgba(30,45,69,0.5)"; }}
-                        onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; e.currentTarget.style.background = "transparent"; }}
+                        style={{ color: "var(--color-text-muted)", textDecoration: "none" }}
+                        onMouseEnter={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.background = "color-mix(in srgb, var(--color-border) 50%, transparent)"; }}
+                        onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; e.currentTarget.style.background = "transparent"; }}
                     >
                         <HiChevronLeft className="text-base" />
                         Back to Store
@@ -175,10 +175,10 @@ export default function AdminPage() {
 
                     <div
                         className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
-                        style={{ background: "rgba(79,142,247,0.06)", border: "1px solid rgba(79,142,247,0.15)" }}
+                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 15%, transparent)" }}
                     >
-                        <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#10B981" }} />
-                        <span className="text-[11px] font-medium" style={{ color: "#7A8BA3" }}>System Online</span>
+                        <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: "var(--color-success)" }} />
+                        <span className="text-[11px] font-medium" style={{ color: "var(--color-text-muted)" }}>System Online</span>
                     </div>
                 </div>
             </aside>
@@ -199,18 +199,18 @@ export default function AdminPage() {
                 {/* ── Mobile top-bar ── */}
                 <div
                     className="lg:hidden flex items-center gap-3 px-4 shrink-0"
-                    style={{ height: "60px", background: "#0F1623", borderBottom: "1px solid #1E2D45" }}
+                    style={{ height: "60px", background: "var(--color-bg-surface)", borderBottom: "1px solid var(--color-border)" }}
                 >
                     <button
                         className="p-2 rounded-lg transition-colors"
-                        style={{ color: "#7A8BA3", background: "rgba(30,45,69,0.5)" }}
+                        style={{ color: "var(--color-text-muted)", background: "color-mix(in srgb, var(--color-border) 50%, transparent)" }}
                         onClick={() => setSidebarOpen(true)}
                         aria-label="Open sidebar"
                     >
                         <HiMenuAlt3 className="text-xl" />
                     </button>
                     <img src={logoSrc} alt={storeBrand} className="h-7 w-auto object-contain" />
-                    <span className="text-sm font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>Admin Suite</span>
+                    <span className="text-sm font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>Admin Suite</span>
                 </div>
 
                 {/* ── Page content ── */}

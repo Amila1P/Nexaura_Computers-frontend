@@ -15,7 +15,7 @@ export default function ImageSlideShow(props) {
                 <>
                     <div 
                         className="w-full aspect-square rounded-2xl overflow-hidden flex items-center justify-center p-4 transition-all"
-                        style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
+                        style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
                     >
                         <img 
                             src={images[activeImage]} 
@@ -32,12 +32,12 @@ export default function ImageSlideShow(props) {
                                     onClick={() => setActiveImage(index)}
                                     className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden p-1 transition-all shrink-0 cursor-pointer ${
                                         index === activeImage
-                                            ? "ring-2 ring-[#4F8EF7] shadow-lg shadow-[#4F8EF7]/20"
+                                            ? "ring-2 ring-[var(--color-brand-primary)] shadow-lg shadow-[var(--color-brand-primary)]/20"
                                             : "opacity-60 hover:opacity-100"
                                     }`}
                                     style={{
-                                        background: "#151D2E",
-                                        border: index === activeImage ? "1px solid #4F8EF7" : "1px solid #1E2D45",
+                                        background: "var(--color-bg-card)",
+                                        border: index === activeImage ? "1px solid var(--color-brand-primary)" : "1px solid var(--color-border)",
                                     }}
                                     aria-label={`View image ${index + 1}`}
                                 >
@@ -54,7 +54,7 @@ export default function ImageSlideShow(props) {
             ) : (
                 <div 
                     className="w-full aspect-square rounded-2xl flex items-center justify-center text-sm"
-                    style={{ background: "#0F1623", border: "1px solid #1E2D45", color: "#7A8BA3" }}
+                    style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)", color: "var(--color-text-muted)" }}
                 >
                     No images available
                 </div>

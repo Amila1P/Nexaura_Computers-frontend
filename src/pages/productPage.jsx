@@ -60,12 +60,12 @@ export default function ProductPage() {
     /* Skeleton loader */
     if (isLoading) {
         return (
-            <div className="w-full min-h-screen px-4 py-10" style={{ background: "#080C14" }}>
+            <div className="w-full min-h-screen px-4 py-10" style={{ background: "var(--color-bg-main)" }}>
                 <div className="max-w-7xl mx-auto">
                     <div className="skeleton h-10 w-48 mb-8 rounded-xl" />
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
                         {Array.from({ length: 8 }).map((_, i) => (
-                            <div key={i} className="rounded-2xl overflow-hidden" style={{ background: "#151D2E", border: "1px solid #1E2D45" }}>
+                            <div key={i} className="rounded-2xl overflow-hidden" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)" }}>
                                 <div className="skeleton" style={{ aspectRatio: "1/1" }} />
                                 <div className="p-4 flex flex-col gap-2">
                                     <div className="skeleton h-4 rounded w-full" />
@@ -81,14 +81,14 @@ export default function ProductPage() {
     }
 
     return (
-        <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-screen" style={{ background: "var(--color-bg-main)" }}>
             {/* Page header */}
-            <div style={{ background: "#0F1623", borderBottom: "1px solid #1E2D45" }}>
+            <div style={{ background: "var(--color-bg-surface)", borderBottom: "1px solid var(--color-border)" }}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-                    <h1 className="text-3xl font-black mb-1" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                    <h1 className="text-3xl font-black mb-1" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                         All Products
                     </h1>
-                    <p className="text-sm" style={{ color: "#7A8BA3" }}>
+                    <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
                         {filtered.length} product{filtered.length !== 1 ? "s" : ""} found
                     </p>
                 </div>
@@ -101,7 +101,7 @@ export default function ProductPage() {
                     <div className="relative flex-1 max-w-md">
                         {/* Magnification icon with generous visual clearance */}
                         <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center">
-                            <HiSearch className="text-xl" style={{ color: "#7A8BA3" }} />
+                            <HiSearch className="text-xl" style={{ color: "var(--color-text-muted)" }} />
                         </div>
                         <input
                             type="text"
@@ -116,7 +116,7 @@ export default function ProductPage() {
                             <button
                                 type="button"
                                 onClick={() => setSearch("")}
-                                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-[#7A8BA3] hover:text-[#E8EDF5] transition-colors"
+                                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
                                 aria-label="Clear product search"
                             >
                                 ✕
@@ -132,9 +132,9 @@ export default function ProductPage() {
                                 onClick={() => setActiveCategory(cat)}
                                 className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200"
                                 style={{
-                                    background: activeCategory === cat ? "rgba(79,142,247,0.15)" : "rgba(30,45,69,0.5)",
-                                    color: activeCategory === cat ? "#4F8EF7" : "#7A8BA3",
-                                    border: `1px solid ${activeCategory === cat ? "#4F8EF7" : "rgba(30,45,69,0.8)"}`,
+                                    background: activeCategory === cat ? "color-mix(in srgb, var(--color-brand-primary) 15%, transparent)" : "color-mix(in srgb, var(--color-border) 50%, transparent)",
+                                    color: activeCategory === cat ? "var(--color-brand-primary)" : "var(--color-text-muted)",
+                                    border: `1px solid ${activeCategory === cat ? "var(--color-brand-primary)" : "color-mix(in srgb, var(--color-border) 80%, transparent)"}`,
                                 }}
                             >
                                 {cat}
@@ -147,8 +147,8 @@ export default function ProductPage() {
                 {filtered.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-24 gap-4">
                         <span className="text-6xl">🔍</span>
-                        <h2 className="text-xl font-bold" style={{ color: "#E8EDF5" }}>No products found</h2>
-                        <p className="text-sm" style={{ color: "#7A8BA3" }}>Try adjusting your search or category filters.</p>
+                        <h2 className="text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>No products found</h2>
+                        <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>Try adjusting your search or category filters.</p>
                         <button className="btn-secondary mt-2" onClick={() => { setSearch(""); setActiveCategory("All"); setSearchParams({}); }}>
                             Clear Filters
                         </button>

@@ -143,20 +143,20 @@ export default function AdminBannersPage() {
     });
 
     return (
-        <div className="w-full min-h-full p-6" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-full p-6" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Page Header ── */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(157,111,255,0.12)", border: "1px solid rgba(157,111,255,0.2)" }}>
-                        <HiPhotograph className="text-xl" style={{ color: "#9D6FFF" }} />
+                        style={{ background: "color-mix(in srgb, var(--color-brand-secondary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-secondary) 20%, transparent)" }}>
+                        <HiPhotograph className="text-xl" style={{ color: "var(--color-brand-secondary)" }} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h1 className="text-2xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Banners & Sliders
                         </h1>
-                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                             Control storefront hero banners, promotional cards, and visual marketing assets
                         </p>
                     </div>
@@ -166,8 +166,8 @@ export default function AdminBannersPage() {
                     onClick={() => handleOpenModal()}
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg transition-all"
                     style={{
-                        background: "linear-gradient(135deg, #9D6FFF, #7C3AED)",
-                        boxShadow: "0 4px 15px rgba(157,111,255,0.3)",
+                        background: "linear-gradient(135deg, var(--color-brand-secondary), var(--color-brand-purple-hover))",
+                        boxShadow: "0 4px 15px color-mix(in srgb, var(--color-brand-secondary) 30%, transparent)",
                     }}
                 >
                     <HiPlus className="text-base" /> Add New Banner
@@ -178,11 +178,11 @@ export default function AdminBannersPage() {
             {selectedPreview && (
                 <div className="mb-8">
                     <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-2" style={{ color: "#7A8BA3" }}>
-                            <HiEye className="text-sm" style={{ color: "#4F8EF7" }} />
+                        <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-2" style={{ color: "var(--color-text-muted)" }}>
+                            <HiEye className="text-sm" style={{ color: "var(--color-brand-primary)" }} />
                             Live Storefront Visual Preview
                         </span>
-                        <span className="text-xs font-mono" style={{ color: "#4F8EF7" }}>
+                        <span className="text-xs font-mono" style={{ color: "var(--color-brand-primary)" }}>
                             Placement: {selectedPreview.placement.toUpperCase()}
                         </span>
                     </div>
@@ -190,8 +190,8 @@ export default function AdminBannersPage() {
                     <div
                         className="relative w-full rounded-3xl overflow-hidden p-8 sm:p-12 flex flex-col justify-center min-h-[260px] border shadow-2xl transition-all"
                         style={{
-                            borderColor: "#1E2D45",
-                            backgroundImage: `linear-gradient(to right, rgba(8,12,20,0.92) 20%, rgba(8,12,20,0.7) 60%, rgba(8,12,20,0.4)), url(${selectedPreview.imageUrl})`,
+                            borderColor: "var(--color-border)",
+                            backgroundImage: `linear-gradient(to right, color-mix(in srgb, var(--color-bg-main) 92%, transparent) 20%, color-mix(in srgb, var(--color-bg-main) 70%, transparent) 60%, color-mix(in srgb, var(--color-bg-main) 40%, transparent)), url(${selectedPreview.imageUrl})`,
                             backgroundSize: "cover",
                             backgroundPosition: "center",
                         }}
@@ -200,9 +200,9 @@ export default function AdminBannersPage() {
                             {selectedPreview.badge && (
                                 <span className="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-3"
                                     style={{
-                                        background: "rgba(79,142,247,0.2)",
-                                        color: "#4F8EF7",
-                                        border: "1px solid rgba(79,142,247,0.35)",
+                                        background: "color-mix(in srgb, var(--color-brand-primary) 20%, transparent)",
+                                        color: "var(--color-brand-primary)",
+                                        border: "1px solid color-mix(in srgb, var(--color-brand-primary) 35%, transparent)",
                                     }}>
                                     {selectedPreview.badge}
                                 </span>
@@ -211,11 +211,11 @@ export default function AdminBannersPage() {
                                 style={{ fontFamily: "'Outfit', sans-serif" }}>
                                 {selectedPreview.title}
                             </h2>
-                            <p className="text-xs sm:text-sm mb-6 max-w-lg leading-relaxed" style={{ color: "#CBD5E1" }}>
+                            <p className="text-xs sm:text-sm mb-6 max-w-lg leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
                                 {selectedPreview.subtitle}
                             </p>
                             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg pointer-events-none"
-                                style={{ background: "linear-gradient(135deg, #4F8EF7, #2563EB)" }}>
+                                style={{ background: "linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-deep))" }}>
                                 <span>{selectedPreview.ctaText || "Shop Now"}</span>
                                 <HiArrowRight className="text-sm" />
                             </div>
@@ -223,7 +223,7 @@ export default function AdminBannersPage() {
 
                         {!selectedPreview.active && (
                             <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-[11px] font-bold"
-                                style={{ background: "rgba(240,78,55,0.2)", color: "#F04E37", border: "1px solid rgba(240,78,55,0.4)" }}>
+                                style={{ background: "color-mix(in srgb, var(--color-danger) 20%, transparent)", color: "var(--color-danger)", border: "1px solid color-mix(in srgb, var(--color-danger) 40%, transparent)" }}>
                                 Inactive / Draft
                             </div>
                         )}
@@ -233,9 +233,9 @@ export default function AdminBannersPage() {
 
             {/* ── Filter Controls ── */}
             <div className="flex items-center justify-between gap-3 mb-6 p-4 rounded-2xl"
-                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                 <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Placement:</span>
+                    <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Placement:</span>
                     {[
                         { id: "all",   label: "All Positions" },
                         { id: "hero",  label: "Hero Sliders" },
@@ -246,9 +246,9 @@ export default function AdminBannersPage() {
                             onClick={() => setPlacementFilter(tab.id)}
                             className="px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
                             style={{
-                                background: placementFilter === tab.id ? "rgba(157,111,255,0.15)" : "#080C14",
-                                color: placementFilter === tab.id ? "#9D6FFF" : "#7A8BA3",
-                                border: placementFilter === tab.id ? "1px solid rgba(157,111,255,0.3)" : "1px solid #1E2D45",
+                                background: placementFilter === tab.id ? "color-mix(in srgb, var(--color-brand-secondary) 15%, transparent)" : "var(--color-bg-main)",
+                                color: placementFilter === tab.id ? "var(--color-brand-secondary)" : "var(--color-text-muted)",
+                                border: placementFilter === tab.id ? "1px solid color-mix(in srgb, var(--color-brand-secondary) 30%, transparent)" : "1px solid var(--color-border)",
                             }}
                         >
                             {tab.label}
@@ -256,7 +256,7 @@ export default function AdminBannersPage() {
                     ))}
                 </div>
 
-                <span className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>
+                <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>
                     {filteredBanners.length} banners configured
                 </span>
             </div>
@@ -271,9 +271,9 @@ export default function AdminBannersPage() {
                             onClick={() => setSelectedPreview(banner)}
                             className="flex flex-col justify-between rounded-2xl overflow-hidden cursor-pointer transition-all duration-200"
                             style={{
-                                background: "#0F1623",
-                                border: isSelected ? "2px solid #9D6FFF" : "1px solid #1E2D45",
-                                boxShadow: isSelected ? "0 0 20px rgba(157,111,255,0.2)" : "none",
+                                background: "var(--color-bg-surface)",
+                                border: isSelected ? "2px solid var(--color-brand-secondary)" : "1px solid var(--color-border)",
+                                boxShadow: isSelected ? "0 0 20px color-mix(in srgb, var(--color-brand-secondary) 20%, transparent)" : "none",
                             }}
                         >
                             {/* Thumbnail preview */}
@@ -283,7 +283,7 @@ export default function AdminBannersPage() {
                                     alt={banner.title}
                                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1623] via-transparent to-black/30" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-surface)] via-transparent to-black/30" />
 
                                 <div className="absolute top-3 left-3">
                                     <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white"
@@ -298,8 +298,8 @@ export default function AdminBannersPage() {
                                         onClick={e => { e.stopPropagation(); handleToggleStatus(banner.id); }}
                                         className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
                                         style={{
-                                            background: banner.active ? "rgba(16,185,129,0.85)" : "rgba(240,78,55,0.85)",
-                                            color: "#FFFFFF",
+                                            background: banner.active ? "color-mix(in srgb, var(--color-success) 85%, transparent)" : "color-mix(in srgb, var(--color-danger) 85%, transparent)",
+                                            color: "var(--color-text-inverse)",
                                         }}
                                     >
                                         {banner.active ? "Active" : "Inactive"}
@@ -310,16 +310,16 @@ export default function AdminBannersPage() {
                             {/* Card Body */}
                             <div className="p-4 flex-1 flex flex-col justify-between">
                                 <div>
-                                    <h3 className="text-sm font-bold line-clamp-1" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                                    <h3 className="text-sm font-bold line-clamp-1" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                         {banner.title}
                                     </h3>
-                                    <p className="text-xs mt-1 line-clamp-2" style={{ color: "#7A8BA3" }}>
+                                    <p className="text-xs mt-1 line-clamp-2" style={{ color: "var(--color-text-muted)" }}>
                                         {banner.subtitle}
                                     </p>
                                 </div>
 
-                                <div className="flex items-center justify-between pt-3 mt-3 border-t text-xs" style={{ borderColor: "#1E2D45" }}>
-                                    <span style={{ color: "#4F8EF7" }}>
+                                <div className="flex items-center justify-between pt-3 mt-3 border-t text-xs" style={{ borderColor: "var(--color-border)" }}>
+                                    <span style={{ color: "var(--color-brand-primary)" }}>
                                         CTA: {banner.ctaText}
                                     </span>
 
@@ -328,9 +328,9 @@ export default function AdminBannersPage() {
                                             type="button"
                                             onClick={e => { e.stopPropagation(); handleOpenModal(banner); }}
                                             className="p-1.5 rounded-lg transition-colors"
-                                            style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                            onMouseEnter={e => { e.currentTarget.style.color = "#9D6FFF"; }}
-                                            onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                            style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                            onMouseEnter={e => { e.currentTarget.style.color = "var(--color-brand-secondary)"; }}
+                                            onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                             title="Edit Banner"
                                         >
                                             <HiPencil className="text-sm" />
@@ -339,9 +339,9 @@ export default function AdminBannersPage() {
                                             type="button"
                                             onClick={e => { e.stopPropagation(); handleDelete(banner); }}
                                             className="p-1.5 rounded-lg transition-colors"
-                                            style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                            onMouseEnter={e => { e.currentTarget.style.color = "#F04E37"; }}
-                                            onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                            style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                            onMouseEnter={e => { e.currentTarget.style.color = "var(--color-danger)"; }}
+                                            onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                             title="Delete Banner"
                                         >
                                             <HiTrash className="text-sm" />
@@ -360,15 +360,15 @@ export default function AdminBannersPage() {
             {isModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
                     <div className="w-full max-w-lg rounded-2xl p-6"
-                        style={{ background: "#0F1623", border: "1px solid #1E2D45", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
+                        style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
                         <div className="flex items-center justify-between mb-5">
-                            <h3 className="text-lg font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                            <h3 className="text-lg font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                 {editingBanner ? "Edit Banner" : "Create New Banner"}
                             </h3>
                             <button
                                 onClick={() => setIsModalOpen(false)}
                                 className="p-1 rounded-lg transition-colors"
-                                style={{ color: "#7A8BA3" }}
+                                style={{ color: "var(--color-text-muted)" }}
                             >
                                 <HiX className="text-xl" />
                             </button>
@@ -376,7 +376,7 @@ export default function AdminBannersPage() {
 
                         <form onSubmit={handleSave} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Main Headline Title *
                                 </label>
                                 <input
@@ -386,12 +386,12 @@ export default function AdminBannersPage() {
                                     onChange={e => setForm({ ...form, title: e.target.value })}
                                     placeholder="e.g. Next-Gen Gaming Battle Stations"
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Subtitle / Marketing Copy
                                 </label>
                                 <textarea
@@ -400,13 +400,13 @@ export default function AdminBannersPage() {
                                     onChange={e => setForm({ ...form, subtitle: e.target.value })}
                                     placeholder="Brief supporting description..."
                                     className="w-full px-3 py-2 rounded-xl text-xs outline-none resize-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Eyebrow Badge Tag
                                     </label>
                                     <input
@@ -415,19 +415,19 @@ export default function AdminBannersPage() {
                                         onChange={e => setForm({ ...form, badge: e.target.value })}
                                         placeholder="NEW ARRIVAL"
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Placement Slot
                                     </label>
                                     <select
                                         value={form.placement}
                                         onChange={e => setForm({ ...form, placement: e.target.value })}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     >
                                         <option value="hero">Hero Carousel Slider</option>
                                         <option value="promo">Middle Promotional Card</option>
@@ -436,7 +436,7 @@ export default function AdminBannersPage() {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Background Image URL
                                 </label>
                                 <input
@@ -445,13 +445,13 @@ export default function AdminBannersPage() {
                                     onChange={e => setForm({ ...form, imageUrl: e.target.value })}
                                     placeholder="https://images.unsplash.com/..."
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         CTA Button Text
                                     </label>
                                     <input
@@ -460,11 +460,11 @@ export default function AdminBannersPage() {
                                         onChange={e => setForm({ ...form, ctaText: e.target.value })}
                                         placeholder="Shop Now"
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Target Destination Link
                                     </label>
                                     <input
@@ -473,7 +473,7 @@ export default function AdminBannersPage() {
                                         onChange={e => setForm({ ...form, ctaLink: e.target.value })}
                                         placeholder="/products"
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                             </div>
@@ -486,24 +486,24 @@ export default function AdminBannersPage() {
                                     onChange={e => setForm({ ...form, active: e.target.checked })}
                                     className="rounded accent-purple-500 w-4 h-4 cursor-pointer"
                                 />
-                                <label htmlFor="banner-active" className="text-xs font-medium cursor-pointer" style={{ color: "#E8EDF5" }}>
+                                <label htmlFor="banner-active" className="text-xs font-medium cursor-pointer" style={{ color: "var(--color-text-primary)" }}>
                                     Display banner immediately on live storefront
                                 </label>
                             </div>
 
-                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "#1E2D45" }}>
+                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-bold"
-                                    style={{ color: "#7A8BA3", background: "#151D2E" }}
+                                    style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     className="px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
-                                    style={{ background: "linear-gradient(135deg, #9D6FFF, #7C3AED)" }}
+                                    style={{ background: "linear-gradient(135deg, var(--color-brand-secondary), var(--color-brand-purple-hover))" }}
                                 >
                                     {editingBanner ? "Save Changes" : "Create Banner"}
                                 </button>

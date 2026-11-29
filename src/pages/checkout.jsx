@@ -51,7 +51,7 @@ export default function CheckoutPage() {
                 <p className="text-sm text-gray-500 mb-6 max-w-sm">
                     There are no products to checkout. Add items to your cart to proceed with placing an order.
                 </p>
-                <Link to="/products" className="bg-[#4F8EF7] hover:bg-[#3B7EE8] text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-md shadow-blue-500/20">
+                <Link to="/products" className="bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-md shadow-blue-500/20">
                     Browse Products
                 </Link>
             </div>

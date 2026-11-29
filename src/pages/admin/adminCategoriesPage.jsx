@@ -202,20 +202,20 @@ export default function AdminCategoriesPage() {
     });
 
     return (
-        <div className="w-full min-h-full p-6" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-full p-6" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Top Header ── */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(79,142,247,0.12)", border: "1px solid rgba(79,142,247,0.2)" }}>
-                        <HiCollection className="text-xl" style={{ color: "#4F8EF7" }} />
+                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent)" }}>
+                        <HiCollection className="text-xl" style={{ color: "var(--color-brand-primary)" }} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h1 className="text-2xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Categories & Brands
                         </h1>
-                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                             Manage product taxonomy, classification hierarchy, and brand manufacturers
                         </p>
                     </div>
@@ -223,14 +223,14 @@ export default function AdminCategoriesPage() {
 
                 {/* Tab Switcher & Primary Action */}
                 <div className="flex items-center gap-3 flex-wrap">
-                    <div className="flex p-1 rounded-xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                    <div className="flex p-1 rounded-xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                         <button
                             onClick={() => { setActiveTab("categories"); setSearchQuery(""); }}
                             className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all"
                             style={{
-                                background: activeTab === "categories" ? "rgba(79,142,247,0.15)" : "transparent",
-                                color: activeTab === "categories" ? "#4F8EF7" : "#7A8BA3",
-                                border: activeTab === "categories" ? "1px solid rgba(79,142,247,0.3)" : "1px solid transparent",
+                                background: activeTab === "categories" ? "color-mix(in srgb, var(--color-brand-primary) 15%, transparent)" : "transparent",
+                                color: activeTab === "categories" ? "var(--color-brand-primary)" : "var(--color-text-muted)",
+                                border: activeTab === "categories" ? "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)" : "1px solid transparent",
                             }}
                         >
                             <HiCollection className="text-sm" />
@@ -240,9 +240,9 @@ export default function AdminCategoriesPage() {
                             onClick={() => { setActiveTab("brands"); setSearchQuery(""); }}
                             className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all"
                             style={{
-                                background: activeTab === "brands" ? "rgba(79,142,247,0.15)" : "transparent",
-                                color: activeTab === "brands" ? "#4F8EF7" : "#7A8BA3",
-                                border: activeTab === "brands" ? "1px solid rgba(79,142,247,0.3)" : "1px solid transparent",
+                                background: activeTab === "brands" ? "color-mix(in srgb, var(--color-brand-primary) 15%, transparent)" : "transparent",
+                                color: activeTab === "brands" ? "var(--color-brand-primary)" : "var(--color-text-muted)",
+                                border: activeTab === "brands" ? "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)" : "1px solid transparent",
                             }}
                         >
                             <HiTag className="text-sm" />
@@ -254,8 +254,8 @@ export default function AdminCategoriesPage() {
                         onClick={() => activeTab === "categories" ? handleOpenCatModal() : handleOpenBrandModal()}
                         className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-lg"
                         style={{
-                            background: "linear-gradient(135deg, #4F8EF7, #2563EB)",
-                            boxShadow: "0 4px 15px rgba(79,142,247,0.3)",
+                            background: "linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-deep))",
+                            boxShadow: "0 4px 15px color-mix(in srgb, var(--color-brand-primary) 30%, transparent)",
                         }}
                     >
                         <HiPlus className="text-base" />
@@ -266,39 +266,39 @@ export default function AdminCategoriesPage() {
 
             {/* ── Summary Stats ── */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Total Categories</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#4F8EF7", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Total Categories</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-brand-primary)", fontFamily: "'Outfit', sans-serif" }}>
                         {categories.length}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#10B981" }}>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-success)" }}>
                         {categories.filter(c => c.active).length} Active in store
                     </p>
                 </div>
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Total Brands</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#9D6FFF", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Total Brands</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-brand-secondary)", fontFamily: "'Outfit', sans-serif" }}>
                         {brands.length}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#10B981" }}>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-success)" }}>
                         {brands.filter(b => b.active).length} Active partners
                     </p>
                 </div>
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Catalog Products</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#10B981", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Catalog Products</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-success)", fontFamily: "'Outfit', sans-serif" }}>
                         {products.length}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#7A8BA3" }}>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>
                         Synced from active stock
                     </p>
                 </div>
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Taxonomy Coverage</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#F59E0B", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Taxonomy Coverage</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-warning)", fontFamily: "'Outfit', sans-serif" }}>
                         100%
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#7A8BA3" }}>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>
                         Fully categorized
                     </p>
                 </div>
@@ -306,9 +306,9 @@ export default function AdminCategoriesPage() {
 
             {/* ── Search & Filter Controls ── */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6 p-4 rounded-2xl"
-                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                 <div className="relative flex-1 max-w-md">
-                    <HiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style={{ color: "#7A8BA3" }} />
+                    <HiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style={{ color: "var(--color-text-muted)" }} />
                     <input
                         type="text"
                         value={searchQuery}
@@ -316,26 +316,26 @@ export default function AdminCategoriesPage() {
                         placeholder={`Search ${activeTab === "categories" ? "categories by name or description" : "brands by name, origin, or specialty"}...`}
                         className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs outline-none transition-all"
                         style={{
-                            background: "#080C14",
-                            color: "#E8EDF5",
-                            border: "1px solid #1E2D45",
+                            background: "var(--color-bg-main)",
+                            color: "var(--color-text-primary)",
+                            border: "1px solid var(--color-border)",
                         }}
-                        onFocus={e => e.target.style.borderColor = "#4F8EF7"}
-                        onBlur={e => e.target.style.borderColor = "#1E2D45"}
+                        onFocus={e => e.target.style.borderColor = "var(--color-brand-primary)"}
+                        onBlur={e => e.target.style.borderColor = "var(--color-border)"}
                     />
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Status:</span>
+                    <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Status:</span>
                     {["all", "active", "inactive"].map(st => (
                         <button
                             key={st}
                             onClick={() => setStatusFilter(st)}
                             className="px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-all"
                             style={{
-                                background: statusFilter === st ? "rgba(79,142,247,0.15)" : "#080C14",
-                                color: statusFilter === st ? "#4F8EF7" : "#7A8BA3",
-                                border: statusFilter === st ? "1px solid rgba(79,142,247,0.3)" : "1px solid #1E2D45",
+                                background: statusFilter === st ? "color-mix(in srgb, var(--color-brand-primary) 15%, transparent)" : "var(--color-bg-main)",
+                                color: statusFilter === st ? "var(--color-brand-primary)" : "var(--color-text-muted)",
+                                border: statusFilter === st ? "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)" : "1px solid var(--color-border)",
                             }}
                         >
                             {st}
@@ -353,23 +353,23 @@ export default function AdminCategoriesPage() {
                             <div
                                 key={cat.id}
                                 className="flex flex-col justify-between p-5 rounded-2xl transition-all duration-200"
-                                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
-                                onMouseEnter={e => { e.currentTarget.style.borderColor = "#4F8EF7"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                                onMouseLeave={e => { e.currentTarget.style.borderColor = "#1E2D45"; e.currentTarget.style.transform = "translateY(0)"; }}
+                                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
+                                onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--color-brand-primary)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+                                onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.transform = "translateY(0)"; }}
                             >
                                 <div>
                                     <div className="flex items-start justify-between gap-3 mb-3">
                                         <div className="flex items-center gap-3">
                                             <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0"
-                                                style={{ background: "#080C14", border: "1px solid #1E2D45" }}>
+                                                style={{ background: "var(--color-bg-main)", border: "1px solid var(--color-border)" }}>
                                                 {cat.icon || "📁"}
                                             </div>
                                             <div>
-                                                <h3 className="text-base font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                                                <h3 className="text-base font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                                     {cat.name}
                                                 </h3>
                                                 <span className="text-[11px] font-mono px-2 py-0.5 rounded"
-                                                    style={{ background: "rgba(79,142,247,0.08)", color: "#4F8EF7" }}>
+                                                    style={{ background: "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)", color: "var(--color-brand-primary)" }}>
                                                     /{cat.slug}
                                                 </span>
                                             </div>
@@ -380,9 +380,9 @@ export default function AdminCategoriesPage() {
                                             onClick={() => handleToggleCategoryStatus(cat.id)}
                                             className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all"
                                             style={{
-                                                background: cat.active ? "rgba(16,185,129,0.12)" : "rgba(240,78,55,0.12)",
-                                                color: cat.active ? "#10B981" : "#F04E37",
-                                                border: `1px solid ${cat.active ? "rgba(16,185,129,0.3)" : "rgba(240,78,55,0.3)"}`,
+                                                background: cat.active ? "color-mix(in srgb, var(--color-success) 12%, transparent)" : "color-mix(in srgb, var(--color-danger) 12%, transparent)",
+                                                color: cat.active ? "var(--color-success)" : "var(--color-danger)",
+                                                border: `1px solid ${cat.active ? "color-mix(in srgb, var(--color-success) 30%, transparent)" : "color-mix(in srgb, var(--color-danger) 30%, transparent)"}`,
                                             }}
                                             title="Click to toggle status"
                                         >
@@ -390,15 +390,15 @@ export default function AdminCategoriesPage() {
                                         </button>
                                     </div>
 
-                                    <p className="text-xs mb-4 line-clamp-2" style={{ color: "#7A8BA3", minHeight: "32px" }}>
+                                    <p className="text-xs mb-4 line-clamp-2" style={{ color: "var(--color-text-muted)", minHeight: "32px" }}>
                                         {cat.description || "No description provided."}
                                     </p>
                                 </div>
 
                                 {/* Card Footer: counts + actions */}
-                                <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: "#1E2D45" }}>
-                                    <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "#7A8BA3" }}>
-                                        <HiCube className="text-sm" style={{ color: "#4F8EF7" }} />
+                                <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: "var(--color-border)" }}>
+                                    <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>
+                                        <HiCube className="text-sm" style={{ color: "var(--color-brand-primary)" }} />
                                         <span>{count} product{count === 1 ? "" : "s"}</span>
                                     </div>
 
@@ -406,9 +406,9 @@ export default function AdminCategoriesPage() {
                                         <button
                                             onClick={() => handleOpenCatModal(cat)}
                                             className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                            style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                            onMouseEnter={e => { e.currentTarget.style.color = "#4F8EF7"; }}
-                                            onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                            style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                            onMouseEnter={e => { e.currentTarget.style.color = "var(--color-brand-primary)"; }}
+                                            onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                             title="Edit Category"
                                         >
                                             <HiPencil className="text-sm" />
@@ -416,9 +416,9 @@ export default function AdminCategoriesPage() {
                                         <button
                                             onClick={() => handleDeleteCategory(cat)}
                                             className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                            style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                            onMouseEnter={e => { e.currentTarget.style.color = "#F04E37"; }}
-                                            onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                            style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                            onMouseEnter={e => { e.currentTarget.style.color = "var(--color-danger)"; }}
+                                            onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                             title="Delete Category"
                                         >
                                             <HiTrash className="text-sm" />
@@ -440,14 +440,14 @@ export default function AdminCategoriesPage() {
                             <div
                                 key={brand.id}
                                 className="flex flex-col justify-between p-5 rounded-2xl transition-all duration-200"
-                                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
-                                onMouseEnter={e => { e.currentTarget.style.borderColor = "#9D6FFF"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                                onMouseLeave={e => { e.currentTarget.style.borderColor = "#1E2D45"; e.currentTarget.style.transform = "translateY(0)"; }}
+                                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
+                                onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--color-brand-secondary)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+                                onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.transform = "translateY(0)"; }}
                             >
                                 <div>
                                     <div className="flex items-start justify-between gap-3 mb-3">
                                         <div className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-sm shrink-0"
-                                            style={{ background: "rgba(157,111,255,0.12)", color: "#9D6FFF", border: "1px solid rgba(157,111,255,0.25)" }}>
+                                            style={{ background: "color-mix(in srgb, var(--color-brand-secondary) 12%, transparent)", color: "var(--color-brand-secondary)", border: "1px solid color-mix(in srgb, var(--color-brand-secondary) 25%, transparent)" }}>
                                             {brand.name.substring(0, 2).toUpperCase()}
                                         </div>
 
@@ -455,9 +455,9 @@ export default function AdminCategoriesPage() {
                                             onClick={() => handleToggleBrandStatus(brand.id)}
                                             className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all"
                                             style={{
-                                                background: brand.active ? "rgba(16,185,129,0.12)" : "rgba(240,78,55,0.12)",
-                                                color: brand.active ? "#10B981" : "#F04E37",
-                                                border: `1px solid ${brand.active ? "rgba(16,185,129,0.3)" : "rgba(240,78,55,0.3)"}`,
+                                                background: brand.active ? "color-mix(in srgb, var(--color-success) 12%, transparent)" : "color-mix(in srgb, var(--color-danger) 12%, transparent)",
+                                                color: brand.active ? "var(--color-success)" : "var(--color-danger)",
+                                                border: `1px solid ${brand.active ? "color-mix(in srgb, var(--color-success) 30%, transparent)" : "color-mix(in srgb, var(--color-danger) 30%, transparent)"}`,
                                             }}
                                             title="Click to toggle status"
                                         >
@@ -465,20 +465,20 @@ export default function AdminCategoriesPage() {
                                         </button>
                                     </div>
 
-                                    <h3 className="text-base font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                                    <h3 className="text-base font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                         {brand.name}
                                     </h3>
-                                    <p className="text-xs mt-0.5" style={{ color: "#4F8EF7" }}>
+                                    <p className="text-xs mt-0.5" style={{ color: "var(--color-brand-primary)" }}>
                                         {brand.origin || "Global"}
                                     </p>
-                                    <p className="text-xs mt-2 line-clamp-2" style={{ color: "#7A8BA3", minHeight: "32px" }}>
+                                    <p className="text-xs mt-2 line-clamp-2" style={{ color: "var(--color-text-muted)", minHeight: "32px" }}>
                                         {brand.specialty || "Manufacturer of computer hardware"}
                                     </p>
                                 </div>
 
-                                <div className="flex items-center justify-between pt-3 mt-4 border-t" style={{ borderColor: "#1E2D45" }}>
-                                    <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "#7A8BA3" }}>
-                                        <HiCube className="text-sm" style={{ color: "#9D6FFF" }} />
+                                <div className="flex items-center justify-between pt-3 mt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
+                                    <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>
+                                        <HiCube className="text-sm" style={{ color: "var(--color-brand-secondary)" }} />
                                         <span>{count} product{count === 1 ? "" : "s"}</span>
                                     </div>
 
@@ -489,9 +489,9 @@ export default function AdminCategoriesPage() {
                                                 target="_blank"
                                                 rel="noreferrer"
                                                 className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                                style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                                onMouseEnter={e => { e.currentTarget.style.color = "#4F8EF7"; }}
-                                                onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                                style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                                onMouseEnter={e => { e.currentTarget.style.color = "var(--color-brand-primary)"; }}
+                                                onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                                 title="Visit Website"
                                             >
                                                 <HiExternalLink className="text-sm" />
@@ -500,9 +500,9 @@ export default function AdminCategoriesPage() {
                                         <button
                                             onClick={() => handleOpenBrandModal(brand)}
                                             className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                            style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                            onMouseEnter={e => { e.currentTarget.style.color = "#9D6FFF"; }}
-                                            onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                            style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                            onMouseEnter={e => { e.currentTarget.style.color = "var(--color-brand-secondary)"; }}
+                                            onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                             title="Edit Brand"
                                         >
                                             <HiPencil className="text-sm" />
@@ -510,9 +510,9 @@ export default function AdminCategoriesPage() {
                                         <button
                                             onClick={() => handleDeleteBrand(brand)}
                                             className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                            style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                            onMouseEnter={e => { e.currentTarget.style.color = "#F04E37"; }}
-                                            onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                            style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                            onMouseEnter={e => { e.currentTarget.style.color = "var(--color-danger)"; }}
+                                            onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                             title="Delete Brand"
                                         >
                                             <HiTrash className="text-sm" />
@@ -528,15 +528,15 @@ export default function AdminCategoriesPage() {
             {/* ── Empty State ── */}
             {((activeTab === "categories" && filteredCategories.length === 0) || (activeTab === "brands" && filteredBrands.length === 0)) && (
                 <div className="flex flex-col items-center justify-center p-12 rounded-2xl text-center"
-                    style={{ background: "#0F1623", border: "1px dashed #1E2D45" }}>
+                    style={{ background: "var(--color-bg-surface)", border: "1px dashed var(--color-border)" }}>
                     <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-                        style={{ background: "rgba(79,142,247,0.08)", color: "#4F8EF7" }}>
+                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)", color: "var(--color-brand-primary)" }}>
                         <HiSearch className="text-2xl" />
                     </div>
-                    <p className="text-base font-bold" style={{ color: "#E8EDF5" }}>
+                    <p className="text-base font-bold" style={{ color: "var(--color-text-primary)" }}>
                         No {activeTab} match your criteria
                     </p>
-                    <p className="text-xs mt-1" style={{ color: "#7A8BA3" }}>
+                    <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>
                         Try searching for a different keyword or reset the status filter.
                     </p>
                 </div>
@@ -548,15 +548,15 @@ export default function AdminCategoriesPage() {
             {isCatModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
                     <div className="w-full max-w-md rounded-2xl p-6"
-                        style={{ background: "#0F1623", border: "1px solid #1E2D45", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
+                        style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
                         <div className="flex items-center justify-between mb-5">
-                            <h3 className="text-lg font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                            <h3 className="text-lg font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                 {editingCategory ? "Edit Category" : "Add New Category"}
                             </h3>
                             <button
                                 onClick={() => setIsCatModalOpen(false)}
                                 className="p-1 rounded-lg transition-colors"
-                                style={{ color: "#7A8BA3" }}
+                                style={{ color: "var(--color-text-muted)" }}
                             >
                                 <HiX className="text-xl" />
                             </button>
@@ -564,7 +564,7 @@ export default function AdminCategoriesPage() {
 
                         <form onSubmit={handleSaveCategory} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Category Name *
                                 </label>
                                 <input
@@ -574,13 +574,13 @@ export default function AdminCategoriesPage() {
                                     onChange={e => setCatForm({ ...catForm, name: e.target.value })}
                                     placeholder="e.g. Gaming Laptops"
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         URL Slug
                                     </label>
                                     <input
@@ -589,11 +589,11 @@ export default function AdminCategoriesPage() {
                                         onChange={e => setCatForm({ ...catForm, slug: e.target.value })}
                                         placeholder="gaming-laptops"
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Icon / Emoji
                                     </label>
                                     <input
@@ -602,13 +602,13 @@ export default function AdminCategoriesPage() {
                                         onChange={e => setCatForm({ ...catForm, icon: e.target.value })}
                                         placeholder="💻"
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Description
                                 </label>
                                 <textarea
@@ -617,7 +617,7 @@ export default function AdminCategoriesPage() {
                                     onChange={e => setCatForm({ ...catForm, description: e.target.value })}
                                     placeholder="Brief summary of items in this category"
                                     className="w-full px-3 py-2 rounded-xl text-xs outline-none resize-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
@@ -629,24 +629,24 @@ export default function AdminCategoriesPage() {
                                     onChange={e => setCatForm({ ...catForm, active: e.target.checked })}
                                     className="rounded accent-blue-500 w-4 h-4 cursor-pointer"
                                 />
-                                <label htmlFor="cat-active" className="text-xs font-medium cursor-pointer" style={{ color: "#E8EDF5" }}>
+                                <label htmlFor="cat-active" className="text-xs font-medium cursor-pointer" style={{ color: "var(--color-text-primary)" }}>
                                     Visible and active in storefront
                                 </label>
                             </div>
 
-                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "#1E2D45" }}>
+                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
                                 <button
                                     type="button"
                                     onClick={() => setIsCatModalOpen(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-bold"
-                                    style={{ color: "#7A8BA3", background: "#151D2E" }}
+                                    style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     className="px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
-                                    style={{ background: "linear-gradient(135deg, #4F8EF7, #2563EB)" }}
+                                    style={{ background: "linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-deep))" }}
                                 >
                                     {editingCategory ? "Save Changes" : "Create Category"}
                                 </button>
@@ -662,15 +662,15 @@ export default function AdminCategoriesPage() {
             {isBrandModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
                     <div className="w-full max-w-md rounded-2xl p-6"
-                        style={{ background: "#0F1623", border: "1px solid #1E2D45", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
+                        style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
                         <div className="flex items-center justify-between mb-5">
-                            <h3 className="text-lg font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                            <h3 className="text-lg font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                 {editingBrand ? "Edit Brand" : "Add New Brand"}
                             </h3>
                             <button
                                 onClick={() => setIsBrandModalOpen(false)}
                                 className="p-1 rounded-lg transition-colors"
-                                style={{ color: "#7A8BA3" }}
+                                style={{ color: "var(--color-text-muted)" }}
                             >
                                 <HiX className="text-xl" />
                             </button>
@@ -678,7 +678,7 @@ export default function AdminCategoriesPage() {
 
                         <form onSubmit={handleSaveBrand} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Brand Name *
                                 </label>
                                 <input
@@ -688,13 +688,13 @@ export default function AdminCategoriesPage() {
                                     onChange={e => setBrandForm({ ...brandForm, name: e.target.value })}
                                     placeholder="e.g. ASUS ROG"
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Origin Country
                                     </label>
                                     <input
@@ -703,11 +703,11 @@ export default function AdminCategoriesPage() {
                                         onChange={e => setBrandForm({ ...brandForm, origin: e.target.value })}
                                         placeholder="Taiwan / USA"
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Website Link
                                     </label>
                                     <input
@@ -716,13 +716,13 @@ export default function AdminCategoriesPage() {
                                         onChange={e => setBrandForm({ ...brandForm, website: e.target.value })}
                                         placeholder="https://..."
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Specialty / Tagline
                                 </label>
                                 <input
@@ -731,7 +731,7 @@ export default function AdminCategoriesPage() {
                                     onChange={e => setBrandForm({ ...brandForm, specialty: e.target.value })}
                                     placeholder="e.g. Gaming Laptops & Motherboards"
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
@@ -743,24 +743,24 @@ export default function AdminCategoriesPage() {
                                     onChange={e => setBrandForm({ ...brandForm, active: e.target.checked })}
                                     className="rounded accent-purple-500 w-4 h-4 cursor-pointer"
                                 />
-                                <label htmlFor="brand-active" className="text-xs font-medium cursor-pointer" style={{ color: "#E8EDF5" }}>
+                                <label htmlFor="brand-active" className="text-xs font-medium cursor-pointer" style={{ color: "var(--color-text-primary)" }}>
                                     Mark as active manufacturer partner
                                 </label>
                             </div>
 
-                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "#1E2D45" }}>
+                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
                                 <button
                                     type="button"
                                     onClick={() => setIsBrandModalOpen(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-bold"
-                                    style={{ color: "#7A8BA3", background: "#151D2E" }}
+                                    style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     className="px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
-                                    style={{ background: "linear-gradient(135deg, #9D6FFF, #7C3AED)" }}
+                                    style={{ background: "linear-gradient(135deg, var(--color-brand-secondary), var(--color-brand-purple-hover))" }}
                                 >
                                     {editingBrand ? "Save Changes" : "Create Brand"}
                                 </button>

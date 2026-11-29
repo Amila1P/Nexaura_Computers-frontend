@@ -60,22 +60,22 @@ export default function ContactUsPage() {
     }
 
     return (
-        <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-screen" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Page Header ── */}
             <div
                 className="relative w-full py-20 text-center overflow-hidden"
-                style={{ background: "linear-gradient(135deg,#080C14 0%,#0F1623 100%)", borderBottom: "1px solid #1E2D45" }}
+                style={{ background: "linear-gradient(135deg,var(--color-bg-main) 0%,var(--color-bg-surface) 100%)", borderBottom: "1px solid var(--color-border)" }}
             >
-                <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%,rgba(79,142,247,0.1),transparent 70%)" }} />
+                <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%,color-mix(in srgb, var(--color-brand-primary) 10%, transparent),transparent 70%)" }} />
                 <div className="relative z-10 max-w-2xl mx-auto px-6">
-                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: "rgba(79,142,247,0.1)", border: "1px solid rgba(79,142,247,0.3)", color: "#4F8EF7" }}>
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent)", color: "var(--color-brand-primary)" }}>
                         ✉️ We'd love to hear from you
                     </span>
-                    <h1 className="text-5xl font-black mb-4" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                    <h1 className="text-5xl font-black mb-4" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                         Get in <span className="gradient-text">Touch</span>
                     </h1>
-                    <p style={{ color: "#7A8BA3", fontSize: "1.05rem" }}>
+                    <p style={{ color: "var(--color-text-muted)", fontSize: "1.05rem" }}>
                         Have a question, need tech advice, or want a custom quote? Our team typically responds within 2 hours.
                     </p>
                 </div>
@@ -94,12 +94,12 @@ export default function ContactUsPage() {
                             className="card flex flex-col items-center text-center gap-3 p-8 group"
                             style={{ textDecoration: "none" }}
                         >
-                            <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110" style={{ background: "rgba(79,142,247,0.1)" }}>
-                                <Icon className="text-2xl" style={{ color: "#4F8EF7" }} />
+                            <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110" style={{ background: "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)" }}>
+                                <Icon className="text-2xl" style={{ color: "var(--color-brand-primary)" }} />
                             </div>
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#7A8BA3" }}>{label}</p>
-                                <p className="text-sm font-semibold" style={{ color: "#E8EDF5" }}>{value}</p>
+                                <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "var(--color-text-muted)" }}>{label}</p>
+                                <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{value}</p>
                             </div>
                         </a>
                     ))}
@@ -114,17 +114,17 @@ export default function ContactUsPage() {
                             <div className="mb-6">
                                 <div className="divider" />
                                 <h2 className="section-title">Send a Message</h2>
-                                <p className="text-sm" style={{ color: "#7A8BA3" }}>Fill in the form and we'll be in touch very soon.</p>
+                                <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>Fill in the form and we'll be in touch very soon.</p>
                             </div>
 
                             {sent ? (
                                 /* Success state */
                                 <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-                                    <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "rgba(16,185,129,0.1)" }}>
-                                        <HiCheckCircle className="text-4xl" style={{ color: "#10B981" }} />
+                                    <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--color-success) 10%, transparent)" }}>
+                                        <HiCheckCircle className="text-4xl" style={{ color: "var(--color-success)" }} />
                                     </div>
-                                    <h3 className="text-2xl font-bold" style={{ color: "#E8EDF5" }}>Message Sent!</h3>
-                                    <p style={{ color: "#7A8BA3" }}>Thank you for reaching out. We'll get back to you within 2 business hours.</p>
+                                    <h3 className="text-2xl font-bold" style={{ color: "var(--color-text-primary)" }}>Message Sent!</h3>
+                                    <p style={{ color: "var(--color-text-muted)" }}>Thank you for reaching out. We'll get back to you within 2 business hours.</p>
                                     <button
                                         className="btn-secondary mt-2"
                                         onClick={() => { setSent(false); setForm({ name: "", email: "", subject: "", message: "" }); }}
@@ -136,7 +136,7 @@ export default function ContactUsPage() {
                                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="flex flex-col gap-1.5">
-                                            <label className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Full Name <span style={{ color: "#F04E37" }}>*</span></label>
+                                            <label className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Full Name <span style={{ color: "var(--color-danger)" }}>*</span></label>
                                             <input
                                                 name="name"
                                                 value={form.name}
@@ -147,7 +147,7 @@ export default function ContactUsPage() {
                                             />
                                         </div>
                                         <div className="flex flex-col gap-1.5">
-                                            <label className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Email Address <span style={{ color: "#F04E37" }}>*</span></label>
+                                            <label className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Email Address <span style={{ color: "var(--color-danger)" }}>*</span></label>
                                             <input
                                                 name="email"
                                                 type="email"
@@ -161,7 +161,7 @@ export default function ContactUsPage() {
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
-                                        <label className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Subject</label>
+                                        <label className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Subject</label>
                                         <input
                                             name="subject"
                                             value={form.subject}
@@ -172,7 +172,7 @@ export default function ContactUsPage() {
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
-                                        <label className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Message <span style={{ color: "#F04E37" }}>*</span></label>
+                                        <label className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Message <span style={{ color: "var(--color-danger)" }}>*</span></label>
                                         <textarea
                                             name="message"
                                             value={form.message}
@@ -209,30 +209,30 @@ export default function ContactUsPage() {
                         <div className="mb-2">
                             <div className="divider" />
                             <h2 className="section-title">FAQs</h2>
-                            <p className="text-sm" style={{ color: "#7A8BA3" }}>Quick answers to common questions.</p>
+                            <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>Quick answers to common questions.</p>
                         </div>
 
                         {FAQ.map(({ q, a }, i) => (
                             <div
                                 key={i}
                                 className="card overflow-hidden"
-                                style={{ borderColor: openFaq === i ? "#4F8EF7" : "#1E2D45" }}
+                                style={{ borderColor: openFaq === i ? "var(--color-brand-primary)" : "var(--color-border)" }}
                             >
                                 <button
                                     className="w-full flex items-center justify-between gap-4 p-5 text-left"
                                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                                 >
-                                    <span className="text-sm font-semibold" style={{ color: "#E8EDF5" }}>{q}</span>
+                                    <span className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{q}</span>
                                     <svg
                                         className="shrink-0 transition-transform duration-200"
-                                        style={{ transform: openFaq === i ? "rotate(180deg)" : "rotate(0deg)", color: "#4F8EF7" }}
+                                        style={{ transform: openFaq === i ? "rotate(180deg)" : "rotate(0deg)", color: "var(--color-brand-primary)" }}
                                         width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                     >
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                     </svg>
                                 </button>
                                 {openFaq === i && (
-                                    <p className="px-5 pb-5 text-sm" style={{ color: "#7A8BA3", borderTop: "1px solid #1E2D45", paddingTop: "12px" }}>
+                                    <p className="px-5 pb-5 text-sm" style={{ color: "var(--color-text-muted)", borderTop: "1px solid var(--color-border)", paddingTop: "12px" }}>
                                         {a}
                                     </p>
                                 )}

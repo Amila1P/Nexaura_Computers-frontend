@@ -17,7 +17,7 @@ import SitemapPage from "./sitemapPage.jsx"
 
 export default function HomePage({ user, setUser }) {
     return (
-        <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-screen" style={{ background: "var(--color-bg-main)" }}>
             <div className="w-full min-h-[calc(100vh-70px)] pt-[70px]">
                 <Routes>
                     <Route path="/"                 element={<LandingPage />} />

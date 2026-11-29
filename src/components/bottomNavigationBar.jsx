@@ -23,9 +23,9 @@ export default function BottomNavigationBar({ user }) {
         <nav
             className="flex lg:hidden fixed bottom-0 left-0 w-full z-40"
             style={{
-                background: "rgba(15,22,35,0.97)",
+                background: "color-mix(in srgb, var(--color-bg-surface) 97%, transparent)",
                 backdropFilter: "blur(16px)",
-                borderTop: "1px solid #1E2D45",
+                borderTop: "1px solid var(--color-border)",
                 paddingBottom: "env(safe-area-inset-bottom)",
             }}
         >
@@ -36,14 +36,14 @@ export default function BottomNavigationBar({ user }) {
                         key={to}
                         to={to}
                         className="flex-1 flex flex-col items-center justify-center gap-1 py-3 transition-colors duration-200"
-                        style={{ color: isActive ? "#4F8EF7" : "#7A8BA3", textDecoration: "none" }}
+                        style={{ color: isActive ? "var(--color-brand-primary)" : "var(--color-text-muted)", textDecoration: "none" }}
                     >
                         <Icon className="text-2xl" />
                         <span className="text-[10px] font-medium">{label}</span>
                         {isActive && (
                             <span
                                 className="absolute bottom-0 w-8 h-[2px] rounded-full"
-                                style={{ background: "#4F8EF7" }}
+                                style={{ background: "var(--color-brand-primary)" }}
                             />
                         )}
                     </Link>

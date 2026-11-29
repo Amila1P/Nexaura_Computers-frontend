@@ -182,20 +182,20 @@ export default function AdminCouponsPage() {
     });
 
     return (
-        <div className="w-full min-h-full p-6" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-full p-6" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Page Header ── */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.2)" }}>
-                        <HiTicket className="text-xl" style={{ color: "#F59E0B" }} />
+                        style={{ background: "color-mix(in srgb, var(--color-warning) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warning) 20%, transparent)" }}>
+                        <HiTicket className="text-xl" style={{ color: "var(--color-warning)" }} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h1 className="text-2xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Coupons & Discounts
                         </h1>
-                        <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                             Manage promotional vouchers, customer incentives, and checkout discounts
                         </p>
                     </div>
@@ -205,8 +205,8 @@ export default function AdminCouponsPage() {
                     onClick={() => handleOpenModal()}
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg transition-all"
                     style={{
-                        background: "linear-gradient(135deg, #F59E0B, #D97706)",
-                        boxShadow: "0 4px 15px rgba(245,158,11,0.3)",
+                        background: "linear-gradient(135deg, var(--color-warning), var(--color-warning-hover))",
+                        boxShadow: "0 4px 15px color-mix(in srgb, var(--color-warning) 30%, transparent)",
                     }}
                 >
                     <HiPlus className="text-base" /> Create Coupon
@@ -215,64 +215,64 @@ export default function AdminCouponsPage() {
 
             {/* ── Summary Stats ── */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Total Vouchers</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#F59E0B", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Total Vouchers</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-warning)", fontFamily: "'Outfit', sans-serif" }}>
                         {coupons.length}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#7A8BA3" }}>In promotion database</p>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>In promotion database</p>
                 </div>
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Active Campaigns</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#10B981", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Active Campaigns</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-success)", fontFamily: "'Outfit', sans-serif" }}>
                         {coupons.filter(c => c.active && !isExpired(c.expiryDate)).length}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#10B981" }}>Ready for redemption</p>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-success)" }}>Ready for redemption</p>
                 </div>
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Times Redeemed</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#4F8EF7", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Times Redeemed</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-brand-primary)", fontFamily: "'Outfit', sans-serif" }}>
                         {coupons.reduce((sum, c) => sum + (c.usedCount || 0), 0)}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#7A8BA3" }}>Customer checkouts</p>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>Customer checkouts</p>
                 </div>
-                <div className="p-4 rounded-2xl" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#7A8BA3" }}>Expired Codes</p>
-                    <p className="text-2xl font-black mt-1" style={{ color: "#F04E37", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="p-4 rounded-2xl" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Expired Codes</p>
+                    <p className="text-2xl font-black mt-1" style={{ color: "var(--color-danger)", fontFamily: "'Outfit', sans-serif" }}>
                         {coupons.filter(c => isExpired(c.expiryDate)).length}
                     </p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#7A8BA3" }}>Past validity date</p>
+                    <p className="text-[11px] mt-0.5" style={{ color: "var(--color-text-muted)" }}>Past validity date</p>
                 </div>
             </div>
 
             {/* ── Search & Filter Controls ── */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6 p-4 rounded-2xl"
-                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                 <div className="relative flex-1 max-w-md">
-                    <HiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style={{ color: "#7A8BA3" }} />
+                    <HiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style={{ color: "var(--color-text-muted)" }} />
                     <input
                         type="text"
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
                         placeholder="Search promo codes or campaign title..."
                         className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs outline-none transition-all"
-                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
-                        onFocus={e => e.target.style.borderColor = "#F59E0B"}
-                        onBlur={e => e.target.style.borderColor = "#1E2D45"}
+                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
+                        onFocus={e => e.target.style.borderColor = "var(--color-warning)"}
+                        onBlur={e => e.target.style.borderColor = "var(--color-border)"}
                     />
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold" style={{ color: "#7A8BA3" }}>Status:</span>
+                    <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>Status:</span>
                     {["all", "active", "inactive", "expired"].map(st => (
                         <button
                             key={st}
                             onClick={() => setStatusFilter(st)}
                             className="px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-all"
                             style={{
-                                background: statusFilter === st ? "rgba(245,158,11,0.15)" : "#080C14",
-                                color: statusFilter === st ? "#F59E0B" : "#7A8BA3",
-                                border: statusFilter === st ? "1px solid rgba(245,158,11,0.3)" : "1px solid #1E2D45",
+                                background: statusFilter === st ? "color-mix(in srgb, var(--color-warning) 15%, transparent)" : "var(--color-bg-main)",
+                                color: statusFilter === st ? "var(--color-warning)" : "var(--color-text-muted)",
+                                border: statusFilter === st ? "1px solid color-mix(in srgb, var(--color-warning) 30%, transparent)" : "1px solid var(--color-border)",
                             }}
                         >
                             {st}
@@ -289,19 +289,19 @@ export default function AdminCouponsPage() {
                         <div
                             key={coupon.id}
                             className="relative flex flex-col justify-between p-5 rounded-2xl transition-all duration-200 overflow-hidden"
-                            style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
-                            onMouseEnter={e => { e.currentTarget.style.borderColor = "#F59E0B"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                            onMouseLeave={e => { e.currentTarget.style.borderColor = "#1E2D45"; e.currentTarget.style.transform = "translateY(0)"; }}
+                            style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
+                            onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--color-warning)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+                            onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.transform = "translateY(0)"; }}
                         >
                             {/* Decorative ticket notch circles */}
-                            <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full" style={{ background: "#080C14" }} />
-                            <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full" style={{ background: "#080C14" }} />
+                            <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full" style={{ background: "var(--color-bg-main)" }} />
+                            <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full" style={{ background: "var(--color-bg-main)" }} />
 
                             <div>
                                 <div className="flex items-center justify-between gap-3 mb-3">
                                     <div className="flex items-center gap-2">
                                         <span className="px-3 py-1.5 rounded-xl font-mono text-sm font-black tracking-widest flex items-center gap-1.5"
-                                            style={{ background: "rgba(245,158,11,0.12)", color: "#F59E0B", border: "1px dashed rgba(245,158,11,0.4)" }}>
+                                            style={{ background: "color-mix(in srgb, var(--color-warning) 12%, transparent)", color: "var(--color-warning)", border: "1px dashed color-mix(in srgb, var(--color-warning) 40%, transparent)" }}>
                                             {coupon.code}
                                             <button
                                                 type="button"
@@ -320,10 +320,10 @@ export default function AdminCouponsPage() {
                                         className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all"
                                         style={{
                                             background: expired
-                                                ? "rgba(240,78,55,0.12)"
-                                                : coupon.active ? "rgba(16,185,129,0.12)" : "rgba(122,139,163,0.15)",
-                                            color: expired ? "#F04E37" : coupon.active ? "#10B981" : "#7A8BA3",
-                                            border: `1px solid ${expired ? "rgba(240,78,55,0.3)" : coupon.active ? "rgba(16,185,129,0.3)" : "#1E2D45"}`,
+                                                ? "color-mix(in srgb, var(--color-danger) 12%, transparent)"
+                                                : coupon.active ? "color-mix(in srgb, var(--color-success) 12%, transparent)" : "color-mix(in srgb, var(--color-text-muted) 15%, transparent)",
+                                            color: expired ? "var(--color-danger)" : coupon.active ? "var(--color-success)" : "var(--color-text-muted)",
+                                            border: `1px solid ${expired ? "color-mix(in srgb, var(--color-danger) 30%, transparent)" : coupon.active ? "color-mix(in srgb, var(--color-success) 30%, transparent)" : "var(--color-border)"}`,
                                         }}
                                         title="Click to toggle status"
                                     >
@@ -331,43 +331,43 @@ export default function AdminCouponsPage() {
                                     </button>
                                 </div>
 
-                                <h3 className="text-sm font-bold mt-1" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                                <h3 className="text-sm font-bold mt-1" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                     {coupon.title}
                                 </h3>
 
-                                <div className="mt-3 p-3 rounded-xl space-y-1.5" style={{ background: "#080C14", border: "1px solid #1E2D45" }}>
+                                <div className="mt-3 p-3 rounded-xl space-y-1.5" style={{ background: "var(--color-bg-main)", border: "1px solid var(--color-border)" }}>
                                     <div className="flex items-center justify-between text-xs">
-                                        <span style={{ color: "#7A8BA3" }}>Discount:</span>
-                                        <span className="font-bold text-sm" style={{ color: "#10B981" }}>
+                                        <span style={{ color: "var(--color-text-muted)" }}>Discount:</span>
+                                        <span className="font-bold text-sm" style={{ color: "var(--color-success)" }}>
                                             {coupon.type === "percentage" ? `${coupon.value}% OFF` : `LKR ${coupon.value.toLocaleString()} OFF`}
                                         </span>
                                     </div>
                                     <div className="flex items-center justify-between text-xs">
-                                        <span style={{ color: "#7A8BA3" }}>Min Order:</span>
-                                        <span style={{ color: "#E8EDF5" }}>LKR {coupon.minSpend.toLocaleString()}</span>
+                                        <span style={{ color: "var(--color-text-muted)" }}>Min Order:</span>
+                                        <span style={{ color: "var(--color-text-primary)" }}>LKR {coupon.minSpend.toLocaleString()}</span>
                                     </div>
                                     <div className="flex items-center justify-between text-xs">
-                                        <span style={{ color: "#7A8BA3" }}>Usage:</span>
-                                        <span style={{ color: "#E8EDF5" }}>
+                                        <span style={{ color: "var(--color-text-muted)" }}>Usage:</span>
+                                        <span style={{ color: "var(--color-text-primary)" }}>
                                             {coupon.usedCount} / {coupon.usageLimit} redeemed
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="flex items-center gap-1.5 mt-3 text-xs" style={{ color: expired ? "#F04E37" : "#7A8BA3" }}>
+                                <div className="flex items-center gap-1.5 mt-3 text-xs" style={{ color: expired ? "var(--color-danger)" : "var(--color-text-muted)" }}>
                                     <HiCalendar className="text-sm" />
                                     <span>Expires: {coupon.expiryDate} {expired && "(Expired)"}</span>
                                 </div>
                             </div>
 
                             {/* Card Footer: actions */}
-                            <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t" style={{ borderColor: "#1E2D45" }}>
+                            <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
                                 <button
                                     onClick={() => handleOpenModal(coupon)}
                                     className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                    style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                    onMouseEnter={e => { e.currentTarget.style.color = "#F59E0B"; }}
-                                    onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                    style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                    onMouseEnter={e => { e.currentTarget.style.color = "var(--color-warning)"; }}
+                                    onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                     title="Edit Coupon"
                                 >
                                     <HiPencil className="text-sm" />
@@ -375,9 +375,9 @@ export default function AdminCouponsPage() {
                                 <button
                                     onClick={() => handleDelete(coupon)}
                                     className="p-2 rounded-lg text-xs font-medium transition-colors"
-                                    style={{ color: "#7A8BA3", background: "#151D2E" }}
-                                    onMouseEnter={e => { e.currentTarget.style.color = "#F04E37"; }}
-                                    onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; }}
+                                    style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
+                                    onMouseEnter={e => { e.currentTarget.style.color = "var(--color-danger)"; }}
+                                    onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; }}
                                     title="Delete Coupon"
                                 >
                                     <HiTrash className="text-sm" />
@@ -391,15 +391,15 @@ export default function AdminCouponsPage() {
             {/* ── Empty State ── */}
             {filteredCoupons.length === 0 && (
                 <div className="flex flex-col items-center justify-center p-12 rounded-2xl text-center"
-                    style={{ background: "#0F1623", border: "1px dashed #1E2D45" }}>
+                    style={{ background: "var(--color-bg-surface)", border: "1px dashed var(--color-border)" }}>
                     <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-                        style={{ background: "rgba(245,158,11,0.08)", color: "#F59E0B" }}>
+                        style={{ background: "color-mix(in srgb, var(--color-warning) 8%, transparent)", color: "var(--color-warning)" }}>
                         <HiTicket className="text-2xl" />
                     </div>
-                    <p className="text-base font-bold" style={{ color: "#E8EDF5" }}>
+                    <p className="text-base font-bold" style={{ color: "var(--color-text-primary)" }}>
                         No coupons found
                     </p>
-                    <p className="text-xs mt-1" style={{ color: "#7A8BA3" }}>
+                    <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>
                         Adjust filters or click "Create Coupon" to start a new campaign.
                     </p>
                 </div>
@@ -411,15 +411,15 @@ export default function AdminCouponsPage() {
             {isModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
                     <div className="w-full max-w-lg rounded-2xl p-6"
-                        style={{ background: "#0F1623", border: "1px solid #1E2D45", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
+                        style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)" }}>
                         <div className="flex items-center justify-between mb-5">
-                            <h3 className="text-lg font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                            <h3 className="text-lg font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                 {editingCoupon ? "Edit Coupon" : "Create New Coupon"}
                             </h3>
                             <button
                                 onClick={() => setIsModalOpen(false)}
                                 className="p-1 rounded-lg transition-colors"
-                                style={{ color: "#7A8BA3" }}
+                                style={{ color: "var(--color-text-muted)" }}
                             >
                                 <HiX className="text-xl" />
                             </button>
@@ -427,7 +427,7 @@ export default function AdminCouponsPage() {
 
                         <form onSubmit={handleSave} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Coupon Code *
                                 </label>
                                 <div className="flex gap-2">
@@ -438,13 +438,13 @@ export default function AdminCouponsPage() {
                                         onChange={e => setForm({ ...form, code: e.target.value.toUpperCase() })}
                                         placeholder="e.g. FLASH25"
                                         className="flex-1 px-3 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider outline-none"
-                                        style={{ background: "#080C14", color: "#F59E0B", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-warning)", border: "1px solid var(--color-border)" }}
                                     />
                                     <button
                                         type="button"
                                         onClick={generateRandomCode}
                                         className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold"
-                                        style={{ background: "#151D2E", color: "#7A8BA3", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-card)", color: "var(--color-text-muted)", border: "1px solid var(--color-border)" }}
                                         title="Generate random code"
                                     >
                                         <HiSparkles className="text-sm" /> Generate
@@ -453,7 +453,7 @@ export default function AdminCouponsPage() {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Campaign Title / Description *
                                 </label>
                                 <input
@@ -463,27 +463,27 @@ export default function AdminCouponsPage() {
                                     onChange={e => setForm({ ...form, title: e.target.value })}
                                     placeholder="e.g. 10% Off Gaming Laptops Promo"
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Discount Type
                                     </label>
                                     <select
                                         value={form.type}
                                         onChange={e => setForm({ ...form, type: e.target.value })}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     >
                                         <option value="percentage">Percentage (%)</option>
                                         <option value="fixed">Fixed Amount (LKR)</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         {form.type === "percentage" ? "Percentage Value (%)" : "Discount Amount (LKR)"}
                                     </label>
                                     <input
@@ -493,14 +493,14 @@ export default function AdminCouponsPage() {
                                         value={form.value}
                                         onChange={e => setForm({ ...form, value: Number(e.target.value) })}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Min Spend (LKR)
                                     </label>
                                     <input
@@ -509,11 +509,11 @@ export default function AdminCouponsPage() {
                                         value={form.minSpend}
                                         onChange={e => setForm({ ...form, minSpend: Number(e.target.value) })}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                         Max Usage Limit
                                     </label>
                                     <input
@@ -522,13 +522,13 @@ export default function AdminCouponsPage() {
                                         value={form.usageLimit}
                                         onChange={e => setForm({ ...form, usageLimit: Number(e.target.value) })}
                                         className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                        style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                        style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#7A8BA3" }}>
+                                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-text-muted)" }}>
                                     Expiry Date
                                 </label>
                                 <input
@@ -536,7 +536,7 @@ export default function AdminCouponsPage() {
                                     value={form.expiryDate}
                                     onChange={e => setForm({ ...form, expiryDate: e.target.value })}
                                     className="w-full px-3 py-2.5 rounded-xl text-xs outline-none"
-                                    style={{ background: "#080C14", color: "#E8EDF5", border: "1px solid #1E2D45" }}
+                                    style={{ background: "var(--color-bg-main)", color: "var(--color-text-primary)", border: "1px solid var(--color-border)" }}
                                 />
                             </div>
 
@@ -548,24 +548,24 @@ export default function AdminCouponsPage() {
                                     onChange={e => setForm({ ...form, active: e.target.checked })}
                                     className="rounded accent-amber-500 w-4 h-4 cursor-pointer"
                                 />
-                                <label htmlFor="coupon-active" className="text-xs font-medium cursor-pointer" style={{ color: "#E8EDF5" }}>
+                                <label htmlFor="coupon-active" className="text-xs font-medium cursor-pointer" style={{ color: "var(--color-text-primary)" }}>
                                     Activate coupon immediately
                                 </label>
                             </div>
 
-                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "#1E2D45" }}>
+                            <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-bold"
-                                    style={{ color: "#7A8BA3", background: "#151D2E" }}
+                                    style={{ color: "var(--color-text-muted)", background: "var(--color-bg-card)" }}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     className="px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
-                                    style={{ background: "linear-gradient(135deg, #F59E0B, #D97706)" }}
+                                    style={{ background: "linear-gradient(135deg, var(--color-warning), var(--color-warning-hover))" }}
                                 >
                                     {editingCoupon ? "Save Changes" : "Create Coupon"}
                                 </button>

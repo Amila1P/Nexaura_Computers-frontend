@@ -92,14 +92,14 @@ export default function SettingsPage() {
     }
 
     return (
-        <div className="min-h-screen w-full bg-[#0F0F12] text-gray-100 flex items-center justify-center p-6">
+        <div className="min-h-screen w-full bg-[var(--color-bg-surface-alt)] text-gray-100 flex items-center justify-center p-6">
             {user ? (
                 <div className="flex flex-col md:flex-row gap-8 max-w-5xl w-full justify-center items-stretch">
                     {/* Basic Information Card */}
-                    <div className="w-full md:w-[450px] bg-[#2A2D3E]/60 border border-[#2A2D3E] backdrop-blur-xl rounded-2xl p-8 shadow-2xl flex flex-col justify-between hover:border-[#8B5CF6]/40 transition-all duration-300">
+                    <div className="w-full md:w-[450px] bg-[var(--color-border-strong)]/60 border border-[var(--color-border-strong)] backdrop-blur-xl rounded-2xl p-8 shadow-2xl flex flex-col justify-between hover:border-[var(--color-brand-purple)]/40 transition-all duration-300">
                         <div>
-                            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#2A2D3E]">
-                                <div className="w-3 h-3 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_#8B5CF6]"></div>
+                            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--color-border-strong)]">
+                                <div className="w-3 h-3 rounded-full bg-[var(--color-brand-purple)] shadow-[0_0_12px_var(--color-brand-purple)]"></div>
                                 <h1 className="text-xl font-bold tracking-wide uppercase text-white">Basic Information</h1>
                             </div>
 
@@ -113,7 +113,7 @@ export default function SettingsPage() {
                                         id="firstName"
                                         value={firstName}
                                         onChange={(e) => setFirstName(e.target.value)}
-                                        className="w-full bg-[#0F0F12] border border-[#2A2D3E] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all duration-200 text-sm"
+                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[var(--color-brand-purple)] focus:ring-1 focus:ring-[var(--color-brand-purple)] transition-all duration-200 text-sm"
                                     />
                                 </div>
                                 <div>
@@ -125,7 +125,7 @@ export default function SettingsPage() {
                                         id="lastName"
                                         value={lastName}
                                         onChange={(e) => setLastName(e.target.value)}
-                                        className="w-full bg-[#0F0F12] border border-[#2A2D3E] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all duration-200 text-sm"
+                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[var(--color-brand-purple)] focus:ring-1 focus:ring-[var(--color-brand-purple)] transition-all duration-200 text-sm"
                                     />
                                 </div>
                                 <div>
@@ -133,14 +133,14 @@ export default function SettingsPage() {
                                     <input
                                         type="file"
                                         onChange={(e) => setImageFile(e.target.files[0])}
-                                        className="w-full bg-[#0F0F12] border border-[#2A2D3E] rounded-xl py-2 px-3 text-gray-400 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#2A2D3E] file:text-[#8B5CF6] hover:file:bg-[#8B5CF6] hover:file:text-white cursor-pointer focus:outline-none focus:border-[#8B5CF6] transition-all"
+                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-2 px-3 text-gray-400 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[var(--color-border-strong)] file:text-[var(--color-brand-purple)] hover:file:bg-[var(--color-brand-purple)] hover:file:text-white cursor-pointer focus:outline-none focus:border-[var(--color-brand-purple)] transition-all"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         <button
-                            className="mt-8 w-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
+                            className="mt-8 w-full bg-[var(--color-brand-purple)] hover:bg-[var(--color-brand-purple-hover)] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_color-mix(in srgb, var(--color-brand-purple) 30%, transparent)] hover:shadow-[0_0_25px_color-mix(in srgb, var(--color-brand-purple) 50%, transparent)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
                             onClick={updateProfile}
                             disabled={isUpdatingProfile}
                         >
@@ -149,10 +149,10 @@ export default function SettingsPage() {
                     </div>
 
                     {/* Change Password Card */}
-                    <div className="w-full md:w-[450px] bg-[#2A2D3E]/60 border border-[#2A2D3E] backdrop-blur-xl rounded-2xl p-8 shadow-2xl flex flex-col justify-between hover:border-[#8B5CF6]/40 transition-all duration-300">
+                    <div className="w-full md:w-[450px] bg-[var(--color-border-strong)]/60 border border-[var(--color-border-strong)] backdrop-blur-xl rounded-2xl p-8 shadow-2xl flex flex-col justify-between hover:border-[var(--color-brand-purple)]/40 transition-all duration-300">
                         <div>
-                            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#2A2D3E]">
-                                <div className="w-3 h-3 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_#8B5CF6]"></div>
+                            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--color-border-strong)]">
+                                <div className="w-3 h-3 rounded-full bg-[var(--color-brand-purple)] shadow-[0_0_12px_var(--color-brand-purple)]"></div>
                                 <h1 className="text-xl font-bold tracking-wide uppercase text-white">Change Password</h1>
                             </div>
 
@@ -165,7 +165,7 @@ export default function SettingsPage() {
                                         type="password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="w-full bg-[#0F0F12] border border-[#2A2D3E] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all duration-200 text-sm"
+                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[var(--color-brand-purple)] focus:ring-1 focus:ring-[var(--color-brand-purple)] transition-all duration-200 text-sm"
                                     />
                                 </div>
                                 <div>
@@ -176,14 +176,14 @@ export default function SettingsPage() {
                                         type="password"
                                         value={confirmPassword}
                                         onChange={(e) => setConfirmPassword(e.target.value)}
-                                        className="w-full bg-[#0F0F12] border border-[#2A2D3E] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all duration-200 text-sm"
+                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-3 px-4 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-[var(--color-brand-purple)] focus:ring-1 focus:ring-[var(--color-brand-purple)] transition-all duration-200 text-sm"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         <button
-                            className="mt-8 w-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
+                            className="mt-8 w-full bg-[var(--color-brand-purple)] hover:bg-[var(--color-brand-purple-hover)] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_color-mix(in srgb, var(--color-brand-purple) 30%, transparent)] hover:shadow-[0_0_25px_color-mix(in srgb, var(--color-brand-purple) 50%, transparent)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
                             onClick={updatePassword}
                             disabled={isUpdatingPassword}
                         >

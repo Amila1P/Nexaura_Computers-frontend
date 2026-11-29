@@ -32,20 +32,20 @@ function App() {
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <SettingsProvider>
-        <div className="w-full min-h-screen" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-screen" style={{ background: "var(--color-bg-main)" }}>
           <ScrollToTop />
           <Toaster
             position="top-right"
             toastOptions={{
               style: {
-                background: "#1C2740",
-                color: "#E8EDF5",
-                border: "1px solid #1E2D45",
+                background: "var(--color-bg-elevated)",
+                color: "var(--color-text-primary)",
+                border: "1px solid var(--color-border)",
                 fontFamily: "'Inter', sans-serif",
                 fontSize: "0.9rem",
               },
-              success: { iconTheme: { primary: "#10B981", secondary: "#fff" } },
-              error: { iconTheme: { primary: "#F04E37", secondary: "#fff" } },
+              success: { iconTheme: { primary: "var(--color-success)", secondary: "var(--color-text-inverse)" } },
+              error: { iconTheme: { primary: "var(--color-danger)", secondary: "var(--color-text-inverse)" } },
             }}
           />
           <Header user={user} setUser={setUser} />

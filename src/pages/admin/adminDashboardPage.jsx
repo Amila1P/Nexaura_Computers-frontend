@@ -9,7 +9,7 @@ import {
 import LoadingAnimation from "../../components/loadingAnimation.jsx";
 
 /* ── Accent colours for category bars ── */
-const CAT_COLORS = ["#4F8EF7", "#9D6FFF", "#10B981", "#F59E0B", "#F04E37", "#06B6D4"];
+const CAT_COLORS = ["var(--color-brand-primary)", "var(--color-brand-secondary)", "var(--color-success)", "var(--color-warning)", "var(--color-danger)", "var(--color-brand-cyan)"];
 
 export default function AdminDashboardPage() {
 
@@ -90,33 +90,33 @@ export default function AdminDashboardPage() {
 
     /* ── Status badge colours ── */
     const STATUS_COLOR = {
-        Pending     : "#F59E0B",
-        "In Progress": "#4F8EF7",
-        Completed   : "#10B981",
-        Shipped     : "#9D6FFF",
-        Delivered   : "#10B981",
-        Cancelled   : "#F04E37",
+        Pending     : "var(--color-warning)",
+        "In Progress": "var(--color-brand-primary)",
+        Completed   : "var(--color-success)",
+        Shipped     : "var(--color-brand-secondary)",
+        Delivered   : "var(--color-success)",
+        Cancelled   : "var(--color-danger)",
     };
 
     /* ── Stat card ── */
     function StatCard({ icon: Icon, label, value, sub, color, prefix }) {
         return (
             <div className="flex items-center gap-4 p-5 rounded-2xl transition-all duration-200"
-                style={{ background: "#0F1623", border: "1px solid #1E2D45" }}
+                style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = color; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = `0 12px 30px rgba(0,0,0,0.3)`; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = "#1E2D45"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
             >
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: `${color}1A`, border: `1px solid ${color}33` }}>
+                    style={{ background: `color-mix(in srgb, ${color} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 20%, transparent)` }}>
                     <Icon className="text-2xl" style={{ color }} />
                 </div>
                 <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-0.5" style={{ color: "#7A8BA3" }}>{label}</p>
-                    <p className="text-2xl font-black truncate" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
-                        {prefix && <span className="text-base mr-0.5" style={{ color: "#7A8BA3" }}>{prefix}</span>}
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--color-text-muted)" }}>{label}</p>
+                    <p className="text-2xl font-black truncate" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
+                        {prefix && <span className="text-base mr-0.5" style={{ color: "var(--color-text-muted)" }}>{prefix}</span>}
                         {value}
                     </p>
-                    {sub && <p className="text-xs mt-0.5" style={{ color: "#7A8BA3" }}>{sub}</p>}
+                    {sub && <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>{sub}</p>}
                 </div>
             </div>
         );
@@ -124,7 +124,7 @@ export default function AdminDashboardPage() {
 
     if (isLoading) {
         return (
-            <div className="w-full min-h-full flex items-center justify-center p-6" style={{ background: "#080C14" }}>
+            <div className="w-full min-h-full flex items-center justify-center p-6" style={{ background: "var(--color-bg-main)" }}>
                 <LoadingAnimation />
             </div>
         );
@@ -133,21 +133,21 @@ export default function AdminDashboardPage() {
     const maxBar = Math.max(...salesData.map(d => d.count), 1);
 
     return (
-        <div className="w-full min-h-full p-6" style={{ background: "#080C14" }}>
+        <div className="w-full min-h-full p-6" style={{ background: "var(--color-bg-main)" }}>
 
             {/* ── Page header ── */}
             <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
                 <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(79,142,247,0.12)", border: "1px solid rgba(79,142,247,0.2)" }}>
-                        <HiChartBar className="text-lg" style={{ color: "#4F8EF7" }} />
+                        style={{ background: "color-mix(in srgb, var(--color-brand-primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent)" }}>
+                        <HiChartBar className="text-lg" style={{ color: "var(--color-brand-primary)" }} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-black" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h1 className="text-2xl font-black" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Dashboard
                         </h1>
                         {lastUpdated && (
-                            <p className="text-xs" style={{ color: "#7A8BA3" }}>
+                            <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                 Last updated: {lastUpdated.toLocaleTimeString()}
                             </p>
                         )}
@@ -157,9 +157,9 @@ export default function AdminDashboardPage() {
                     id="dashboard-refresh"
                     onClick={loadDashboard}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200"
-                    style={{ background: "#151D2E", color: "#7A8BA3", border: "1px solid #1E2D45" }}
-                    onMouseEnter={e => { e.currentTarget.style.color = "#E8EDF5"; e.currentTarget.style.borderColor = "#4F8EF7"; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = "#7A8BA3"; e.currentTarget.style.borderColor = "#1E2D45"; }}
+                    style={{ background: "var(--color-bg-card)", color: "var(--color-text-muted)", border: "1px solid var(--color-border)" }}
+                    onMouseEnter={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.borderColor = "var(--color-brand-primary)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-muted)"; e.currentTarget.style.borderColor = "var(--color-border)"; }}
                 >
                     <HiRefresh className="text-base" /> Refresh
                 </button>
@@ -168,22 +168,22 @@ export default function AdminDashboardPage() {
             {/* ── Stat cards ── */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <StatCard
-                    icon={HiCurrencyRupee} label="Total Revenue" color="#10B981"
+                    icon={HiCurrencyRupee} label="Total Revenue" color="var(--color-success)"
                     value={`LKR ${(stats.revenue / 1000).toFixed(0)}K`}
                     sub={`From ${stats.orders} orders`}
                 />
                 <StatCard
-                    icon={HiClipboardList} label="Total Orders" color="#4F8EF7"
+                    icon={HiClipboardList} label="Total Orders" color="var(--color-brand-primary)"
                     value={stats.orders.toLocaleString()}
                     sub="All time orders"
                 />
                 <StatCard
-                    icon={HiCube} label="Products" color="#9D6FFF"
+                    icon={HiCube} label="Products" color="var(--color-brand-secondary)"
                     value={stats.products.toLocaleString()}
                     sub="In catalogue"
                 />
                 <StatCard
-                    icon={HiTrendingUp} label="Avg Order Value" color="#F59E0B"
+                    icon={HiTrendingUp} label="Avg Order Value" color="var(--color-warning)"
                     value={`LKR ${Math.round(stats.avgOrder / 1000)}K`}
                     sub="Per transaction"
                 />
@@ -194,16 +194,16 @@ export default function AdminDashboardPage() {
 
                 {/* Sales velocity bar chart */}
                 <div className="lg:col-span-2 rounded-2xl p-5"
-                    style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                    style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                     <div className="flex items-center justify-between mb-5">
                         <div>
-                            <h2 className="text-base font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                            <h2 className="text-base font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                                 Sales Velocity
                             </h2>
-                            <p className="text-xs mt-0.5" style={{ color: "#7A8BA3" }}>Orders per day — last 7 days</p>
+                            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>Orders per day — last 7 days</p>
                         </div>
                         <span className="text-xs px-2.5 py-1 rounded-lg font-semibold"
-                            style={{ background: "rgba(79,142,247,0.1)", color: "#4F8EF7", border: "1px solid rgba(79,142,247,0.2)" }}>
+                            style={{ background: "color-mix(in srgb, var(--color-brand-primary) 10%, transparent)", color: "var(--color-brand-primary)", border: "1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent)" }}>
                             Live Data
                         </span>
                     </div>
@@ -216,9 +216,9 @@ export default function AdminDashboardPage() {
                                 <div key={i} className="flex-1 flex flex-col items-center gap-1.5 group relative">
                                     {/* Tooltip */}
                                     <div className="absolute bottom-full mb-2 px-2.5 py-1.5 rounded-lg text-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 whitespace-nowrap"
-                                        style={{ background: "#1C2740", border: "1px solid #1E2D45", boxShadow: "0 8px 20px rgba(0,0,0,0.4)" }}>
-                                        <p className="text-xs font-bold" style={{ color: "#E8EDF5" }}>{d.count} orders</p>
-                                        {d.revenue > 0 && <p className="text-[10px]" style={{ color: "#10B981" }}>LKR {d.revenue.toLocaleString()}</p>}
+                                        style={{ background: "var(--color-bg-elevated)", border: "1px solid var(--color-border)", boxShadow: "0 8px 20px rgba(0,0,0,0.4)" }}>
+                                        <p className="text-xs font-bold" style={{ color: "var(--color-text-primary)" }}>{d.count} orders</p>
+                                        {d.revenue > 0 && <p className="text-[10px]" style={{ color: "var(--color-success)" }}>LKR {d.revenue.toLocaleString()}</p>}
                                     </div>
                                     {/* Bar */}
                                     <div className="w-full rounded-t-lg transition-all duration-300 group-hover:opacity-80"
@@ -226,11 +226,11 @@ export default function AdminDashboardPage() {
                                             height   : `${Math.max(pct, 4)}%`,
                                             minHeight: "6px",
                                             background: d.count > 0
-                                                ? "linear-gradient(180deg,#4F8EF7,rgba(79,142,247,0.4))"
-                                                : "rgba(30,45,69,0.5)",
+                                                ? "linear-gradient(180deg,var(--color-brand-primary),color-mix(in srgb, var(--color-brand-primary) 40%, transparent))"
+                                                : "color-mix(in srgb, var(--color-border) 50%, transparent)",
                                         }} />
                                     {/* Label */}
-                                    <span className="text-[10px] font-semibold" style={{ color: "#7A8BA3" }}>{d.day}</span>
+                                    <span className="text-[10px] font-semibold" style={{ color: "var(--color-text-muted)" }}>{d.day}</span>
                                 </div>
                             );
                         })}
@@ -238,30 +238,30 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Order status doughnut-style breakdown */}
-                <div className="rounded-2xl p-5" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
-                    <h2 className="text-base font-bold mb-1" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                <div className="rounded-2xl p-5" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
+                    <h2 className="text-base font-bold mb-1" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                         Order Status
                     </h2>
-                    <p className="text-xs mb-4" style={{ color: "#7A8BA3" }}>Breakdown by current status</p>
+                    <p className="text-xs mb-4" style={{ color: "var(--color-text-muted)" }}>Breakdown by current status</p>
                     <div className="flex flex-col gap-3">
                         {statusData.length > 0 ? statusData.map(({ name, count }) => {
-                            const color = STATUS_COLOR[name] || "#7A8BA3";
+                            const color = STATUS_COLOR[name] || "var(--color-text-muted)";
                             const total = statusData.reduce((s, d) => s + d.count, 0);
                             const pct   = total > 0 ? Math.round((count / total) * 100) : 0;
                             return (
                                 <div key={name}>
                                     <div className="flex justify-between text-xs mb-1">
-                                        <span style={{ color: "#E8EDF5" }}>{name}</span>
+                                        <span style={{ color: "var(--color-text-primary)" }}>{name}</span>
                                         <span style={{ color }}>{count} ({pct}%)</span>
                                     </div>
-                                    <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "#1E2D45" }}>
+                                    <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "var(--color-border)" }}>
                                         <div className="h-full rounded-full transition-all duration-500"
                                             style={{ width: `${pct}%`, background: color }} />
                                     </div>
                                 </div>
                             );
                         }) : (
-                            <p className="text-sm text-center py-6" style={{ color: "#7A8BA3" }}>No order data yet</p>
+                            <p className="text-sm text-center py-6" style={{ color: "var(--color-text-muted)" }}>No order data yet</p>
                         )}
                     </div>
                 </div>
@@ -271,14 +271,14 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
                 {/* Category breakdown */}
-                <div className="rounded-2xl p-5" style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                <div className="rounded-2xl p-5" style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                     <div className="flex items-center justify-between mb-4">
-                        <h2 className="text-base font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        <h2 className="text-base font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Categories
                         </h2>
                         <Link to="/admin/categories"
                             className="flex items-center gap-1 text-xs font-medium transition-colors"
-                            style={{ color: "#4F8EF7" }}>
+                            style={{ color: "var(--color-brand-primary)" }}>
                             Manage <HiArrowRight />
                         </Link>
                     </div>
@@ -290,72 +290,72 @@ export default function AdminDashboardPage() {
                             return (
                                 <div key={name}>
                                     <div className="flex justify-between text-xs mb-1">
-                                        <span className="font-medium" style={{ color: "#E8EDF5" }}>{name}</span>
+                                        <span className="font-medium" style={{ color: "var(--color-text-primary)" }}>{name}</span>
                                         <span style={{ color }}>{count} products</span>
                                     </div>
-                                    <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "#1E2D45" }}>
+                                    <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "var(--color-border)" }}>
                                         <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
                                     </div>
                                 </div>
                             );
                         }) : (
-                            <p className="text-sm text-center py-6" style={{ color: "#7A8BA3" }}>No products yet</p>
+                            <p className="text-sm text-center py-6" style={{ color: "var(--color-text-muted)" }}>No products yet</p>
                         )}
                     </div>
                 </div>
 
                 {/* Recent orders */}
                 <div className="lg:col-span-2 rounded-2xl overflow-hidden"
-                    style={{ background: "#0F1623", border: "1px solid #1E2D45" }}>
+                    style={{ background: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
                     <div className="flex items-center justify-between px-5 py-4"
-                        style={{ borderBottom: "1px solid #1E2D45" }}>
-                        <h2 className="text-base font-bold" style={{ color: "#E8EDF5", fontFamily: "'Outfit', sans-serif" }}>
+                        style={{ borderBottom: "1px solid var(--color-border)" }}>
+                        <h2 className="text-base font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "'Outfit', sans-serif" }}>
                             Recent Orders
                         </h2>
                         <Link to="/admin/orders"
                             className="flex items-center gap-1 text-xs font-medium"
-                            style={{ color: "#4F8EF7" }}>
+                            style={{ color: "var(--color-brand-primary)" }}>
                             View All <HiArrowRight />
                         </Link>
                     </div>
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr style={{ borderBottom: "1px solid #1E2D45", background: "#151D2E" }}>
+                                <tr style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-bg-card)" }}>
                                     {["Order", "Customer", "Total", "Status"].map(h => (
                                         <th key={h} className="text-left px-4 py-3 text-xs font-bold uppercase tracking-wider"
-                                            style={{ color: "#7A8BA3" }}>{h}</th>
+                                            style={{ color: "var(--color-text-muted)" }}>{h}</th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {recentOrders.length > 0 ? recentOrders.map((o, idx) => (
                                     <tr key={o.orderId}
-                                        style={{ borderBottom: "1px solid #1E2D45", background: idx % 2 === 0 ? "transparent" : "rgba(21,29,46,0.3)" }}
-                                        onMouseEnter={e => e.currentTarget.style.background = "rgba(79,142,247,0.04)"}
-                                        onMouseLeave={e => e.currentTarget.style.background = idx % 2 === 0 ? "transparent" : "rgba(21,29,46,0.3)"}
+                                        style={{ borderBottom: "1px solid var(--color-border)", background: idx % 2 === 0 ? "transparent" : "color-mix(in srgb, var(--color-bg-card) 30%, transparent)" }}
+                                        onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--color-brand-primary) 4%, transparent)"}
+                                        onMouseLeave={e => e.currentTarget.style.background = idx % 2 === 0 ? "transparent" : "color-mix(in srgb, var(--color-bg-card) 30%, transparent)"}
                                     >
                                         <td className="px-4 py-3">
                                             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md"
-                                                style={{ background: "rgba(30,45,69,0.6)", color: "#4F8EF7" }}>
+                                                style={{ background: "color-mix(in srgb, var(--color-border) 60%, transparent)", color: "var(--color-brand-primary)" }}>
                                                 #{o.orderId?.slice(-6)}
                                             </span>
                                         </td>
                                         <td className="px-4 py-3">
-                                            <p className="text-sm font-medium" style={{ color: "#E8EDF5" }}>
+                                            <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
                                                 {o.firstName} {o.lastName}
                                             </p>
-                                            <p className="text-xs" style={{ color: "#7A8BA3" }}>{o.email}</p>
+                                            <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{o.email}</p>
                                         </td>
-                                        <td className="px-4 py-3 text-sm font-bold" style={{ color: "#10B981" }}>
+                                        <td className="px-4 py-3 text-sm font-bold" style={{ color: "var(--color-success)" }}>
                                             {getFormattedPrice(o.total)}
                                         </td>
                                         <td className="px-4 py-3">
                                             <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
                                                 style={{
-                                                    background: `${STATUS_COLOR[o.status] || "#7A8BA3"}1A`,
-                                                    color     : STATUS_COLOR[o.status] || "#7A8BA3",
-                                                    border    : `1px solid ${STATUS_COLOR[o.status] || "#7A8BA3"}33`,
+                                                    background: `color-mix(in srgb, ${STATUS_COLOR[o.status] || "var(--color-text-muted)"} 10%, transparent)`,
+                                                    color     : STATUS_COLOR[o.status] || "var(--color-text-muted)",
+                                                    border    : `1px solid color-mix(in srgb, ${STATUS_COLOR[o.status] || "var(--color-text-muted)"} 20%, transparent)`,
                                                 }}>
                                                 {o.status}
                                             </span>
@@ -363,7 +363,7 @@ export default function AdminDashboardPage() {
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={4} className="text-center py-10 text-sm" style={{ color: "#7A8BA3" }}>
+                                        <td colSpan={4} className="text-center py-10 text-sm" style={{ color: "var(--color-text-muted)" }}>
                                             No orders found
                                         </td>
                                     </tr>

@@ -1,33 +1,62 @@
 @import "tailwindcss";
 
 /* =============================================
-   NEXAURA DESIGN SYSTEM — COLOR TOKENS
-   Premium Dark Theme for Computer E-Commerce
+   NEXAURA DESIGN SYSTEM — CENTRALIZED COLOR TOKENS
+   Edit any color below to update the entire website.
    ============================================= */
 @theme {
-    /* Backgrounds */
-    --color-primary   : #080C14;   /* Deep space black — main bg */
-    --color-surface   : #0F1623;   /* Slightly lighter — sections */
-    --color-card      : #151D2E;   /* Product cards & panels */
-    --color-elevated  : #1C2740;   /* Modals, dropdowns */
-    --color-border    : #1E2D45;   /* Subtle borders */
+    /* ── Brand Colors ── */
+    --color-brand-primary: #4F8EF7;        /* Electric blue — primary CTAs, active states, links */
+    --color-brand-primary-light: #5B99FF;  /* Lighter blue — button hover gradient start */
+    --color-brand-primary-hover: #3B7EE8;  /* Darker blue — hover states */
+    --color-brand-primary-deep: #2563EB;   /* Deep blue — gradient ends */
+    --color-brand-secondary: #9D6FFF;      /* Violet — gradients, highlights */
+    --color-brand-purple: #8B5CF6;         /* Purple accent — admin/category badges */
+    --color-brand-purple-hover: #7C3AED;   /* Deep purple — hover/active */
+    --color-brand-cyan: #06B6D4;           /* Cyan accent — analytics/highlights */
 
-    /* Text */
-    --color-text-primary : #E8EDF5;   /* Main text */
-    --color-text-muted   : #7A8BA3;   /* Sub-text / labels */
+    /* ── Backgrounds & Surfaces ── */
+    --color-bg-main: #080C14;              /* Deep space black — main page background */
+    --color-bg-footer: #0B101B;            /* Footer dark navy */
+    --color-bg-surface: #0F1623;           /* Sections, sidebars, inputs */
+    --color-bg-surface-alt: #0F0F12;       /* Alternate dark surface */
+    --color-bg-card: #151D2E;              /* Cards, panels, table headers */
+    --color-bg-elevated: #1C2740;          /* Modals, dropdowns, elevated surfaces */
+    --color-bg-navy: #111B30;              /* Subtle navy panel */
 
-    /* Legacy aliases (keep for backward compat with existing components) */
-    --color-secondary : #151D2E;
-    --color-accent    : #4F8EF7;   /* Electric blue — CTAs, links */
+    /* ── Borders & Dividers ── */
+    --color-border: #1E2D45;               /* Default subtle border */
+    --color-border-strong: #2A2D3E;        /* Secondary card/table border */
+    --color-border-muted: #2A3B55;         /* Toggle/inactive control border */
+    --color-border-subtle: #3A4A60;        /* Highlighted muted border */
 
-    /* Semantic */
-    --color-accent-hover  : #3B7EE8;   /* Darker blue on hover */
-    --color-price         : #10B981;   /* Emerald green — price tags */
-    --color-price-old     : #F04E37;   /* Red — crossed-out price */
-    --color-badge         : #F59E0B;   /* Amber — sale/hot badge */
-    --color-success       : #10B981;
-    --color-danger        : #F04E37;
-    --color-warning       : #F59E0B;
+    /* ── Typography ── */
+    --color-text-primary: #E8EDF5;         /* Main light text */
+    --color-text-secondary: #CAD5E2;       /* Secondary readable text */
+    --color-text-soft: #A0AEC0;            /* Soft light gray text */
+    --color-text-muted: #7A8BA3;           /* Labels, captions, placeholders */
+    --color-text-dim: #4B5563;             /* Dim separators & disabled text */
+    --color-text-inverse: #FFFFFF;         /* Pure white text on buttons/badges */
+
+    /* ── Status Colors ── */
+    --color-success: #10B981;              /* Emerald green — prices, in-stock, verified */
+    --color-success-hover: #059669;        /* Darker emerald — hover/gradient end */
+    --color-warning: #F59E0B;              /* Amber — ratings, pending, hot badges */
+    --color-warning-hover: #D97706;        /* Darker amber — hover */
+    --color-danger: #F04E37;               /* Coral red — errors, discounts, delete */
+    --color-danger-hover: #D93B25;         /* Darker red — hover */
+
+    /* ── Backward-Compatible Aliases ── */
+    --color-primary: #080C14;
+    --color-surface: #0F1623;
+    --color-card: #151D2E;
+    --color-elevated: #1C2740;
+    --color-secondary: #151D2E;
+    --color-accent: #4F8EF7;
+    --color-accent-hover: #3B7EE8;
+    --color-price: #10B981;
+    --color-price-old: #F04E37;
+    --color-badge: #F59E0B;
 }
 
 /* =============================================
@@ -42,8 +71,8 @@ html {
 }
 
 body {
-    background-color: #080C14;
-    color: #E8EDF5;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -65,8 +94,8 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, #4F8EF7, #3B7EE8);
-    color: #fff;
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-hover));
+    color: var(--color-text-inverse);
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 0.95rem;
@@ -74,12 +103,12 @@ h1, h2, h3, h4, h5, h6 {
     border: none;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 15px rgba(79, 142, 247, 0.3);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--color-brand-primary) 30%, transparent);
 }
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(79, 142, 247, 0.45);
-    background: linear-gradient(135deg, #5B99FF, #4F8EF7);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--color-brand-primary) 45%, transparent);
+    background: linear-gradient(135deg, var(--color-brand-primary-light), var(--color-brand-primary));
 }
 .btn-primary:active { transform: translateY(0); }
 
@@ -90,17 +119,17 @@ h1, h2, h3, h4, h5, h6 {
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     background: transparent;
-    color: #4F8EF7;
+    color: var(--color-brand-primary);
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 0.95rem;
     border-radius: 10px;
-    border: 1.5px solid #4F8EF7;
+    border: 1.5px solid var(--color-brand-primary);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 .btn-secondary:hover {
-    background: rgba(79, 142, 247, 0.1);
+    background: color-mix(in srgb, var(--color-brand-primary) 10%, transparent);
     transform: translateY(-1px);
 }
 
@@ -110,8 +139,8 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, #F04E37, #D93B25);
-    color: #fff;
+    background: linear-gradient(135deg, var(--color-danger), var(--color-danger-hover));
+    color: var(--color-text-inverse);
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 0.95rem;
@@ -128,48 +157,48 @@ h1, h2, h3, h4, h5, h6 {
 .form-input {
     width: 100%;
     padding: 0.8rem 1rem;
-    background: #0F1623;
-    border: 1.5px solid #1E2D45;
+    background: var(--color-bg-surface);
+    border: 1.5px solid var(--color-border);
     border-radius: 10px;
-    color: #E8EDF5;
+    color: var(--color-text-primary);
     font-family: 'Inter', sans-serif;
     font-size: 0.95rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
     outline: none;
 }
-.form-input::placeholder { color: #7A8BA3; }
+.form-input::placeholder { color: var(--color-text-muted); }
 .form-input:focus {
-    border-color: #4F8EF7;
-    box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.15);
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
 }
 
 /* =============================================
    CARD BASE
    ============================================= */
 .card {
-    background: #151D2E;
-    border: 1px solid #1E2D45;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
     border-radius: 14px;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-    border-color: #4F8EF7;
+    border-color: var(--color-brand-primary);
 }
 
 /* =============================================
    GRADIENT UTILITIES
    ============================================= */
 .gradient-text {
-    background: linear-gradient(135deg, #4F8EF7, #9D6FFF);
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 .gradient-bg-blue {
-    background: linear-gradient(135deg, #4F8EF7 0%, #9D6FFF 100%);
+    background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
 }
 
 .hero-glow {
@@ -183,7 +212,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateX(-50%);
     width: 600px;
     height: 600px;
-    background: radial-gradient(ellipse, rgba(79,142,247,0.12) 0%, transparent 70%);
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--color-brand-primary) 12%, transparent) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
 }
@@ -194,13 +223,13 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: #1E2D45;
+    background: var(--color-border);
     border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover { background: #4F8EF7; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-primary); }
 * {
     scrollbar-width: thin;
-    scrollbar-color: #1E2D45 transparent;
+    scrollbar-color: var(--color-border) transparent;
 }
 
 /* =============================================
@@ -219,8 +248,8 @@ h1, h2, h3, h4, h5, h6 {
     100% { background-position:  200% 0; }
 }
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 8px rgba(79,142,247,0.4); }
-    50%       { box-shadow: 0 0 20px rgba(79,142,247,0.7); }
+    0%, 100% { box-shadow: 0 0 8px color-mix(in srgb, var(--color-brand-primary) 40%, transparent); }
+    50%       { box-shadow: 0 0 20px color-mix(in srgb, var(--color-brand-primary) 70%, transparent); }
 }
 
 .animate-fade-in-up {
@@ -240,7 +269,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Skeleton loader */
 .skeleton {
-    background: linear-gradient(90deg, #151D2E 25%, #1E2D45 50%, #151D2E 75%);
+    background: linear-gradient(90deg, var(--color-bg-card) 25%, var(--color-border) 50%, var(--color-bg-card) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
     border-radius: 8px;
@@ -259,9 +288,9 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
-.badge-sale  { background: rgba(240,78,55,0.15);  color: #F04E37; border: 1px solid rgba(240,78,55,0.3); }
-.badge-new   { background: rgba(79,142,247,0.15); color: #4F8EF7; border: 1px solid rgba(79,142,247,0.3); }
-.badge-hot   { background: rgba(245,158,11,0.15); color: #F59E0B; border: 1px solid rgba(245,158,11,0.3); }
+.badge-sale  { background: color-mix(in srgb, var(--color-danger) 15%, transparent);  color: var(--color-danger); border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent); }
+.badge-new   { background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent); color: var(--color-brand-primary); border: 1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent); }
+.badge-hot   { background: color-mix(in srgb, var(--color-warning) 15%, transparent); color: var(--color-warning); border: 1px solid color-mix(in srgb, var(--color-warning) 30%, transparent); }
 
 /* =============================================
    SECTION HELPERS
@@ -270,18 +299,18 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', sans-serif;
     font-size: 1.75rem;
     font-weight: 800;
-    color: #E8EDF5;
+    color: var(--color-text-primary);
     margin-bottom: 0.4rem;
 }
 .section-subtitle {
     font-size: 0.95rem;
-    color: #7A8BA3;
+    color: var(--color-text-muted);
     margin-bottom: 2rem;
 }
 .divider {
     width: 48px;
     height: 3px;
-    background: linear-gradient(90deg, #4F8EF7, #9D6FFF);
+    background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary));
     border-radius: 2px;
     margin-bottom: 1rem;
 }

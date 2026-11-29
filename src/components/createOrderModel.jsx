@@ -141,7 +141,7 @@ export default function CreateOrderModel(props) {
                     <button
                         type="button"
                         id="order-now-btn"
-                        className="bg-[#4F8EF7] hover:bg-[#3B7EE8] active:scale-95 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base transition-all shadow-md shadow-blue-500/25 cursor-pointer shrink-0"
+                        className="bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] active:scale-95 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base transition-all shadow-md shadow-blue-500/25 cursor-pointer shrink-0"
                         onClick={() => setIsModelOpen(true)}
                     >
                         Order Now
@@ -200,7 +200,7 @@ export default function CreateOrderModel(props) {
                                         placeholder="e.g. John"
                                         value={firstName}
                                         onChange={(e) => setFirstName(e.target.value)}
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -210,7 +210,7 @@ export default function CreateOrderModel(props) {
                                         placeholder="e.g. Doe"
                                         value={lastName}
                                         onChange={(e) => setLastName(e.target.value)}
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                     />
                                 </div>
                             </div>
@@ -223,7 +223,7 @@ export default function CreateOrderModel(props) {
                                     placeholder="Street address or P.O. Box"
                                     value={addressLineOne}
                                     onChange={(e) => setAddressLineOne(e.target.value)}
-                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                 />
                             </div>
 
@@ -235,7 +235,7 @@ export default function CreateOrderModel(props) {
                                     placeholder="Apartment, suite, unit, building, floor, etc."
                                     value={addressLineTwo}
                                     onChange={(e) => setAddressLineTwo(e.target.value)}
-                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                 />
                             </div>
 
@@ -248,7 +248,7 @@ export default function CreateOrderModel(props) {
                                         placeholder="City"
                                         value={city}
                                         onChange={(e) => setCity(e.target.value)}
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -258,7 +258,7 @@ export default function CreateOrderModel(props) {
                                         placeholder="State / Province"
                                         value={state}
                                         onChange={(e) => setState(e.target.value)}
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                     />
                                 </div>
                             </div>
@@ -272,7 +272,7 @@ export default function CreateOrderModel(props) {
                                         placeholder="Postal Code"
                                         value={postalCode}
                                         onChange={(e) => setPostalCode(e.target.value)}
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -282,7 +282,7 @@ export default function CreateOrderModel(props) {
                                         placeholder="Country"
                                         value={country}
                                         onChange={(e) => setCountry(e.target.value)}
-                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                        className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                     />
                                 </div>
                             </div>
@@ -295,21 +295,21 @@ export default function CreateOrderModel(props) {
                                     placeholder="+94 7X XXX XXXX"
                                     value={phone}
                                     onChange={(e) => setPhone(e.target.value)}
-                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#4F8EF7] focus:ring-1 focus:ring-[#4F8EF7]"
+                                    className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]"
                                 />
                             </div>
 
                             {/* Delivery Method Selection */}
                             <div className="flex flex-col gap-1.5 pt-2 border-t border-gray-100">
                                 <label className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                                    <HiTruck className="text-sm text-[#4F8EF7]" /> Delivery Method
+                                    <HiTruck className="text-sm text-[var(--color-brand-primary)]" /> Delivery Method
                                 </label>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <div
                                         onClick={() => setDeliveryOption("standard")}
                                         className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all ${
                                             deliveryOption === "standard"
-                                                ? "border-[#4F8EF7] bg-blue-50/50 ring-1 ring-[#4F8EF7]"
+                                                ? "border-[var(--color-brand-primary)] bg-blue-50/50 ring-1 ring-[var(--color-brand-primary)]"
                                                 : "border-gray-200 hover:border-gray-300"
                                         }`}
                                     >
@@ -328,7 +328,7 @@ export default function CreateOrderModel(props) {
                                         onClick={() => setDeliveryOption("express")}
                                         className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all ${
                                             deliveryOption === "express"
-                                                ? "border-[#4F8EF7] bg-blue-50/50 ring-1 ring-[#4F8EF7]"
+                                                ? "border-[var(--color-brand-primary)] bg-blue-50/50 ring-1 ring-[var(--color-brand-primary)]"
                                                 : "border-gray-200 hover:border-gray-300"
                                         }`}
                                     >
@@ -348,7 +348,7 @@ export default function CreateOrderModel(props) {
                             {/* Payment Method Selection */}
                             <div className="flex flex-col gap-1.5 pt-2 border-t border-gray-100">
                                 <label className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                                    <HiCreditCard className="text-sm text-[#4F8EF7]" /> Payment Method
+                                    <HiCreditCard className="text-sm text-[var(--color-brand-primary)]" /> Payment Method
                                 </label>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     {settings?.codEnabled && (
@@ -356,7 +356,7 @@ export default function CreateOrderModel(props) {
                                             onClick={() => setPaymentMethod("cod")}
                                             className={`p-2.5 rounded-xl border flex flex-col items-center text-center cursor-pointer transition-all ${
                                                 paymentMethod === "cod"
-                                                    ? "border-[#4F8EF7] bg-blue-50/50 ring-1 ring-[#4F8EF7]"
+                                                    ? "border-[var(--color-brand-primary)] bg-blue-50/50 ring-1 ring-[var(--color-brand-primary)]"
                                                     : "border-gray-200 hover:border-gray-300"
                                             }`}
                                         >
@@ -428,7 +428,7 @@ export default function CreateOrderModel(props) {
                                 )}
                                 <div className="flex justify-between font-bold text-sm text-gray-900 pt-1.5 border-t border-gray-200">
                                     <span>Total Payable</span>
-                                    <span className="text-[#4F8EF7]">{getFormattedPrice(grandTotal)}</span>
+                                    <span className="text-[var(--color-brand-primary)]">{getFormattedPrice(grandTotal)}</span>
                                 </div>
                             </div>
                         </form>
