@@ -19,7 +19,7 @@ export default function NotFoundPage() {
 
                 <Link
                     to="/"
-                    className="mt-6 sm:mt-8 px-6 py-2.5 sm:px-7 sm:py-3 bg-blue-500 hover:bg-blue-700 text-white text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200"
+                    className="mt-6 sm:mt-8 px-6 py-2.5 sm:px-7 sm:py-3 bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-white text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200"
                 >
                     Go Home
                 </Link>

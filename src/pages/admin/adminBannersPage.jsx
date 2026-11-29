@@ -164,7 +164,7 @@ export default function AdminBannersPage() {
 
                 <button
                     onClick={() => handleOpenModal()}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg transition-all"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[var(--color-text-on-amber)] shadow-lg transition-all"
                     style={{
                         background: "linear-gradient(135deg, var(--color-brand-secondary), var(--color-brand-purple-hover))",
                         boxShadow: "0 4px 15px color-mix(in srgb, var(--color-brand-secondary) 30%, transparent)",
@@ -502,7 +502,7 @@ export default function AdminBannersPage() {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
+                                    className="px-5 py-2 rounded-xl text-xs font-bold text-[var(--color-text-on-amber)] shadow-lg"
                                     style={{ background: "linear-gradient(135deg, var(--color-brand-secondary), var(--color-brand-purple-hover))" }}
                                 >
                                     {editingBanner ? "Save Changes" : "Create Banner"}

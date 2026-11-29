@@ -133,14 +133,14 @@ export default function SettingsPage() {
                                     <input
                                         type="file"
                                         onChange={(e) => setImageFile(e.target.files[0])}
-                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-2 px-3 text-gray-400 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[var(--color-border-strong)] file:text-[var(--color-brand-purple)] hover:file:bg-[var(--color-brand-purple)] hover:file:text-white cursor-pointer focus:outline-none focus:border-[var(--color-brand-purple)] transition-all"
+                                        className="w-full bg-[var(--color-bg-surface-alt)] border border-[var(--color-border-strong)] rounded-xl py-2 px-3 text-gray-400 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[var(--color-border-strong)] file:text-[var(--color-brand-purple)] hover:file:bg-[var(--color-brand-purple)] hover:file:text-[var(--color-text-on-amber)] cursor-pointer focus:outline-none focus:border-[var(--color-brand-purple)] transition-all"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         <button
-                            className="mt-8 w-full bg-[var(--color-brand-purple)] hover:bg-[var(--color-brand-purple-hover)] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_color-mix(in srgb, var(--color-brand-purple) 30%, transparent)] hover:shadow-[0_0_25px_color-mix(in srgb, var(--color-brand-purple) 50%, transparent)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
+                            className="mt-8 w-full bg-[var(--color-brand-purple)] hover:bg-[var(--color-brand-purple-hover)] text-[var(--color-text-on-amber)] font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_color-mix(in srgb, var(--color-brand-purple) 30%, transparent)] hover:shadow-[0_0_25px_color-mix(in srgb, var(--color-brand-purple) 50%, transparent)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
                             onClick={updateProfile}
                             disabled={isUpdatingProfile}
                         >
@@ -183,7 +183,7 @@ export default function SettingsPage() {
                         </div>
 
                         <button
-                            className="mt-8 w-full bg-[var(--color-brand-purple)] hover:bg-[var(--color-brand-purple-hover)] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_color-mix(in srgb, var(--color-brand-purple) 30%, transparent)] hover:shadow-[0_0_25px_color-mix(in srgb, var(--color-brand-purple) 50%, transparent)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
+                            className="mt-8 w-full bg-[var(--color-brand-purple)] hover:bg-[var(--color-brand-purple-hover)] text-[var(--color-text-on-amber)] font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_20px_color-mix(in srgb, var(--color-brand-purple) 30%, transparent)] hover:shadow-[0_0_25px_color-mix(in srgb, var(--color-brand-purple) 50%, transparent)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs"
                             onClick={updatePassword}
                             disabled={isUpdatingPassword}
                         >

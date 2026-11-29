@@ -5,57 +5,58 @@
    Edit any color below to update the entire website.
    ============================================= */
 @theme {
-    /* ── Brand Colors ── */
-    --color-brand-primary: #4F8EF7;        /* Electric blue — primary CTAs, active states, links */
-    --color-brand-primary-light: #5B99FF;  /* Lighter blue — button hover gradient start */
-    --color-brand-primary-hover: #3B7EE8;  /* Darker blue — hover states */
-    --color-brand-primary-deep: #2563EB;   /* Deep blue — gradient ends */
-    --color-brand-secondary: #9D6FFF;      /* Violet — gradients, highlights */
-    --color-brand-purple: #8B5CF6;         /* Purple accent — admin/category badges */
-    --color-brand-purple-hover: #7C3AED;   /* Deep purple — hover/active */
-    --color-brand-cyan: #06B6D4;           /* Cyan accent — analytics/highlights */
+    /* ── Brand Colors (Stealth Pro - Dark) ── */
+    --color-brand-primary: #10B981;        /* Emerald — primary CTAs, active states, links */
+    --color-brand-primary-light: #34D399;  /* Lighter emerald — button hover gradient start */
+    --color-brand-primary-hover: #059669;  /* Darker emerald — hover states */
+    --color-brand-primary-deep: #059669;   /* Deep emerald — gradient ends */
+    --color-brand-secondary: #F59E0B;      /* Amber — secondary / accent highlights */
+    --color-brand-purple: #F59E0B;         /* Amber — harmonized accent */
+    --color-brand-purple-hover: #D97706;   /* Darker amber — hover/active */
+    --color-brand-cyan: #F59E0B;           /* Amber — harmonized highlight */
 
     /* ── Backgrounds & Surfaces ── */
-    --color-bg-main: #080C14;              /* Deep space black — main page background */
-    --color-bg-footer: #0B101B;            /* Footer dark navy */
-    --color-bg-surface: #0F1623;           /* Sections, sidebars, inputs */
-    --color-bg-surface-alt: #0F0F12;       /* Alternate dark surface */
-    --color-bg-card: #151D2E;              /* Cards, panels, table headers */
-    --color-bg-elevated: #1C2740;          /* Modals, dropdowns, elevated surfaces */
-    --color-bg-navy: #111B30;              /* Subtle navy panel */
+    --color-bg-main: #0A0A0B;              /* Carbon Black — main page background */
+    --color-bg-footer: #0A0A0B;            /* Carbon Black — footer background */
+    --color-bg-surface: #141417;           /* Card / Surface background */
+    --color-bg-surface-alt: #141417;       /* Alternate dark surface */
+    --color-bg-card: #141417;              /* Cards, panels, table headers */
+    --color-bg-elevated: #1C1C21;          /* Elevated surface, inputs, modals, hover */
+    --color-bg-navy: #1C1C21;              /* Elevated panel */
 
     /* ── Borders & Dividers ── */
-    --color-border: #1E2D45;               /* Default subtle border */
-    --color-border-strong: #2A2D3E;        /* Secondary card/table border */
-    --color-border-muted: #2A3B55;         /* Toggle/inactive control border */
-    --color-border-subtle: #3A4A60;        /* Highlighted muted border */
+    --color-border: #27272A;               /* Borders & dividers */
+    --color-border-strong: #27272A;        /* Secondary card/table border */
+    --color-border-muted: #27272A;         /* Toggle/inactive control border */
+    --color-border-subtle: #3F3F46;        /* Highlighted muted border */
 
     /* ── Typography ── */
-    --color-text-primary: #E8EDF5;         /* Main light text */
-    --color-text-secondary: #CAD5E2;       /* Secondary readable text */
-    --color-text-soft: #A0AEC0;            /* Soft light gray text */
-    --color-text-muted: #7A8BA3;           /* Labels, captions, placeholders */
-    --color-text-dim: #4B5563;             /* Dim separators & disabled text */
-    --color-text-inverse: #FFFFFF;         /* Pure white text on buttons/badges */
+    --color-text-primary: #FAFAFA;         /* Primary light text */
+    --color-text-secondary: #E4E4E7;       /* Secondary readable text */
+    --color-text-soft: #A1A1AA;            /* Soft gray text */
+    --color-text-muted: #A1A1AA;           /* Secondary / muted text */
+    --color-text-dim: #71717A;             /* Dim separators & disabled text */
+    --color-text-inverse: #FFFFFF;         /* White text on dark/emerald surfaces */
+    --color-text-on-amber: #0A0A0B;        /* High-contrast dark text on bright Amber */
 
     /* ── Status Colors ── */
     --color-success: #10B981;              /* Emerald green — prices, in-stock, verified */
     --color-success-hover: #059669;        /* Darker emerald — hover/gradient end */
     --color-warning: #F59E0B;              /* Amber — ratings, pending, hot badges */
     --color-warning-hover: #D97706;        /* Darker amber — hover */
-    --color-danger: #F04E37;               /* Coral red — errors, discounts, delete */
-    --color-danger-hover: #D93B25;         /* Darker red — hover */
+    --color-danger: #EF4444;               /* Danger / Error red */
+    --color-danger-hover: #DC2626;         /* Darker red — hover */
 
     /* ── Backward-Compatible Aliases ── */
-    --color-primary: #080C14;
-    --color-surface: #0F1623;
-    --color-card: #151D2E;
-    --color-elevated: #1C2740;
-    --color-secondary: #151D2E;
-    --color-accent: #4F8EF7;
-    --color-accent-hover: #3B7EE8;
+    --color-primary: #0A0A0B;
+    --color-surface: #141417;
+    --color-card: #141417;
+    --color-elevated: #1C1C21;
+    --color-secondary: #141417;
+    --color-accent: #10B981;
+    --color-accent-hover: #059669;
     --color-price: #10B981;
-    --color-price-old: #F04E37;
+    --color-price-old: #EF4444;
     --color-badge: #F59E0B;
 }
 

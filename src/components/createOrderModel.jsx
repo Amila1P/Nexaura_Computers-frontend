@@ -309,7 +309,7 @@ export default function CreateOrderModel(props) {
                                         onClick={() => setDeliveryOption("standard")}
                                         className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all ${
                                             deliveryOption === "standard"
-                                                ? "border-[var(--color-brand-primary)] bg-blue-50/50 ring-1 ring-[var(--color-brand-primary)]"
+                                                ? "border-[var(--color-brand-primary)] bg-emerald-50/50 ring-1 ring-[var(--color-brand-primary)]"
                                                 : "border-gray-200 hover:border-gray-300"
                                         }`}
                                     >
@@ -328,7 +328,7 @@ export default function CreateOrderModel(props) {
                                         onClick={() => setDeliveryOption("express")}
                                         className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all ${
                                             deliveryOption === "express"
-                                                ? "border-[var(--color-brand-primary)] bg-blue-50/50 ring-1 ring-[var(--color-brand-primary)]"
+                                                ? "border-[var(--color-brand-primary)] bg-emerald-50/50 ring-1 ring-[var(--color-brand-primary)]"
                                                 : "border-gray-200 hover:border-gray-300"
                                         }`}
                                     >
@@ -356,7 +356,7 @@ export default function CreateOrderModel(props) {
                                             onClick={() => setPaymentMethod("cod")}
                                             className={`p-2.5 rounded-xl border flex flex-col items-center text-center cursor-pointer transition-all ${
                                                 paymentMethod === "cod"
-                                                    ? "border-[var(--color-brand-primary)] bg-blue-50/50 ring-1 ring-[var(--color-brand-primary)]"
+                                                    ? "border-[var(--color-brand-primary)] bg-emerald-50/50 ring-1 ring-[var(--color-brand-primary)]"
                                                     : "border-gray-200 hover:border-gray-300"
                                             }`}
                                         >
@@ -372,7 +372,7 @@ export default function CreateOrderModel(props) {
                                             onClick={() => setPaymentMethod("bank")}
                                             className={`p-2.5 rounded-xl border flex flex-col items-center text-center cursor-pointer transition-all ${
                                                 paymentMethod === "bank"
-                                                    ? "border-purple-600 bg-purple-50/50 ring-1 ring-purple-600"
+                                                    ? "border-amber-500 bg-amber-50/50 ring-1 ring-amber-500"
                                                     : "border-gray-200 hover:border-gray-300"
                                             }`}
                                         >
@@ -398,8 +398,8 @@ export default function CreateOrderModel(props) {
 
                                 {/* Bank Wire Details Box */}
                                 {paymentMethod === "bank" && settings?.bankTransferEnabled && (
-                                    <div className="mt-1.5 p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-xs space-y-1">
-                                        <p className="font-bold text-purple-900">Direct Bank Deposit Details:</p>
+                                    <div className="mt-1.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-1">
+                                        <p className="font-bold text-amber-900">Direct Bank Deposit Details:</p>
                                         <p className="text-gray-700">Bank: <strong className="text-gray-900">{settings.bankName}</strong></p>
                                         <p className="text-gray-700">Account No: <strong className="text-gray-900">{settings.accountNumber}</strong></p>
                                         <p className="text-gray-700">Account Name: <strong className="text-gray-900">{settings.accountName}</strong></p>

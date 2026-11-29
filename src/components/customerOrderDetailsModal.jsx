@@ -9,7 +9,7 @@ export default function CustomerOrderDetailsModal({order}){
 
     return(
         <>
-            <FaEyeSlash className = "text-blue-600 text-2xl cursor-pointer hover:text-blue-800" 
+            <FaEyeSlash className = "text-emerald-600 text-2xl cursor-pointer hover:text-emerald-800" 
                 onClick = {
                     ()=>{
                         setIsModalOpen(true)
@@ -37,7 +37,7 @@ export default function CustomerOrderDetailsModal({order}){
                                 <div>
                                     <h2 className="text-2xl font-bold text-gray-800">Order Details</h2>
                                     <div className="flex flex-wrap items-center gap-3 mt-2">
-                                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium bg-blue-100 text-blue-800">
+                                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium bg-emerald-100 text-emerald-800">
                                             ID: {order.orderId}
                                         </span>
                                         <span className="text-sm text-gray-600 bg-gray-200/50 px-2.5 py-1 rounded-md">
@@ -67,7 +67,7 @@ export default function CustomerOrderDetailsModal({order}){
 
                             <div className="w-full flex gap-3 items-center mt-2 pb-2 ml-6" >
                                 <span className="text-gray-600">Order Date: {new Date(order.date).toLocaleDateString()}</span>
-                                <span className="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded-full">
+                                <span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-1 rounded-full">
                                     Status: {order.status}
                                 </span>
                             </div>

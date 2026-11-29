@@ -472,7 +472,7 @@ export default function AdminSettingsPage() {
                                     type="button"
                                     onClick={() => handleFieldChange("codEnabled", !settings.codEnabled)}
                                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                                        settings.codEnabled ? "bg-blue-600" : "bg-gray-700"
+                                        settings.codEnabled ? "bg-[var(--color-brand-primary)]" : "bg-gray-700"
                                     }`}
                                 >
                                     <span
@@ -531,7 +531,7 @@ export default function AdminSettingsPage() {
                                     type="button"
                                     onClick={() => handleFieldChange("bankTransferEnabled", !settings.bankTransferEnabled)}
                                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                                        settings.bankTransferEnabled ? "bg-purple-600" : "bg-gray-700"
+                                        settings.bankTransferEnabled ? "bg-[var(--color-brand-secondary)]" : "bg-gray-700"
                                     }`}
                                 >
                                     <span
