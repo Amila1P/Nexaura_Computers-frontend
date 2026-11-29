@@ -24,6 +24,11 @@ const exampleCart = [
 export function getCart() {
     localStorage.removeItem("cart");
 
+    const token = localStorage.getItem("token");
+    if (!token) {
+        return [];
+    }
+
     const key = getCartKey();
     if (!key) {
         return [];
@@ -40,9 +45,10 @@ export function getCart() {
 }
 
 export function addToCart(product, quantity) {
+    const token = localStorage.getItem("token");
     const key = getCartKey();
-    if (!key) {
-        return;
+    if (!token || !key) {
+        return false;
     }
 
     const cart = getCart().map((item) => {
@@ -76,6 +82,8 @@ export function addToCart(product, quantity) {
                 },
                 quantity: quantity
             });
+        } else {
+            return false;
         }
     } else {
         const newQty = cart[existingProductIndex].quantity + quantity;
@@ -88,6 +96,7 @@ export function addToCart(product, quantity) {
 
     const cartString = JSON.stringify(cart);
     localStorage.setItem(key, cartString);
+    return true;
 }
 
 export function getCartTotal(cart) {

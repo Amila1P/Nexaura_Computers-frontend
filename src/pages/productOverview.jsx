@@ -589,8 +589,20 @@ export default function ProductOverviewPage() {
                                             type="button"
                                             disabled={!product.isAvailable}
                                             onClick={() => {
-                                                addToCart(product, quantity);
-                                                toast.success(`${quantity}x ${product.name} added to cart!`);
+                                                const token = localStorage.getItem("token");
+                                                if (!token) {
+                                                    toast.error("Please log in to add products to your cart");
+                                                    navigate("/login");
+                                                    return;
+                                                }
+
+                                                const added = addToCart(product, quantity || 1);
+                                                if (added) {
+                                                    toast.success(`${quantity || 1}x ${product.name} added to cart!`);
+                                                } else {
+                                                    toast.error("Please log in to add products to your cart");
+                                                    navigate("/login");
+                                                }
                                             }}
                                             className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer shadow-lg ${!product.isAvailable ? "opacity-50 cursor-not-allowed" : ""
                                                 }`}
