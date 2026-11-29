@@ -111,13 +111,13 @@ export default function ProductOverviewPage() {
     const fallbackRelated =
         relatedProducts.length < 4
             ? [
-                  ...relatedProducts,
-                  ...allProducts.filter(
-                      (p) =>
-                          String(p.productId) !== String(productId) &&
-                          !relatedProducts.some((r) => r.productId === p.productId)
-                  ),
-              ].slice(0, 8)
+                ...relatedProducts,
+                ...allProducts.filter(
+                    (p) =>
+                        String(p.productId) !== String(productId) &&
+                        !relatedProducts.some((r) => r.productId === p.productId)
+                ),
+            ].slice(0, 8)
             : relatedProducts;
 
     // Smooth horizontal scroll helper for related slider
@@ -592,9 +592,8 @@ export default function ProductOverviewPage() {
                                                 addToCart(product, quantity);
                                                 toast.success(`${quantity}x ${product.name} added to cart!`);
                                             }}
-                                            className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer shadow-lg ${
-                                                !product.isAvailable ? "opacity-50 cursor-not-allowed" : ""
-                                            }`}
+                                            className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer shadow-lg ${!product.isAvailable ? "opacity-50 cursor-not-allowed" : ""
+                                                }`}
                                             style={{
                                                 background: "linear-gradient(135deg, #4F8EF7 0%, #3B72D4 100%)",
                                                 color: "#FFFFFF",
@@ -619,24 +618,32 @@ export default function ProductOverviewPage() {
                                             type="button"
                                             disabled={!product.isAvailable}
                                             onClick={() => {
+                                                const token = localStorage.getItem("token");
+                                                if (!token) {
+                                                    toast.error("Please log in to buy this product");
+                                                    navigate("/login");
+                                                    return;
+                                                }
                                                 navigate("/checkout", {
-                                                    state: [
-                                                        {
-                                                            product: {
-                                                                productId: product.productId,
-                                                                name: product.name,
-                                                                image: product.images?.[0] || "",
-                                                                labelledPrice: product.labelledPrice,
-                                                                price: product.price,
+                                                    state: {
+                                                        isBuyNow: true,
+                                                        items: [
+                                                            {
+                                                                product: {
+                                                                    productId: product.productId,
+                                                                    productName: product.name,
+                                                                    image: product.images?.[0] || "",
+                                                                    labelledPrice: product.labelledPrice,
+                                                                    price: product.price,
+                                                                },
+                                                                quantity: quantity || 1,
                                                             },
-                                                            quantity: quantity,
-                                                        },
-                                                    ],
+                                                        ],
+                                                    },
                                                 });
                                             }}
-                                            className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer ${
-                                                !product.isAvailable ? "opacity-50 cursor-not-allowed" : ""
-                                            }`}
+                                            className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer ${!product.isAvailable ? "opacity-50 cursor-not-allowed" : ""
+                                                }`}
                                             style={{
                                                 background: "linear-gradient(135deg, #10B981 0%, #059669 100%)",
                                                 color: "#FFFFFF",
@@ -1124,10 +1131,10 @@ export default function ProductOverviewPage() {
                                                         <span className="text-[11px]" style={{ color: "#7A8BA3" }}>
                                                             {rev.createdAt
                                                                 ? new Date(rev.createdAt).toLocaleDateString("en-US", {
-                                                                      year: "numeric",
-                                                                      month: "short",
-                                                                      day: "numeric",
-                                                                  })
+                                                                    year: "numeric",
+                                                                    month: "short",
+                                                                    day: "numeric",
+                                                                })
                                                                 : "Recently"}
                                                         </span>
                                                     </div>

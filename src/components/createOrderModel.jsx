@@ -35,6 +35,7 @@ export default function CreateOrderModel(props) {
     }, [settings]);
 
     const cart = Array.isArray(props.cart) ? props.cart : [];
+    const isBuyNow = Boolean(props.isBuyNow);
 
     const subtotal = getCartTotal(cart);
     const freeThreshold = settings?.freeShippingThreshold ?? 75000;
@@ -102,7 +103,9 @@ export default function CreateOrderModel(props) {
 
             toast.success("Order placed successfully!");
             setIsModelOpen(false);
-            clearCart();
+            if (!isBuyNow) {
+                clearCart();
+            }
             navigate("/my-orders");
 
         } catch (error) {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { getCart, saveCart } from "../utils/cart.js";
 import getFormattedPrice from "../utils/priceFormat.js";
@@ -6,7 +6,14 @@ import CreateOrderModel from "../components/createOrderModel.jsx";
 
 export default function CheckoutPage() {
     const location = useLocation();
-    const [cart, setCart] = useState(() => getCart() || []);
+    const isBuyNow = Boolean(location.state?.isBuyNow);
+    const [cart, setCart] = useState(() =>
+        isBuyNow ? (location.state?.items || []) : (getCart() || [])
+    );
+
+    useEffect(() => {
+        setCart(isBuyNow ? (location.state?.items || []) : (getCart() || []));
+    }, [isBuyNow, location.state]);
 
     const handleUpdateQuantity = (productId, change) => {
         const updatedCart = cart.map((cartItem) => {
@@ -19,7 +26,9 @@ export default function CheckoutPage() {
         });
 
         setCart(updatedCart);
-        saveCart(updatedCart);
+        if (!isBuyNow) {
+            saveCart(updatedCart);
+        }
     };
 
     const handleRemoveItem = (productId) => {
@@ -27,7 +36,9 @@ export default function CheckoutPage() {
             (cartItem) => cartItem.product.productId !== productId
         );
         setCart(updatedCart);
-        saveCart(updatedCart);
+        if (!isBuyNow) {
+            saveCart(updatedCart);
+        }
     };
 
     if (!cart || cart.length === 0) {
@@ -143,7 +154,7 @@ export default function CheckoutPage() {
                 })}
 
                 <div className="w-full mt-2 sm:mt-4">
-                    <CreateOrderModel cart={cart} />
+                    <CreateOrderModel cart={cart} isBuyNow={isBuyNow} />
                 </div>
             </div>
         </div>
