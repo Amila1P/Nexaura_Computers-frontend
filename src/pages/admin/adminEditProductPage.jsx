@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import uploadMedia from '/src/utils/mediaUpload.js';
 import axios from "axios";
 import { HiCube, HiChevronLeft } from "react-icons/hi";
+import AiDescriptionButton from "../../components/aiComponents/AiDescriptionButton";
 
 /* ── Reusable form field wrapper ── */
 function Field({ label, children, half, quarter, full }) {
@@ -21,23 +22,23 @@ function Field({ label, children, half, quarter, full }) {
 export default function AdminEditProductPage() {
 
     /* ══ LOGIC — unchanged ══ */
-    const location       = useLocation();
+    const location = useLocation();
     const selectedProduct = location.state ?? null;
 
-    const [productId,     setProductId]     = useState(() => selectedProduct?.productId     ?? "");
-    const [name,          setName]          = useState(() => selectedProduct?.name          ?? "");
-    const [altNames,      setAltNames]      = useState(() => selectedProduct?.altNames?.join(", ") ?? "");
-    const [price,         setPrice]         = useState(() => selectedProduct?.price         ?? "");
+    const [productId, setProductId] = useState(() => selectedProduct?.productId ?? "");
+    const [name, setName] = useState(() => selectedProduct?.name ?? "");
+    const [altNames, setAltNames] = useState(() => selectedProduct?.altNames?.join(", ") ?? "");
+    const [price, setPrice] = useState(() => selectedProduct?.price ?? "");
     const [labelledPrice, setLabelledPrice] = useState(() => selectedProduct?.labelledPrice ?? "");
-    const [description,   setDescription]   = useState(() => selectedProduct?.description   ?? "");
-    const [images,        setImages]        = useState(() => selectedProduct?.images        ?? []);
-    const [brand,         setBrand]         = useState(() => selectedProduct?.brand         ?? "");
-    const [model,         setModel]         = useState(() => selectedProduct?.model         ?? "");
-    const [category,      setCategory]      = useState(() => selectedProduct?.category      ?? "");
-    const [isAvailable,   setIsAvailable]   = useState(() => selectedProduct?.isAvailable   ?? true);
-    const [stock,         setStock]         = useState(() => selectedProduct?.stock         ?? 0);
-    const [isFeatured,    setIsFeatured]    = useState(() => selectedProduct?.isFeatured    ?? false);
-    const [isUpdating,    setIsUpdating]    = useState(false);
+    const [description, setDescription] = useState(() => selectedProduct?.description ?? "");
+    const [images, setImages] = useState(() => selectedProduct?.images ?? []);
+    const [brand, setBrand] = useState(() => selectedProduct?.brand ?? "");
+    const [model, setModel] = useState(() => selectedProduct?.model ?? "");
+    const [category, setCategory] = useState(() => selectedProduct?.category ?? "");
+    const [isAvailable, setIsAvailable] = useState(() => selectedProduct?.isAvailable ?? true);
+    const [stock, setStock] = useState(() => selectedProduct?.stock ?? 0);
+    const [isFeatured, setIsFeatured] = useState(() => selectedProduct?.isFeatured ?? false);
+    const [isUpdating, setIsUpdating] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -64,7 +65,7 @@ export default function AdminEditProductPage() {
             const altNamesArray = altNames.split(",").map(n => n.trim()).filter(Boolean);
             const productData = {
                 name, altNames: altNamesArray,
-                price        : Number(price),
+                price: Number(price),
                 labelledPrice: Number(labelledPrice),
                 description, images: urls, brand, model, category,
                 isAvailable, stock: Number(stock) || 0,
@@ -186,6 +187,18 @@ export default function AdminEditProductPage() {
                             onBlur={e => e.target.style.borderColor = "var(--color-border)"} />
                     </Field>
                     <Field label="Description" full>
+
+                        {/* Ai description button */}
+                        <AiDescriptionButton
+                            name={name}
+                            category={category}
+                            brand={brand}
+                            price={price}
+                            altNames={altNames}
+                            onGenerated={(generatedText) => setDescription(generatedText)}
+                        />
+
+
                         <textarea
                             rows={4} value={description} onChange={e => setDescription(e.target.value)}
                             placeholder="Product description…"

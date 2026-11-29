@@ -4,6 +4,8 @@ import toast from "react-hot-toast";
 import uploadMedia from '/src/utils/mediaUpload.js';
 import axios from "axios";
 import { HiCube, HiChevronLeft } from "react-icons/hi";
+import AiDescriptionButton from "../../components/aiComponents/AiDescriptionButton"
+import { generateText } from "../../../../NexAura Computer-backend/utils/geminiService";
 
 /* ── Reusable form field wrapper ── */
 function Field({ label, children, half, quarter, full }) {
@@ -21,20 +23,20 @@ function Field({ label, children, half, quarter, full }) {
 export default function AdminAddProductPage() {
 
     /* ══ LOGIC — unchanged ══ */
-    const [productId,     setProductId]     = useState("");
-    const [name,          setName]          = useState("");
-    const [altNames,      setAltNames]      = useState("");
-    const [price,         setPrice]         = useState("");
+    const [productId, setProductId] = useState("");
+    const [name, setName] = useState("");
+    const [altNames, setAltNames] = useState("");
+    const [price, setPrice] = useState("");
     const [labelledPrice, setLabelledPrice] = useState("");
-    const [description,   setDescription]   = useState("");
-    const [images,        setImages]        = useState([]);
-    const [brand,         setBrand]         = useState("");
-    const [model,         setModel]         = useState("");
-    const [category,      setCategory]      = useState("");
-    const [isAvailable,   setIsAvailable]   = useState(true);
-    const [stock,         setStock]         = useState(0);
-    const [isFeatured,    setIsFeatured]    = useState(false);
-    const [isSaving,      setIsSaving]      = useState(false);
+    const [description, setDescription] = useState("");
+    const [images, setImages] = useState([]);
+    const [brand, setBrand] = useState("");
+    const [model, setModel] = useState("");
+    const [category, setCategory] = useState("");
+    const [isAvailable, setIsAvailable] = useState(true);
+    const [stock, setStock] = useState(0);
+    const [isFeatured, setIsFeatured] = useState(false);
+    const [isSaving, setIsSaving] = useState(false);
     const navigate = useNavigate();
 
     async function handleSave() {
@@ -53,9 +55,9 @@ export default function AdminAddProductPage() {
             const urls = await Promise.all(mediaUploadPromises);
             const altNamesArray = altNames.split(",").map(n => n.trim()).filter(Boolean);
             const productData = {
-                productId    : Number(productId) || productId,
+                productId: Number(productId) || productId,
                 name, altNames: altNamesArray,
-                price        : Number(price),
+                price: Number(price),
                 labelledPrice: Number(labelledPrice),
                 description, images: urls, brand, model, category,
                 isAvailable, stock: Number(stock) || 0,
@@ -157,6 +159,17 @@ export default function AdminAddProductPage() {
                             onBlur={e => e.target.style.borderColor = "var(--color-border)"} />
                     </Field>
                     <Field label="Description" full>
+
+                        {/* Ai description button */}
+                        <AiDescriptionButton
+                            name={name}
+                            category={category}
+                            brand={brand}
+                            price={price}
+                            altNames={altNames}
+                            onGenerated={(generatedText) => setDescription(generatedText)}
+                        />
+
                         <textarea
                             rows={4} value={description} onChange={e => setDescription(e.target.value)}
                             placeholder="Write a detailed product description…"
