@@ -11,6 +11,7 @@ import { useState, useEffect } from "react"
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import { SettingsProvider } from "./context/settingsContext.jsx"
 import WhatsAppWidget from "./components/WhatsAppWidget.jsx"
+import AiChatWidget from './components/aiComponents/AiChatWidget.jsx'
 
 // Automated scroll-to-top behavior across all route transitions
 function ScrollToTop() {
@@ -60,6 +61,7 @@ function App() {
             <Route path="/test" element={<TestPage />} />
             <Route path="/login" element={<LoginPage user={user} setUser={setUser} />} />
           </Routes>
+          <AiChatWidget />
           <WhatsAppWidget />
         </div>
       </SettingsProvider>

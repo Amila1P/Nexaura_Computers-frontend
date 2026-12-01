@@ -6,46 +6,78 @@
    ============================================= */
 @theme {
     /* ── Brand Colors (Stealth Pro - Dark) ── */
-    --color-brand-primary: #10B981;        /* Emerald — primary CTAs, active states, links */
-    --color-brand-primary-light: #34D399;  /* Lighter emerald — button hover gradient start */
-    --color-brand-primary-hover: #059669;  /* Darker emerald — hover states */
-    --color-brand-primary-deep: #059669;   /* Deep emerald — gradient ends */
-    --color-brand-secondary: #F59E0B;      /* Amber — secondary / accent highlights */
-    --color-brand-purple: #F59E0B;         /* Amber — harmonized accent */
-    --color-brand-purple-hover: #D97706;   /* Darker amber — hover/active */
-    --color-brand-cyan: #F59E0B;           /* Amber — harmonized highlight */
+    --color-brand-primary: #10B981;
+    /* Emerald — primary CTAs, active states, links */
+    --color-brand-primary-light: #34D399;
+    /* Lighter emerald — button hover gradient start */
+    --color-brand-primary-hover: #059669;
+    /* Darker emerald — hover states */
+    --color-brand-primary-deep: #059669;
+    /* Deep emerald — gradient ends */
+    --color-brand-secondary: #F59E0B;
+    /* Amber — secondary / accent highlights */
+    --color-brand-purple: #F59E0B;
+    /* Amber — harmonized accent */
+    --color-brand-purple-hover: #D97706;
+    /* Darker amber — hover/active */
+    --color-brand-cyan: #F59E0B;
+    /* Amber — harmonized highlight */
 
     /* ── Backgrounds & Surfaces ── */
-    --color-bg-main: #0A0A0B;              /* Carbon Black — main page background */
-    --color-bg-footer: #0A0A0B;            /* Carbon Black — footer background */
-    --color-bg-surface: #141417;           /* Card / Surface background */
-    --color-bg-surface-alt: #141417;       /* Alternate dark surface */
-    --color-bg-card: #141417;              /* Cards, panels, table headers */
-    --color-bg-elevated: #1C1C21;          /* Elevated surface, inputs, modals, hover */
-    --color-bg-navy: #1C1C21;              /* Elevated panel */
+    --color-bg-main: #0A0A0B;
+    /* Carbon Black — main page background */
+    --color-bg-footer: #0A0A0B;
+    /* Carbon Black — footer background */
+    --color-bg-surface: #141417;
+    /* Card / Surface background */
+    --color-bg-surface-alt: #141417;
+    /* Alternate dark surface */
+    --color-bg-card: #141417;
+    /* Cards, panels, table headers */
+    --color-bg-elevated: #1C1C21;
+    /* Elevated surface, inputs, modals, hover */
+    --color-bg-navy: #1C1C21;
+    /* Elevated panel */
 
     /* ── Borders & Dividers ── */
-    --color-border: #27272A;               /* Borders & dividers */
-    --color-border-strong: #27272A;        /* Secondary card/table border */
-    --color-border-muted: #27272A;         /* Toggle/inactive control border */
-    --color-border-subtle: #3F3F46;        /* Highlighted muted border */
+    --color-border: #27272A;
+    /* Borders & dividers */
+    --color-border-strong: #27272A;
+    /* Secondary card/table border */
+    --color-border-muted: #27272A;
+    /* Toggle/inactive control border */
+    --color-border-subtle: #3F3F46;
+    /* Highlighted muted border */
 
     /* ── Typography ── */
-    --color-text-primary: #FAFAFA;         /* Primary light text */
-    --color-text-secondary: #E4E4E7;       /* Secondary readable text */
-    --color-text-soft: #A1A1AA;            /* Soft gray text */
-    --color-text-muted: #A1A1AA;           /* Secondary / muted text */
-    --color-text-dim: #71717A;             /* Dim separators & disabled text */
-    --color-text-inverse: #FFFFFF;         /* White text on dark/emerald surfaces */
-    --color-text-on-amber: #0A0A0B;        /* High-contrast dark text on bright Amber */
+    --color-text-primary: #FAFAFA;
+    /* Primary light text */
+    --color-text-secondary: #E4E4E7;
+    /* Secondary readable text */
+    --color-text-soft: #A1A1AA;
+    /* Soft gray text */
+    --color-text-muted: #A1A1AA;
+    /* Secondary / muted text */
+    --color-text-dim: #71717A;
+    /* Dim separators & disabled text */
+    --color-text-inverse: #FFFFFF;
+    /* White text on dark/emerald surfaces */
+    --color-text-on-amber: #0A0A0B;
+    /* High-contrast dark text on bright Amber */
 
     /* ── Status Colors ── */
-    --color-success: #10B981;              /* Emerald green — prices, in-stock, verified */
-    --color-success-hover: #059669;        /* Darker emerald — hover/gradient end */
-    --color-warning: #F59E0B;              /* Amber — ratings, pending, hot badges */
-    --color-warning-hover: #D97706;        /* Darker amber — hover */
-    --color-danger: #EF4444;               /* Danger / Error red */
-    --color-danger-hover: #DC2626;         /* Darker red — hover */
+    --color-success: #10B981;
+    /* Emerald green — prices, in-stock, verified */
+    --color-success-hover: #059669;
+    /* Darker emerald — hover/gradient end */
+    --color-warning: #F59E0B;
+    /* Amber — ratings, pending, hot badges */
+    --color-warning-hover: #D97706;
+    /* Darker amber — hover */
+    --color-danger: #EF4444;
+    /* Danger / Error red */
+    --color-danger-hover: #DC2626;
+    /* Darker red — hover */
 
     /* ── Backward-Compatible Aliases ── */
     --color-primary: #0A0A0B;
@@ -63,7 +95,9 @@
 /* =============================================
    GLOBAL BASE STYLES
    ============================================= */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -80,7 +114,12 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: 'Outfit', 'Inter', sans-serif;
     font-weight: 700;
     line-height: 1.2;
@@ -106,12 +145,16 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.2s ease;
     box-shadow: 0 4px 15px color-mix(in srgb, var(--color-brand-primary) 30%, transparent);
 }
+
 .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 25px color-mix(in srgb, var(--color-brand-primary) 45%, transparent);
     background: linear-gradient(135deg, var(--color-brand-primary-light), var(--color-brand-primary));
 }
-.btn-primary:active { transform: translateY(0); }
+
+.btn-primary:active {
+    transform: translateY(0);
+}
 
 .btn-secondary {
     display: inline-flex;
@@ -129,6 +172,7 @@ h1, h2, h3, h4, h5, h6 {
     cursor: pointer;
     transition: all 0.2s ease;
 }
+
 .btn-secondary:hover {
     background: color-mix(in srgb, var(--color-brand-primary) 10%, transparent);
     transform: translateY(-1px);
@@ -150,7 +194,11 @@ h1, h2, h3, h4, h5, h6 {
     cursor: pointer;
     transition: all 0.2s ease;
 }
-.btn-danger:hover { transform: translateY(-1px); opacity: 0.9; }
+
+.btn-danger:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
 
 /* =============================================
    FORM INPUT STYLES
@@ -167,7 +215,11 @@ h1, h2, h3, h4, h5, h6 {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
     outline: none;
 }
-.form-input::placeholder { color: var(--color-text-muted); }
+
+.form-input::placeholder {
+    color: var(--color-text-muted);
+}
+
 .form-input:focus {
     border-color: var(--color-brand-primary);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
@@ -182,6 +234,7 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 14px;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
+
 .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
@@ -205,6 +258,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-glow {
     position: relative;
 }
+
 .hero-glow::before {
     content: '';
     position: absolute;
@@ -221,13 +275,23 @@ h1, h2, h3, h4, h5, h6 {
 /* =============================================
    SCROLLBAR
    ============================================= */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
     background: var(--color-border);
     border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--color-brand-primary); }
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-primary);
+}
+
 * {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
@@ -237,36 +301,81 @@ h1, h2, h3, h4, h5, h6 {
    ANIMATIONS
    ============================================= */
 @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
+
 @keyframes shimmer {
-    0%   { background-position: -200% 0; }
-    100% { background-position:  200% 0; }
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
 }
+
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 8px color-mix(in srgb, var(--color-brand-primary) 40%, transparent); }
-    50%       { box-shadow: 0 0 20px color-mix(in srgb, var(--color-brand-primary) 70%, transparent); }
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px color-mix(in srgb, var(--color-brand-primary) 40%, transparent);
+    }
+
+    50% {
+        box-shadow: 0 0 20px color-mix(in srgb, var(--color-brand-primary) 70%, transparent);
+    }
 }
 
 .animate-fade-in-up {
     animation: fadeInUp 0.5s ease forwards;
 }
+
 .animate-fade-in {
     animation: fadeIn 0.4s ease forwards;
 }
 
 /* Staggered animation delays for lists */
-.stagger-1 { animation-delay: 0.05s; }
-.stagger-2 { animation-delay: 0.10s; }
-.stagger-3 { animation-delay: 0.15s; }
-.stagger-4 { animation-delay: 0.20s; }
-.stagger-5 { animation-delay: 0.25s; }
-.stagger-6 { animation-delay: 0.30s; }
+.stagger-1 {
+    animation-delay: 0.05s;
+}
+
+.stagger-2 {
+    animation-delay: 0.10s;
+}
+
+.stagger-3 {
+    animation-delay: 0.15s;
+}
+
+.stagger-4 {
+    animation-delay: 0.20s;
+}
+
+.stagger-5 {
+    animation-delay: 0.25s;
+}
+
+.stagger-6 {
+    animation-delay: 0.30s;
+}
 
 /* Skeleton loader */
 .skeleton {
@@ -289,9 +398,24 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
-.badge-sale  { background: color-mix(in srgb, var(--color-danger) 15%, transparent);  color: var(--color-danger); border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent); }
-.badge-new   { background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent); color: var(--color-brand-primary); border: 1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent); }
-.badge-hot   { background: color-mix(in srgb, var(--color-warning) 15%, transparent); color: var(--color-warning); border: 1px solid color-mix(in srgb, var(--color-warning) 30%, transparent); }
+
+.badge-sale {
+    background: color-mix(in srgb, var(--color-danger) 15%, transparent);
+    color: var(--color-danger);
+    border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent);
+}
+
+.badge-new {
+    background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
+    color: var(--color-brand-primary);
+    border: 1px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent);
+}
+
+.badge-hot {
+    background: color-mix(in srgb, var(--color-warning) 15%, transparent);
+    color: var(--color-warning);
+    border: 1px solid color-mix(in srgb, var(--color-warning) 30%, transparent);
+}
 
 /* =============================================
    SECTION HELPERS
@@ -303,15 +427,53 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--color-text-primary);
     margin-bottom: 0.4rem;
 }
+
 .section-subtitle {
     font-size: 0.95rem;
     color: var(--color-text-muted);
     margin-bottom: 2rem;
 }
+
 .divider {
     width: 48px;
     height: 3px;
     background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary));
     border-radius: 2px;
     margin-bottom: 1rem;
+}
+
+/* NexBot Mascot Gentle Float Animation */
+@keyframes nexbot-float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.animate-nexbot-float {
+    animation: nexbot-float 3.2s ease-in-out infinite;
+}
+
+/* WhatsApp Subtle Pulse Ring Animation */
+@keyframes wa-pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+    }
+
+    70% {
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+.animate-wa-pulse {
+    animation: wa-pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
