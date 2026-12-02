@@ -14,6 +14,7 @@ export default function AiChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [activeProduct, setActiveProduct] = useState(null); // { id, name }
     const [messages, setMessages] = useState([
         {
             role: "ai",
@@ -23,19 +24,25 @@ export default function AiChatWidget() {
     ]);
 
     const messagesEndRef = useRef(null);
+    const sendMessageRef = useRef(null);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages, isLoading, isOpen]);
 
-    // Hide chatBot widget for Admin Panel
-    if (location.pathname.startsWith("/admin")) {
-        return null;
-    }
+    // clear prouct context when user visit other product
+    useEffect(() => {
+        setActiveProduct(null);
+    }, [location.pathname]);
 
-    async function sendMessage(customText) {
+    async function sendMessage(customText, overrideProductId) {
         const textToSend = (customText ?? input).trim();
         if (!textToSend || isLoading) return;
+
+        const productIdToUse =
+            overrideProductId !== undefined
+                ? overrideProductId
+                : activeProduct?.id || null;
 
         const updatedHistory = messages.map((m) => ({
             role: m.role,
@@ -55,6 +62,7 @@ export default function AiChatWidget() {
                 {
                     message: textToSend,
                     history: updatedHistory,
+                    currentProductId: productIdToUse,
                 }
             );
 
@@ -80,6 +88,34 @@ export default function AiChatWidget() {
         }
     }
 
+    sendMessageRef.current = sendMessage;
+
+    useEffect(() => {
+        function handleOpenNexBot(e) {
+            const { productId, productName, question } = e.detail || {};
+            setIsOpen(true);
+
+            if (productId) {
+                setActiveProduct({
+                    id: productId,
+                    name: productName || "Selected Product",
+                });
+            }
+
+            if (question && question.trim()) {
+                sendMessageRef.current?.(question.trim(), productId || null);
+            }
+        }
+
+        window.addEventListener("open-nexbot", handleOpenNexBot);
+        return () => window.removeEventListener("open-nexbot", handleOpenNexBot);
+    }, []);
+
+    // Hide chatBot widget for Admin Panel
+    if (location.pathname.startsWith("/admin")) {
+        return null;
+    }
+
     function handleSubmit(e) {
         e.preventDefault();
         sendMessage();
@@ -90,6 +126,7 @@ export default function AiChatWidget() {
             {/* Chat Drawer Window */}
             {isOpen && (
                 <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[380px] h-[440px] md:h-[500px] max-h-[60vh] md:max-h-[75vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-[var(--color-border,#27272A)] bg-[var(--color-bg-surface,#141417)] text-[var(--color-text-primary,#FAFAFA)]">
+                    {/* Header */}
                     <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border,#27272A)] bg-[var(--color-bg-main,#0A0A0B)]">
                         <div className="flex items-center gap-2.5">
                             <div className="relative">
@@ -115,6 +152,26 @@ export default function AiChatWidget() {
                             ✕
                         </button>
                     </div>
+
+                    {/* Active Product Context Banner */}
+                    {activeProduct && (
+                        <div className="flex items-center justify-between gap-2 px-3.5 py-2 text-xs bg-[var(--color-brand-primary,#10B981)]/10 border-b border-[var(--color-brand-primary,#10B981)]/30">
+                            <span className="truncate text-[var(--color-text-primary,#FAFAFA)]">
+                                Asking about:{" "}
+                                <strong className="text-[var(--color-brand-primary,#10B981)]">
+                                    {activeProduct.name}
+                                </strong>
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setActiveProduct(null)}
+                                className="text-[11px] text-[var(--color-text-secondary,#A1A1AA)] hover:text-white shrink-0 cursor-pointer"
+                                title="Switch back to general store chat"
+                            >
+                                Clear ✕
+                            </button>
+                        </div>
+                    )}
 
                     {/* Messages Area */}
                     <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -171,7 +228,7 @@ export default function AiChatWidget() {
                         ))}
 
                         {/* Quick Prompt Chips */}
-                        {messages.length === 1 && !isLoading && (
+                        {messages.length === 1 && !isLoading && !activeProduct && (
                             <div className="flex flex-wrap gap-1.5 pt-1 pl-8">
                                 {QUICK_PROMPTS.map((q) => (
                                     <button
@@ -210,7 +267,11 @@ export default function AiChatWidget() {
                             type="text"
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
-                            placeholder="Ask about laptops, GPUs, prices..."
+                            placeholder={
+                                activeProduct
+                                    ? `Ask about ${activeProduct.name}...`
+                                    : "Ask about laptops, GPUs, prices..."
+                            }
                             className="flex-1 px-3 py-2 text-sm rounded-xl bg-[var(--color-bg-elevated,#1C1C21)] border border-[var(--color-border,#27272A)] text-[var(--color-text-primary,#FAFAFA)] placeholder-[var(--color-text-secondary,#A1A1AA)] focus:outline-none focus:border-[var(--color-brand-primary,#10B981)]"
                         />
                         <button
@@ -226,18 +287,15 @@ export default function AiChatWidget() {
 
             {/* Floating Mascot Trigger + Hover Speech Bubble */}
             <div className="relative group flex items-center">
-                {/* Hover Speech Bubble */}
                 {!isOpen && (
-                    <div className="pointer-events-none absolute right-[70px] whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
+                    <div className="pointer-events-none hidden md:block absolute right-[70px] whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
                         <div className="relative px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-bg-surface,#141417)] text-[var(--color-text-primary,#FAFAFA)] border border-[var(--color-brand-primary,#10B981)] shadow-lg">
                             Need help picking a PC? ✨
-                            {/* Speech Bubble Arrow */}
                             <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rotate-45 bg-[var(--color-bg-surface,#141417)] border-t border-r border-[var(--color-brand-primary,#10B981)]" />
                         </div>
                     </div>
                 )}
 
-                {/* Circular Animated Mascot Badge */}
                 <button
                     type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
@@ -246,8 +304,6 @@ export default function AiChatWidget() {
                     aria-label="Open NexBot AI Chat"
                 >
                     <NexBotAvatar className="w-10 h-10" />
-
-                    {/* Live Pulsing Online Dot */}
                     <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent,#F59E0B)] opacity-75" />
                         <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[var(--color-accent,#F59E0B)] border-2 border-[#0A0A0B]" />

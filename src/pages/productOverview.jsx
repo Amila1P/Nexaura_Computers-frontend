@@ -22,6 +22,7 @@ import {
     HiInformationCircle,
     HiAnnotation,
 } from "react-icons/hi";
+import AskAiTrigger from "../components/aiComponents/AskAiTrigger";
 
 export default function ProductOverviewPage() {
     const { productId } = useParams();
@@ -539,6 +540,15 @@ export default function ProductOverviewPage() {
                                     )}
                                 </div>
 
+
+                                {/* Ask AI Trigger */}
+                                <AskAiTrigger
+                                    productId={product.productId || product._id}
+                                    productName={product.name}
+                                    category={product.category}
+                                />
+
+
                                 {/* Purchase controls (Quantity + Add to Cart + Buy Now) */}
                                 <div className="pt-6 border-t" style={{ borderColor: "var(--color-border)" }}>
                                     {/* Quantity selector */}
@@ -625,6 +635,8 @@ export default function ProductOverviewPage() {
                                             <HiShoppingCart className="text-lg" />
                                             Add to Cart
                                         </button>
+
+
 
                                         <button
                                             type="button"

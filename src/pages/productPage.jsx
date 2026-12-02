@@ -37,16 +37,21 @@ export default function ProductPage() {
     useEffect(() => {
         axios.get(import.meta.env.VITE_API_URL + "/products")
             .then((response) => {
-                setProducts(response.data);
+                setProducts(Array.isArray(response.data) ? response.data : []);
                 setIsLoading(false);
             })
-            .catch(() => setIsLoading(false));
+            .catch(() => {
+                setProducts([]);
+                setIsLoading(false);
+            });
     }, []);
 
-    /* Derive categories from fetched products */
-    const categories = ["All", ...new Set(products.map(p => p.category).filter(Boolean))];
+    const safeProducts = Array.isArray(products) ? products : [];
 
-    const filtered = products.filter(p => {
+    /* Derive categories from fetched products */
+    const categories = ["All", ...new Set(safeProducts.map(p => p.category).filter(Boolean))];
+
+    const filtered = safeProducts.filter(p => {
         const matchCat = activeCategory === "All" || p.category === activeCategory;
         const q = search.trim().toLowerCase();
         const matchSearch = !q ||
