@@ -7,19 +7,20 @@ import {
     HiTrendingUp, HiArrowRight, HiRefresh,
 } from "react-icons/hi";
 import LoadingAnimation from "../../components/loadingAnimation.jsx";
+import AdminAiAnalyst from "../../components/aiComponents/AdminAiAnalyst.jsx";
 
 /* ── Accent colours for category bars ── */
 const CAT_COLORS = ["var(--color-brand-primary)", "var(--color-brand-secondary)", "var(--color-success)", "var(--color-warning)", "var(--color-danger)", "var(--color-brand-cyan)"];
 
 export default function AdminDashboardPage() {
 
-    const [stats,        setStats]        = useState({ revenue: 0, orders: 0, products: 0, avgOrder: 0 });
+    const [stats, setStats] = useState({ revenue: 0, orders: 0, products: 0, avgOrder: 0 });
     const [recentOrders, setRecentOrders] = useState([]);
-    const [salesData,    setSalesData]    = useState([]);
+    const [salesData, setSalesData] = useState([]);
     const [categoryData, setCategoryData] = useState([]);
-    const [statusData,   setStatusData]   = useState([]);
-    const [isLoading,    setIsLoading]    = useState(true);
-    const [lastUpdated,  setLastUpdated]  = useState(null);
+    const [statusData, setStatusData] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [lastUpdated, setLastUpdated] = useState(null);
 
     async function loadDashboard() {
         setIsLoading(true);
@@ -27,18 +28,18 @@ export default function AdminDashboardPage() {
             const token = localStorage.getItem("token");
 
             /* ── Fetch products (public endpoint) ── */
-            const prodRes  = await api.get("/products");
+            const prodRes = await api.get("/products");
             const products = Array.isArray(prodRes.data) ? prodRes.data : [];
 
             /* ── Fetch recent orders (admin endpoint) ── */
             const ordRes = await api.get("/orders/100/1", {
                 headers: { Authorization: "Bearer " + token },
             });
-            const orders      = Array.isArray(ordRes.data.orders) ? ordRes.data.orders : [];
+            const orders = Array.isArray(ordRes.data.orders) ? ordRes.data.orders : [];
             const totalOrders = ordRes.data.total || ordRes.data.totalOrders || orders.length;
 
             /* ── Aggregate stats ── */
-            const revenue  = orders.reduce((s, o) => s + (o.total || 0), 0);
+            const revenue = orders.reduce((s, o) => s + (o.total || 0), 0);
             const avgOrder = orders.length > 0 ? revenue / orders.length : 0;
             setStats({ revenue, orders: totalOrders, products: products.length, avgOrder });
 
@@ -56,9 +57,9 @@ export default function AdminDashboardPage() {
                     return od === dayStr;
                 });
                 last7.push({
-                    day    : d.toLocaleDateString("en-GB", { weekday: "short" }),
-                    date   : dayStr,
-                    count  : dayOrders.length,
+                    day: d.toLocaleDateString("en-GB", { weekday: "short" }),
+                    date: dayStr,
+                    count: dayOrders.length,
                     revenue: dayOrders.reduce((s, o) => s + (o.total || 0), 0),
                 });
             }
@@ -90,12 +91,12 @@ export default function AdminDashboardPage() {
 
     /* ── Status badge colours ── */
     const STATUS_COLOR = {
-        Pending     : "var(--color-warning)",
+        Pending: "var(--color-warning)",
         "In Progress": "var(--color-brand-primary)",
-        Completed   : "var(--color-success)",
-        Shipped     : "var(--color-brand-secondary)",
-        Delivered   : "var(--color-success)",
-        Cancelled   : "var(--color-danger)",
+        Completed: "var(--color-success)",
+        Shipped: "var(--color-brand-secondary)",
+        Delivered: "var(--color-success)",
+        Cancelled: "var(--color-danger)",
     };
 
     /* ── Stat card ── */
@@ -189,6 +190,13 @@ export default function AdminDashboardPage() {
                 />
             </div>
 
+
+            <div className="mt-6">
+                <AdminAiAnalyst />
+            </div>
+
+
+
             {/* ── Middle row: Sales Velocity + Status Breakdown ── */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
 
@@ -223,7 +231,7 @@ export default function AdminDashboardPage() {
                                     {/* Bar */}
                                     <div className="w-full rounded-t-lg transition-all duration-300 group-hover:opacity-80"
                                         style={{
-                                            height   : `${Math.max(pct, 4)}%`,
+                                            height: `${Math.max(pct, 4)}%`,
                                             minHeight: "6px",
                                             background: d.count > 0
                                                 ? "linear-gradient(180deg,var(--color-brand-primary),color-mix(in srgb, var(--color-brand-primary) 40%, transparent))"
@@ -247,7 +255,7 @@ export default function AdminDashboardPage() {
                         {statusData.length > 0 ? statusData.map(({ name, count }) => {
                             const color = STATUS_COLOR[name] || "var(--color-text-muted)";
                             const total = statusData.reduce((s, d) => s + d.count, 0);
-                            const pct   = total > 0 ? Math.round((count / total) * 100) : 0;
+                            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
                             return (
                                 <div key={name}>
                                     <div className="flex justify-between text-xs mb-1">
@@ -285,8 +293,8 @@ export default function AdminDashboardPage() {
                     <div className="flex flex-col gap-3">
                         {categoryData.length > 0 ? categoryData.slice(0, 6).map(({ name, count }, i) => {
                             const maxCat = categoryData[0].count;
-                            const color  = CAT_COLORS[i % CAT_COLORS.length];
-                            const pct    = Math.round((count / maxCat) * 100);
+                            const color = CAT_COLORS[i % CAT_COLORS.length];
+                            const pct = Math.round((count / maxCat) * 100);
                             return (
                                 <div key={name}>
                                     <div className="flex justify-between text-xs mb-1">
@@ -354,8 +362,8 @@ export default function AdminDashboardPage() {
                                             <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
                                                 style={{
                                                     background: `color-mix(in srgb, ${STATUS_COLOR[o.status] || "var(--color-text-muted)"} 10%, transparent)`,
-                                                    color     : STATUS_COLOR[o.status] || "var(--color-text-muted)",
-                                                    border    : `1px solid color-mix(in srgb, ${STATUS_COLOR[o.status] || "var(--color-text-muted)"} 20%, transparent)`,
+                                                    color: STATUS_COLOR[o.status] || "var(--color-text-muted)",
+                                                    border: `1px solid color-mix(in srgb, ${STATUS_COLOR[o.status] || "var(--color-text-muted)"} 20%, transparent)`,
                                                 }}>
                                                 {o.status}
                                             </span>
