@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import NexBotAvatar from "./NexBotAvatar";
+import {
+    exportReportToPDF,
+    exportReportToWord,
+} from "../../utils/exportAnalystReport";
 
 const TIMEFRAMES = [
     { value: "7d", label: "Last 7 Days" },
@@ -34,6 +38,40 @@ export default function AdminAiAnalyst() {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
     const [report, setReport] = useState(null);
+    const [exportOpen, setExportOpen] = useState(false);
+    const [isExporting, setIsExporting] = useState(false);
+    const exportMenuRef = useRef(null);
+
+    // Dropdown automatically closed, when click the outside
+    useEffect(() => {
+        function handleOutsideClick(e) {
+            if (exportMenuRef.current && !exportMenuRef.current.contains(e.target)) {
+                setExportOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleOutsideClick);
+        return () => document.removeEventListener("mousedown", handleOutsideClick);
+    }, []);
+
+    async function handleExport(format) {
+        if (!report || isExporting) return;
+        setIsExporting(true);
+        setExportOpen(false);
+
+        try {
+            if (format === "pdf") {
+                exportReportToPDF(report);
+            } else if (format === "docx") {
+                await exportReportToWord(report);
+            }
+        } catch (err) {
+            console.error("Report Export Error:", err);
+            setError("Failed to export report. Please try again.");
+        } finally {
+            setIsExporting(false);
+        }
+    }
+
 
     async function handleGenerateReport() {
         setIsLoading(true);
@@ -67,9 +105,9 @@ export default function AdminAiAnalyst() {
         HEALTH_STYLES[report?.analysis?.healthStatus] || HEALTH_STYLES.attention;
 
     return (
-        <section className="rounded-2xl border border-[var(--color-border,#27272A)] bg-[var(--color-bg-surface,#141417)] text-[var(--color-text-primary,#FAFAFA)] overflow-hidden shadow-xl">
+        <section className="rounded-2xl border border-[var(--color-border,#27272A)] bg-[var(--color-bg-surface,#141417)] text-[var(--color-text-primary,#FAFAFA)] shadow-xl">
             {/* Header Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 py-4 border-b border-[var(--color-border,#27272A)] bg-[var(--color-bg-main,#0A0A0B)]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 py-4 rounded-t-2xl border-b border-[var(--color-border,#27272A)] bg-[var(--color-bg-main,#0A0A0B)]">
                 <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-full flex items-center justify-center bg-[var(--color-bg-surface,#141417)] border border-[var(--color-brand-primary,#10B981)] shrink-0">
                         <NexBotAvatar className="w-8 h-8" />
@@ -84,12 +122,12 @@ export default function AdminAiAnalyst() {
                             </span>
                         </div>
                         <p className="text-xs text-[var(--color-text-secondary,#A1A1AA)]">
-                            Live MongoDB order trends, restock priorities & weekly business action plan
+                            Live order trends, restock priorities & weekly business action plan
                         </p>
                     </div>
                 </div>
 
-                {/* Controls: Timeframe Selector + Generate Button */}
+                {/* Controls: Timeframe Selector + Generate Button + Export report*/}
                 <div className="flex flex-wrap items-center gap-2.5">
                     <div className="inline-flex rounded-xl p-1 bg-[var(--color-bg-elevated,#1C1C21)] border border-[var(--color-border,#27272A)]">
                         {TIMEFRAMES.map((tf) => (
@@ -99,8 +137,8 @@ export default function AdminAiAnalyst() {
                                 disabled={isLoading}
                                 onClick={() => setTimeframe(tf.value)}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${timeframe === tf.value
-                                        ? "bg-[var(--color-brand-primary,#10B981)] text-[#0A0A0B]"
-                                        : "text-[var(--color-text-secondary,#A1A1AA)] hover:text-white"
+                                    ? "bg-[var(--color-brand-primary,#10B981)] text-[#0A0A0B]"
+                                    : "text-[var(--color-text-secondary,#A1A1AA)] hover:text-white"
                                     }`}
                             >
                                 {tf.label}
@@ -120,6 +158,53 @@ export default function AdminAiAnalyst() {
                                 ? "↻ Refresh AI Report"
                                 : "✨ Generate AI Report"}
                     </button>
+
+                    {report && !isLoading && (
+                        <div ref={exportMenuRef} className="relative">
+                            <button
+                                type="button"
+                                disabled={isExporting}
+                                onClick={() => setExportOpen((prev) => !prev)}
+                                className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--color-brand-primary,#10B981)] bg-[var(--color-bg-elevated,#1C1C21)] text-[var(--color-brand-primary,#10B981)] hover:bg-[var(--color-brand-primary,#10B981)] hover:text-[#0A0A0B] disabled:opacity-50 transition cursor-pointer flex items-center gap-1.5"
+                            >
+                                <span>{isExporting ? "Exporting..." : "Export"}</span>
+                                <span className="text-[10px]">{exportOpen ? "▲" : "▼"}</span>
+                            </button>
+
+                            {exportOpen && (
+                                <div className="absolute right-0 mt-2 w-52 rounded-xl border border-[var(--color-border,#27272A)] bg-[var(--color-bg-elevated,#1C1C21)] shadow-2xl py-1.5 z-40">
+                                    <button
+                                        type="button"
+                                        onClick={() => handleExport("pdf")}
+                                        className="w-full px-3.5 py-2.5 text-left hover:bg-[var(--color-bg-main,#0A0A0B)] transition cursor-pointer flex flex-col"
+                                    >
+                                        <span className="text-xs font-semibold text-[var(--color-text-primary,#FAFAFA)]">
+                                            PDF Document (.pdf)
+                                        </span>
+                                        <span className="text-[11px] text-[var(--color-text-secondary,#A1A1AA)]">
+                                            Print-ready executive report
+                                        </span>
+                                    </button>
+
+                                    <div className="my-1 border-t border-[var(--color-border,#27272A)]" />
+
+                                    <button
+                                        type="button"
+                                        onClick={() => handleExport("docx")}
+                                        className="w-full px-3.5 py-2.5 text-left hover:bg-[var(--color-bg-main,#0A0A0B)] transition cursor-pointer flex flex-col"
+                                    >
+                                        <span className="text-xs font-semibold text-[var(--color-text-primary,#FAFAFA)]">
+                                            Word Document (.docx)
+                                        </span>
+                                        <span className="text-[11px] text-[var(--color-text-secondary,#A1A1AA)]">
+                                            Editable business document
+                                        </span>
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
                 </div>
             </div>
 

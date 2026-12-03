@@ -190,13 +190,6 @@ export default function AdminDashboardPage() {
                 />
             </div>
 
-
-            <div className="mt-6">
-                <AdminAiAnalyst />
-            </div>
-
-
-
             {/* ── Middle row: Sales Velocity + Status Breakdown ── */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
 
@@ -274,6 +267,12 @@ export default function AdminDashboardPage() {
                     </div>
                 </div>
             </div>
+
+            {/* ── AI Analyst ── */}
+            <div className="my-6">
+                <AdminAiAnalyst />
+            </div>
+
 
             {/* ── Bottom row: Category breakdown + Recent orders ── */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
