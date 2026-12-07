@@ -3,7 +3,7 @@ import { FaPlus } from "react-icons/fa6";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
-import LoadingAnimation from "../components/LoadingAnimation.jsx";
+import LoadingAnimation from "../components/loadingAnimation.jsx";
 import getFormattedPrice from "../utils/priceFormat.js";
 import CustomerOrderDetailsModal from "../components/customerOrderDetailsModal.jsx";
 

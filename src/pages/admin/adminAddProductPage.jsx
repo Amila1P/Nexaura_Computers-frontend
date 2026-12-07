@@ -5,7 +5,6 @@ import uploadMedia from '/src/utils/mediaUpload.js';
 import axios from "axios";
 import { HiCube, HiChevronLeft } from "react-icons/hi";
 import AiDescriptionButton from "../../components/aiComponents/AiDescriptionButton"
-import { generateText } from "../../../../NexAura Computer-backend/utils/geminiService";
 
 /* ── Reusable form field wrapper ── */
 function Field({ label, children, half, quarter, full }) {
