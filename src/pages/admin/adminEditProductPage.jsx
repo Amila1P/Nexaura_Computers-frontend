@@ -60,12 +60,12 @@ export default function AdminEditProductPage() {
 
             // if media is uploaded, upload new media, else keep old image
             let urls = location.state.images || [];
-            if (images.length > 0) {
+            if (images && images.length > 0) {
                 const mediaUploadPromises = [];
                 for (let i = 0; i < images.length; i++) {
                     mediaUploadPromises.push(uploadMedia(images[i]));
                 }
-                const urls = await Promise.all(mediaUploadPromises);
+                urls = await Promise.all(mediaUploadPromises);
             }
 
             const altNamesArray = altNames.split(",").map(n => n.trim()).filter(Boolean);
