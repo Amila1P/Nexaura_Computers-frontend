@@ -222,14 +222,16 @@ export default function AdminDashboardPage() {
                                         {d.revenue > 0 && <p className="text-[10px]" style={{ color: "var(--color-success)" }}>LKR {d.revenue.toLocaleString()}</p>}
                                     </div>
                                     {/* Bar */}
-                                    <div className="w-full rounded-t-lg transition-all duration-300 group-hover:opacity-80"
-                                        style={{
-                                            height: `${Math.max(pct, 4)}%`,
-                                            minHeight: "6px",
-                                            background: d.count > 0
-                                                ? "linear-gradient(180deg,var(--color-brand-primary),color-mix(in srgb, var(--color-brand-primary) 40%, transparent))"
-                                                : "color-mix(in srgb, var(--color-border) 50%, transparent)",
-                                        }} />
+                                    <div className="w-full h-36 flex items-end">
+                                        <div className="w-full rounded-t-lg transition-all duration-300 group-hover:opacity-80"
+                                            style={{
+                                                height: `${Math.max(pct, 4)}%`,
+                                                minHeight: "6px",
+                                                background: d.count > 0
+                                                    ? "linear-gradient(180deg,var(--color-brand-primary),color-mix(in srgb, var(--color-brand-primary) 40%, transparent))"
+                                                    : "color-mix(in srgb, var(--color-border) 50%, transparent)",
+                                            }} />
+                                    </div>
                                     {/* Label */}
                                     <span className="text-[10px] font-semibold" style={{ color: "var(--color-text-muted)" }}>{d.day}</span>
                                 </div>
