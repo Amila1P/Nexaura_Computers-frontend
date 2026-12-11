@@ -23,6 +23,7 @@
 ## Key Features
 
 ### Customer Experience
+
 - **Dynamic Storefront (`/`)**: Auto-playing hero product carousel (`HeroProductSlideshow`), trending hardware showcase, category highlights, and dynamic store branding loaded via `SettingsContext`.
 - **Catalog, Filtering & Search (`/products`)**: Category filter tabs and URL-synchronized search (`?q=...`) matching product name, brand, category, and model.
 - **Product Overview (`/overview/:productId`)**: Multi-image interactive slideshow with hover zoom, adjacent product navigation, related products carousel, stock status, quantity controls, Add to Cart, Buy Now, and verified-buyer reviews & ratings.
@@ -30,13 +31,16 @@
 - **Authentication & Profile (`/login`, `/register`, `/settings`)**: Email/password JWT authentication, Google OAuth 2.0 sign-in (`@react-oauth/google`), profile & avatar updates via Supabase Storage, and a floating WhatsApp support widget (`WhatsAppWidget`).
 
 ### AI-Powered Features
+
 - **NexBot AI Chat Assistant (`AiChatWidget`)**: Floating conversational shopping assistant (`POST /ai/chat`) with conversation history, quick-prompt chips, and clickable recommended product cards linking directly to `/overview/:productId`.
 - **Product-Page Ask AI (`AskAiTrigger`)**: Context-aware, category-tailored 1-click question chips on product pages that launch NexBot pre-scoped to the currently viewed product.
 - **AI Product Description Generator (`AiDescriptionButton`)**: One-click admin utility (`POST /ai/generate-description`) in the product creation flow that drafts descriptions from product name, category, brand, price, and alternate names.
 - **Admin AI Sales & Inventory Analyst (`AdminAiAnalyst`)**: Executive BI tool (`POST /ai/analytics`) supporting `7d`, `30d`, and `All Time` timeframes with store health status, KPI strips, restock priorities, sales & margin insights, weekly action plans, and one-click **PDF** (`.pdf`) and **Word** (`.docx`) report exports.
 
 ### Admin Dashboard (`/admin/*`)
+
 Protected by `AdminRoute` (client-side JWT check + server-side admin verification):
+
 - **Analytics Overview (`/admin`, `/admin/dashboard`)**: Revenue, order count, product count, average order value, 7-day sales velocity, category distribution, order status breakdown, and recent orders.
 - **Product CRUD & Media (`/admin/products`, `/admin/add-products`, `/admin/edit-products`)**: Full inventory management, `isFeatured` toggles, stock indicators, and multi-image cloud uploads via Supabase Storage.
 - **Order Management (`/admin/orders`)**: Paginated order fulfillment table with order detail modals, status updates, and administrative notes.
@@ -47,28 +51,26 @@ Protected by `AdminRoute` (client-side JWT check + server-side admin verificatio
 
 ## Tech Stack
 
-| Layer | Technologies & Libraries |
-| :--- | :--- |
-| **Frontend** | React (`^19.2.6`), React DOM (`^19.2.6`), React Router DOM (`^7.18.0`), Vite (`^8.0.12`) |
-| **Styling & UI** | Tailwind CSS (`^4.3.1`, `@tailwindcss/vite`), React Icons (`^5.7.0`), React Hot Toast (`^2.6.0`) |
-| **State & HTTP** | React Context API (`SettingsContext`), Axios (`^1.18.1`) |
-| **Authentication** | Google OAuth 2.0 (`@react-oauth/google` `^0.13.5`), JWT (`localStorage`) |
-| **Media Storage** | Supabase Storage (`@supabase/supabase-js` `^2.110.0`) |
+| Layer                    | Technologies & Libraries                                                                                                                  |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Frontend**             | React (`^19.2.6`), React DOM (`^19.2.6`), React Router DOM (`^7.18.0`), Vite (`^8.0.12`)                                                  |
+| **Styling & UI**         | Tailwind CSS (`^4.3.1`, `@tailwindcss/vite`), React Icons (`^5.7.0`), React Hot Toast (`^2.6.0`)                                          |
+| **State & HTTP**         | React Context API (`SettingsContext`), Axios (`^1.18.1`)                                                                                  |
+| **Authentication**       | Google OAuth 2.0 (`@react-oauth/google` `^0.13.5`), JWT (`localStorage`)                                                                  |
+| **Media Storage**        | Supabase Storage (`@supabase/supabase-js` `^2.110.0`)                                                                                     |
 | **AI & Document Export** | Google Gemini AI (via backend `/ai/*` API), `jspdf` (`^4.2.1`), `jspdf-autotable` (`^5.0.9`), `docx` (`^9.16.2`), `file-saver` (`^2.0.5`) |
-| **Deployment** | Vercel (Frontend SPA), Railway (Node.js/Express API), MongoDB Atlas (Database) |
+| **Deployment**           | Vercel (Frontend SPA), Railway (Node.js/Express API), MongoDB Atlas (Database)                                                            |
 
 ---
 
 ## Screenshots / Preview
 
-> Add your screenshots to a `./screenshots/` directory at the project root to render previews below.
-
-| Storefront Home Page | Product Overview & Ask AI |
-| :---: | :---: |
+|           Storefront Home Page            |                        Product Overview & Ask AI                        |
+| :---------------------------------------: | :---------------------------------------------------------------------: |
 | ![Home Page](./screenshots/home-page.png) | ![Product Overview & Ask AI](./screenshots/product-overview-ask-ai.png) |
 
-| NexBot AI Chat Assistant | Admin AI Analyst Dashboard |
-| :---: | :---: |
+|           NexBot AI Chat Assistant            |                    Admin AI Analyst Dashboard                     |
+| :-------------------------------------------: | :---------------------------------------------------------------: |
 | ![NexBot Chat](./screenshots/nexbot-chat.png) | ![Admin AI Analyst Dashboard](./screenshots/admin-ai-analyst.png) |
 
 ---
@@ -117,9 +119,9 @@ src/
 
 Create a `.env` file in the project root (see `.env.example`).
 
-| Variable Name | Required | Description | Example Value |
-| :--- | :---: | :--- | :--- |
-| `VITE_API_URL` | Yes | Base URL of the NexAura Computers Express REST API | `http://localhost:3000/api` |
+| Variable Name  | Required | Description                                        | Example Value               |
+| :------------- | :------: | :------------------------------------------------- | :-------------------------- |
+| `VITE_API_URL` |   Yes    | Base URL of the NexAura Computers Express REST API | `http://localhost:3000/api` |
 
 > **Note:** Google OAuth Client ID is configured in `src/App.jsx`, and Supabase Storage client settings are configured in `src/utils/mediaUpload.js`.
 
@@ -128,34 +130,41 @@ Create a `.env` file in the project root (see `.env.example`).
 ## Getting Started (Local Setup)
 
 ### Prerequisites
+
 - **Node.js** (v18+ recommended) and **npm**
 - Running instance of the NexAura Computers backend API (local or Railway)
 
 ### Installation & Development
 
 1. **Clone the repository**
+
    ```bash
-   git clone https://github.com/Amila1P/nexaura-computers-frontend.git
+   git clone https://github.com/Amila1P/Nexaura_Computers-frontend.git
    cd nexaura-computers-frontend
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure environment variables**
+
    ```bash
    cp .env.example .env
    ```
+
    Update `VITE_API_URL` in `.env` to point to your local or deployed backend API.
 
 4. **Start the development server**
+
    ```bash
    npm run dev
    ```
 
 5. **Build & preview for production**
+
    ```bash
    npm run build
    npm run preview
@@ -178,5 +187,5 @@ Create a `.env` file in the project root (see `.env.example`).
 
 ## Related Repository & Author
 
-- **Backend Repository**: [NexAura Computers — Backend](https://github.com/Amila1P/nexaura-computers-backend) *(update URL if your backend repo uses a different slug)*
+- **Backend Repository**: [NexAura Computers — Backend](https://github.com/Amila1P/NexAura_Computers-Backend.git)
 - **Author**: [@Amila1P](https://github.com/Amila1P)
